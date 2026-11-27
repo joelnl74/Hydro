@@ -4,3 +4,4 @@ Project:
     Id: hydro-sample
     Name: Hydro Sample
   AssetDirectory: Assets
+  StartSceneHandle: 5310145483224491402

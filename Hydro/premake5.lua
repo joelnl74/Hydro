@@ -59,6 +59,7 @@ project "Hydro"
 		"%{IncludeDir.VulkanSDK}",
 		"%{IncludeDir.stb}",
 		"%{IncludeDir.cgltf}",
+		"%{IncludeDir.miniaudio}",
 		"%{IncludeDir.entt}",
 		"%{IncludeDir.yaml_cpp}",
 		"%{IncludeDir.box2d}",

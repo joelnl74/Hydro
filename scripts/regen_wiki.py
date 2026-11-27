@@ -25,6 +25,7 @@ PAGES = {
     "SceneAndECS.md": "Scene-and-ECS.md",
     "Scripting.md": "Scripting.md",
     "Subsystems.md": "Subsystems.md",
+    "TestBed.md": "Test-Bed.md",
 }
 # Link targets inside docs -> wiki page names (anchors after them are kept).
 LINKS = {doc: wiki[: -len(".md")] for doc, wiki in PAGES.items()}

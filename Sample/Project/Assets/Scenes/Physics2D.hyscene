@@ -1,0 +1,480 @@
+Handle: 6707811758633647824
+Scene: Physics2D
+Entities:
+  - Entity: 6217077487715322353
+    TagComponent:
+      Tag: Camera
+    TransformComponent:
+      Translation: [0, 0, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 1, 1]
+    CameraComponent:
+      Primary: true
+      Projection: Orthographic
+      PerspectiveFOV: 45
+      PerspectiveNear: 0.01
+      PerspectiveFar: 1000
+      OrthographicSize: 20
+      OrthographicNear: -1
+      OrthographicFar: 1
+  - Entity: 489697601718333457
+    TagComponent:
+      Tag: Test Scene
+    TransformComponent:
+      Translation: [0, 0, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 1, 1]
+    NativeScriptComponent:
+      Scripts:
+        - Name: TestSceneScript
+          Properties:
+            MenuScene: TestBed
+  - Entity: 3155707465097304334
+    TagComponent:
+      Tag: Ground
+    TransformComponent:
+      Translation: [0, -8, 0]
+      Rotation: [0, 0, 0]
+      Scale: [24, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.35, 0.37, 0.42, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Static
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 6095952462239721516
+    TagComponent:
+      Tag: Ramp
+    TransformComponent:
+      Translation: [-6, -3, 0]
+      Rotation: [0, 0, -0.35]
+      Scale: [8, 0.5, 1]
+    SpriteRendererComponent:
+      Color: [0.35, 0.37, 0.42, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Static
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 414420407951632709
+    TagComponent:
+      Tag: Wall Left
+    TransformComponent:
+      Translation: [-12.5, -2, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 12, 1]
+    SpriteRendererComponent:
+      Color: [0.35, 0.37, 0.42, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Static
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 559921210984045255
+    TagComponent:
+      Tag: Wall Right
+    TransformComponent:
+      Translation: [12.5, -2, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 12, 1]
+    SpriteRendererComponent:
+      Color: [0.35, 0.37, 0.42, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Static
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 2510206335326207009
+    TagComponent:
+      Tag: Box 1
+    TransformComponent:
+      Translation: [-9, 2, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.95, 0.55, 0.2, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 4345425508312874185
+    TagComponent:
+      Tag: Box 2
+    TransformComponent:
+      Translation: [-6.6, 2, 0]
+      Rotation: [0, 0, 0.15]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.3, 0.7, 0.95, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 7968961936044065399
+    TagComponent:
+      Tag: Box 3
+    TransformComponent:
+      Translation: [-4.2, 2, 0]
+      Rotation: [0, 0, 0.3]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.45, 0.85, 0.4, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 5213480428124244735
+    TagComponent:
+      Tag: Box 4
+    TransformComponent:
+      Translation: [-1.8, 2, 0]
+      Rotation: [0, 0, 0.45]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.9, 0.35, 0.45, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 2170015570338275982
+    TagComponent:
+      Tag: Box 5
+    TransformComponent:
+      Translation: [0.6, 2, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.85, 0.8, 0.3, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 7641733052290751380
+    TagComponent:
+      Tag: Box 6
+    TransformComponent:
+      Translation: [3, 2, 0]
+      Rotation: [0, 0, 0.15]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.65, 0.45, 0.9, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 6693577200298284583
+    TagComponent:
+      Tag: Box 7
+    TransformComponent:
+      Translation: [-8.7, 4.5, 0]
+      Rotation: [0, 0, 0.3]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.95, 0.55, 0.2, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 5438216682334731143
+    TagComponent:
+      Tag: Box 8
+    TransformComponent:
+      Translation: [-6.3, 4.5, 0]
+      Rotation: [0, 0, 0.45]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.3, 0.7, 0.95, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 6770980736787004525
+    TagComponent:
+      Tag: Box 9
+    TransformComponent:
+      Translation: [-3.9, 4.5, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.45, 0.85, 0.4, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 2967075440739435264
+    TagComponent:
+      Tag: Box 10
+    TransformComponent:
+      Translation: [-1.5, 4.5, 0]
+      Rotation: [0, 0, 0.15]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.9, 0.35, 0.45, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 3779299111966258198
+    TagComponent:
+      Tag: Box 11
+    TransformComponent:
+      Translation: [0.9, 4.5, 0]
+      Rotation: [0, 0, 0.3]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.85, 0.8, 0.3, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 4783487164430497699
+    TagComponent:
+      Tag: Box 12
+    TransformComponent:
+      Translation: [3.3, 4.5, 0]
+      Rotation: [0, 0, 0.45]
+      Scale: [1, 1, 1]
+    SpriteRendererComponent:
+      Color: [0.65, 0.45, 0.9, 1]
+      TilingFactor: 1
+      SortOrder: 0
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    Rigidbody2DComponent:
+      Type: Dynamic
+      FixedRotation: false
+      IsBullet: false
+      GravityScale: 1
+      LinearDamping: 0
+      AngularDamping: 0
+    BoxCollider2DComponent:
+      Offset: [0, 0]
+      Size: [1, 1]
+      IsSensor: false
+  - Entity: 9199114849134407738
+    TagComponent:
+      Tag: Hint
+    UICanvasComponent:
+      ReferenceResolution: [1920, 1080]
+      ScaleMode: ScaleWithScreen
+      SortOrder: 0
+      Visible: true
+      BlocksGameplayInput: false
+  - Entity: 5371206587156071544
+    TagComponent:
+      Tag: Hint Text
+    RelationshipComponent:
+      Parent: 9199114849134407738
+    UIRectComponent:
+      AnchorMin: [0, 1]
+      AnchorMax: [0, 1]
+      Pivot: [0, 1]
+      AnchoredPosition: [24, -20]
+      SizeDelta: [1400, 40]
+      Visible: true
+    UITextComponent:
+      Text: "Physics2D: the boxes fall and slide on Play.  Esc goes back to the test bed."
+      FontHandle: 5134504029762662888
+      Color: [0.95, 0.95, 0.97, 1]
+      Scale: 1
+      AlignH: Left
+      AlignV: Middle
+      Wrap: false
+      LineSpacing: 1
+      VisibleCharacters: -1
+      ShadowColor: [0, 0, 0, 0.75]
+      ShadowOffset: [2, -2]

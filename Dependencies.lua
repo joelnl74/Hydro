@@ -39,6 +39,7 @@ IncludeDir["entt"] = HydroRoot .. "/Hydro/vendor/entt"
 IncludeDir["spdlog"] = HydroRoot .. "/Hydro/vendor/spdlog/include"
 IncludeDir["stb"] = HydroRoot .. "/Hydro/vendor/stb/include"
 IncludeDir["cgltf"] = HydroRoot .. "/Hydro/vendor/cgltf"
+IncludeDir["miniaudio"] = HydroRoot .. "/Hydro/vendor/miniaudio"
 IncludeDir["VulkanSDK"] = "%{VULKAN_SDK}/Include"
 
 -- Vendored include directories: searched like includedirs, but the compiler reports no warnings

@@ -10,7 +10,7 @@ Hydro is a Vulkan game engine (static library `Hydro`) used by applications such
 ## Find things first (saves most of the work)
 
 1. **`docs/CodeMap.md`**: one line per source file, and a table of which files each kind of change touches (component, system, renderer setting, editor preference, window, resource, subsystem, textures, docs). Read it before opening code.
-2. Search instead of guessing (`grep -rn` over `Hydro/src`, `Oxygen/src` and `Game/src`). Unfinished work is tagged `TODO(assets)`; every doc ends with **Known gaps**.
+2. Search instead of guessing (`grep -rn` over `Hydro/src`, `Oxygen/src` and `Sample/Game/src`). Unfinished work is tagged `TODO(assets)`; every doc ends with **Known gaps**.
 3. Open the doc section for the area you change:
    - `docs/Subsystems.md`: vocabulary, lifecycle rules, startup/shutdown order table, `Time`, naming table and "Names we checked", planned subsystems and their positions
    - `docs/ResourceCreation.md`: struct-suffix roles, rules, ownership, spec inventory
@@ -63,35 +63,17 @@ Application (owns subsystems + `LayerStack`, `Init` -> `Run` -> `Shutdown` from 
 - Frame order: native scripts (play only) -> engine systems (`OnUpdateEditor`, also called at runtime; game-only engine systems in `OnUpdateRuntime` after scripts) -> application systems (in the layer) -> render submission (`SceneRenderer` -> `Renderer2D::BeginScene(view, ...)`/`DrawQuad`/`EndScene`) -> GPU recording (`Renderer::RenderFrame`). Details: `docs/SceneAndECS.md#frame-order`.
 - Don't keep a `T&` from `GetComponent` across adds/removes. Play mode runs on `Scene::Copy`; Stop discards it; saving always writes the editor scene.
 - Cameras: `CameraComponent` holds a `SceneCamera` (position from the transform, aspect from `Scene::OnViewportResize`); the game draws through the first `Primary` camera. Projections only from `Camera::Perspective` / `Camera::Orthographic` (zero-to-one depth, Y flip), never `glm::perspective`/`ortho`; counter-clockwise geometry; world units.
-- Scripts (`ScriptableEntity`) only for one-off per-entity behaviour. Mark the class `HY_SCRIPT()` and public fields `HY_PROPERTY(...)`; the generator registers them under the **class name**, which scenes save, so keep it stable (until former names exist, Scripting plan SC1). Bind with `.Bind<T>()` or `.Bind("Name")`; remove with `Scene::RemoveScript(s)`. Structural changes from script callbacks are deferred to the end of the stage. Never store `this` or stack addresses in components.
+- Scripts (`ScriptableEntity`) only for one-off per-entity behaviour. Mark the class `HY_SCRIPT()` and public fields `HY_PROPERTY(...)`; the generator registers them under the **class name**, which scenes save, so keep it stable (or rename with `FormerName`). Bind with `.Bind<T>()` or `.Bind("Name")`; remove with `Scene::RemoveScript(s)`. Structural changes from script callbacks are deferred to the end of the stage. Never store `this` or stack addresses in components.
 
-## Game scripts (`Game/src`)
+## Scripts and workspaces
 
-The agreed rules are in the wiki's [Scripting plan](https://github.com/joelnl74/Hydro/wiki/Scripting-Plan) (Nov 1, 2026; steps SC1-SC9). Today's scripts don't follow them all yet (SC8 refactors them); new game code does, using what exists so far.
-
-- **Layers:**
-
-  | Layer | Where | Rule |
-  | --- | --- | --- |
-  | Data | `Data/` (`HY_DATA` definitions and tables, files in `Assets/Data/`) | Authored content: anything to tune, translate, reference or balance, read through a property that defaults to the file |
-  | State | `State/`, on the game session (SC2) | Run state; plain C++ that refers to content by row or handle, never by pointer. Never in a script class or a static |
-  | Rules | `Rules/` | Pure functions: data, state and a `Random&` in, a result struct out; unit-tested; no entities, UI, effects or cameras |
-  | Scripts | `Scripts/` | Orchestrate: input, physics and UI events in; rules called; state changed; views and events out |
-  | Views | `Views/` or the area folder | Present state and turn UI events into intents; never change state. A plain class owned by one script by default (`Bind(Entity root)`, `Present(...)`); a view script when several scripts use it |
-
-- **Where files go:** used by more than one area or scene → the shared folder for its kind (`Data/`, `State/`, `Rules/`, `Views/`, `Scripts/Common/`); used by one → `Scripts/<Area>/` (`Battle/`, `Field/`, `ShrineGlade/`, ...). An area never includes another area's files. Moving a file changes no saved name.
-- **Reaching another object:**
-  - A dependency known while authoring is a `ComponentRef<T>` / `EntityRef` property (SC4).
-  - An entity known only at runtime (a collision's `other`, a ray's hit), or a sibling on the same entity, uses `TryGetComponent<T>()` (SC3).
-  - Systems that shouldn't know each other use state and events.
-  - No global tag lookups or `dynamic_cast` scans in new code. `FindChild(path)` is only for the inside of a view or prefab.
-- **Events** are for one-off happenings (damage taken, item used), read by feedback (popups, sounds, shakes). The current truth is state, a calculation is a rule's result. Keep the queue small.
-- **One script of a type per entity** (two `BattleScript`s on one entity is an error).
-- **Serialized names are an API:** script classes, properties, data types and fields. Rename only with a former name (SC1).
-- **Split a script when it owns several distinct responsibilities** (its description needs "and" twice). ~500 lines is a reason to look, not a rule.
-- **Revisions only where a retained view needs them.** Then the fields are private and every changing method bumps the revision.
-- **Naming:** state named for what it holds (`Inventory`, `Party`), rules `<Area>Rules`, view classes `<Name>View`, scripts `<Name>Script`. The engine's suffix bans apply.
-- **Game data types** stay game-specific (`Game/src/Data/`): only the fields the game reads, generalised when a second use appears.
+- Game code lives in a workspace's `<CodeDirectory>/src`; the engine repository's is `Sample/Game/src`, the engine's test bed (`docs/TestBed.md`). How a game organises its own code (folders, state, rules, views) is that game's decision, documented in its own repository, not an engine rule.
+- What the engine guarantees scripts (properties, references, lifecycle, hooks, frame order, safe scene changes) is in `docs/Scripting.md`.
+- **References:** a dependency known while authoring is an `EntityRef` / `ComponentRef<T>` property; an entity known only at runtime (a collision's `other`, a ray's hit) or a sibling uses `TryGetComponent<T>()`; `Scene::FindEntityByTag` is for tools.
+- **One script of a class per entity.**
+- **Serialized names are an API:** script classes, properties, data types and fields. Rename only with `FormerName`.
+- Run state that must cross scenes goes in the game's `GameSession` type, never in statics (they survive Stop and Play).
+- A new engine feature gets a scene in the Sample's test bed and a row on its page (`docs/TestBed.md`), not a change to a game.
 
 ## Renderer
 
@@ -141,7 +123,7 @@ The agreed rules are in the wiki's [Scripting plan](https://github.com/joelnl74/
 - [ ] No Vulkan types in engine-level specs or new `Renderer/` headers; the engine loads nothing from `assets/`
 - [ ] New behaviour is a system over a view (or a script if truly per-entity), in a deliberate place in the frame order
 - [ ] Components are plain data; new ones are saved, in `CopyableComponents` and in the inspector
-- [ ] Game code follows the Scripting plan's layers and folders: content in data, run state on the session (not statics), pure rules, views that only present, references instead of tag lookups
+- [ ] A new engine feature has a test scene in the Sample test bed (`docs/TestBed.md`); scripts use references, not tag lookups, and keep run state out of statics
 - [ ] Projections from `Camera::Perspective` / `Orthographic`
 - [ ] GPU work in the frame's command buffer; per-frame resources per frame in flight
 - [ ] No `!`; braces everywhere; forward-slash includes from `src`; `#pragma once`

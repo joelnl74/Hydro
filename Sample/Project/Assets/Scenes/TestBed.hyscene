@@ -1,0 +1,228 @@
+Handle: 5310145483224491402
+Scene: TestBed
+Entities:
+  - Entity: 8898391394637405026
+    TagComponent:
+      Tag: Camera
+    TransformComponent:
+      Translation: [0, 0, 0]
+      Rotation: [0, 0, 0]
+      Scale: [1, 1, 1]
+    CameraComponent:
+      Primary: true
+      Projection: Orthographic
+      PerspectiveFOV: 45
+      PerspectiveNear: 0.01
+      PerspectiveFar: 1000
+      OrthographicSize: 10
+      OrthographicNear: -1
+      OrthographicFar: 1
+  - Entity: 4555090253633611570
+    TagComponent:
+      Tag: Spinner
+    TransformComponent:
+      Translation: [4, 0, 0]
+      Rotation: [0, 0, 0]
+      Scale: [2.5, 2.5, 1]
+    SpriteRendererComponent:
+      Color: [0.95, 0.55, 0.2, 1]
+      TilingFactor: 1
+      SortOrder: 1
+      SpriteIndex: 0
+      FlipX: false
+      FlipY: false
+      Facing: Flat
+    NativeScriptComponent:
+      Scripts:
+        - Name: SpinScript
+          Properties:
+            Speed: 90
+            Spinning: true
+  - Entity: 1599275152601777281
+    TagComponent:
+      Tag: Test Bed Overlay
+    UICanvasComponent:
+      ReferenceResolution: [1920, 1080]
+      ScaleMode: ScaleWithScreen
+      SortOrder: 0
+      Visible: true
+      BlocksGameplayInput: false
+  - Entity: 5169493812859744476
+    TagComponent:
+      Tag: Stats
+    RelationshipComponent:
+      Parent: 1599275152601777281
+    UIRectComponent:
+      AnchorMin: [1, 1]
+      AnchorMax: [1, 1]
+      Pivot: [1, 1]
+      AnchoredPosition: [-24, -20]
+      SizeDelta: [1100, 36]
+      Visible: true
+    UITextComponent:
+      Text: ""
+      FontHandle: 5134504029762662888
+      Color: [0.72, 0.78, 0.88, 1]
+      Scale: 1
+      AlignH: Right
+      AlignV: Middle
+      Wrap: false
+      LineSpacing: 1
+      VisibleCharacters: -1
+      ShadowColor: [0, 0, 0, 0.75]
+      ShadowOffset: [2, -2]
+  - Entity: 4974452077754062642
+    TagComponent:
+      Tag: Test Bed Menu
+    UICanvasComponent:
+      ReferenceResolution: [1920, 1080]
+      ScaleMode: ScaleWithScreen
+      SortOrder: 10
+      Visible: true
+      BlocksGameplayInput: true
+    NativeScriptComponent:
+      Scripts:
+        - Name: TestBedMenuScript
+          Properties:
+            TestScenes: [Physics2D]
+            ButtonTemplate: 3481039785544884097
+            Status: 6788012374943952634
+            Stats: 5169493812859744476
+            Spinner: 4555090253633611570
+            SpawnCount: 50
+            SpawnArea: [8, 4.5]
+  - Entity: 271307170716713059
+    TagComponent:
+      Tag: Menu Panel
+    RelationshipComponent:
+      Parent: 4974452077754062642
+    UIRectComponent:
+      AnchorMin: [0, 0]
+      AnchorMax: [0, 1]
+      Pivot: [0, 0.5]
+      AnchoredPosition: [24, 0]
+      SizeDelta: [440, -48]
+      Visible: true
+    UIImageComponent:
+      SpriteIndex: 0
+      Color: [0.07, 0.08, 0.1, 0.9]
+      NineSlice: [0, 0, 0, 0]
+      FlipX: false
+      FlipY: false
+  - Entity: 9032447978715736958
+    TagComponent:
+      Tag: Title
+    RelationshipComponent:
+      Parent: 271307170716713059
+    UIRectComponent:
+      AnchorMin: [0, 1]
+      AnchorMax: [1, 1]
+      Pivot: [0.5, 1]
+      AnchoredPosition: [0, -18]
+      SizeDelta: [-40, 60]
+      Visible: true
+    UITextComponent:
+      Text: "Hydro Test Bed"
+      FontHandle: 6714588581048075940
+      Color: [0.95, 0.95, 0.97, 1]
+      Scale: 1
+      AlignH: Left
+      AlignV: Middle
+      Wrap: false
+      LineSpacing: 1
+      VisibleCharacters: -1
+      ShadowColor: [0, 0, 0, 0]
+      ShadowOffset: [2, -2]
+  - Entity: 930718219359440763
+    TagComponent:
+      Tag: Button List
+    RelationshipComponent:
+      Parent: 271307170716713059
+    UIRectComponent:
+      AnchorMin: [0, 0]
+      AnchorMax: [1, 1]
+      Pivot: [0.5, 1]
+      AnchoredPosition: [0, -96]
+      SizeDelta: [-40, -200]
+      Visible: true
+    UILayoutGroupComponent:
+      Direction: Vertical
+      Spacing: 8
+      Padding: [0, 0, 0, 0]
+      ChildAlignment: Start
+      StretchCrossAxis: true
+      FitContent: false
+  - Entity: 3481039785544884097
+    TagComponent:
+      Tag: Button Template
+    RelationshipComponent:
+      Parent: 930718219359440763
+    UIRectComponent:
+      AnchorMin: [0.5, 0.5]
+      AnchorMax: [0.5, 0.5]
+      Pivot: [0.5, 0.5]
+      AnchoredPosition: [0, 0]
+      SizeDelta: [360, 48]
+      Visible: false
+    UIImageComponent:
+      SpriteIndex: 0
+      Color: [1, 1, 1, 1]
+      NineSlice: [0, 0, 0, 0]
+      FlipX: false
+      FlipY: false
+    UIButtonComponent:
+      Interactable: true
+      Event: ""
+      NormalTint: [0.18, 0.2, 0.25, 1]
+      FocusedTint: [0.27, 0.48, 0.82, 1]
+      PressedTint: [0.2, 0.37, 0.65, 1]
+      DisabledTint: [0.16, 0.16, 0.18, 0.5]
+      Navigation: Auto
+  - Entity: 6019406902074336469
+    TagComponent:
+      Tag: Label
+    RelationshipComponent:
+      Parent: 3481039785544884097
+    UIRectComponent:
+      AnchorMin: [0, 0]
+      AnchorMax: [1, 1]
+      Pivot: [0.5, 0.5]
+      AnchoredPosition: [0, 0]
+      SizeDelta: [-32, 0]
+      Visible: true
+    UITextComponent:
+      Text: "Button"
+      FontHandle: 5134504029762662888
+      Color: [0.95, 0.95, 0.97, 1]
+      Scale: 1
+      AlignH: Left
+      AlignV: Middle
+      Wrap: false
+      LineSpacing: 1
+      VisibleCharacters: -1
+      ShadowColor: [0, 0, 0, 0]
+      ShadowOffset: [2, -2]
+  - Entity: 6788012374943952634
+    TagComponent:
+      Tag: Status
+    RelationshipComponent:
+      Parent: 271307170716713059
+    UIRectComponent:
+      AnchorMin: [0, 0]
+      AnchorMax: [1, 0]
+      Pivot: [0.5, 0]
+      AnchoredPosition: [0, 20]
+      SizeDelta: [-40, 80]
+      Visible: true
+    UITextComponent:
+      Text: ""
+      FontHandle: 5134504029762662888
+      Color: [0.72, 0.78, 0.88, 1]
+      Scale: 1
+      AlignH: Left
+      AlignV: Bottom
+      Wrap: true
+      LineSpacing: 1
+      VisibleCharacters: -1
+      ShadowColor: [0, 0, 0, 0]
+      ShadowOffset: [2, -2]

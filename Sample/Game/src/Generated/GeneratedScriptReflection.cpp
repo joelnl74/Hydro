@@ -4,6 +4,10 @@
 #include "GeneratedScriptReflection.h"
 #include "Hydro/Scene/Scripting/ScriptRegistry.h"
 
+#include "Scripts/SpinScript.h"
+#include "Scripts/TestBedMenuScript.h"
+#include "Scripts/TestSceneScript.h"
+
 namespace Hydro
 {
 	void RegisterGeneratedScriptReflection()
@@ -14,5 +18,21 @@ namespace Hydro
 			return;
 		}
 		registered = true;
+
+		ScriptRegistry::Register<SpinScript>("SpinScript")
+			.Property("Speed", "Speed", &SpinScript::Speed).Range(-720.0f, 720.0f).Tooltip("Degrees per second around Z; negative turns clockwise")
+			.Property("Spinning", "Spinning", &SpinScript::Spinning).Tooltip("Off: the entity stands still");
+
+		ScriptRegistry::Register<TestBedMenuScript>("TestBedMenuScript")
+			.Property("TestScenes", "Test Scenes", &TestBedMenuScript::TestScenes).Tooltip("Scene file names (no extension), one Open button each")
+			.Property("ButtonTemplate", "Button Template", &TestBedMenuScript::ButtonTemplate).Tooltip("A hidden button with a child named Label; copied for every entry").Required()
+			.Property("Status", "Status", &TestBedMenuScript::Status).Tooltip("Text saying what the last button did")
+			.Property("Stats", "Stats", &TestBedMenuScript::Stats).Tooltip("Text with the frame time and the entity count, refreshed twice a second")
+			.Property("Spinner", "Spinner", &TestBedMenuScript::Spinner).Tooltip("Turned on and off by the Spin button").TargetType("SpinScript")
+			.Property("SpawnCount", "Spawn Count", &TestBedMenuScript::SpawnCount).Range(1.0f, 1000.0f).Tooltip("Sprites one press of Spawn adds")
+			.Property("SpawnArea", "Spawn Area", &TestBedMenuScript::SpawnArea).Tooltip("Half the width and height of the area spawned sprites appear in, world units");
+
+		ScriptRegistry::Register<TestSceneScript>("TestSceneScript")
+			.Property("MenuScene", "Menu Scene", &TestSceneScript::MenuScene).Tooltip("The menu's scene file name, opened when this scene was started on its own");
 	}
 }

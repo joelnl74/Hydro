@@ -64,7 +64,7 @@ namespace Hydro
 	// How Upright sprites stand in a tilted view.
 	enum class UprightSpriteMode : uint8_t
 	{
-		LeanToCamera = 0, // lean back with the camera's tilt so the quad faces it fully (the battle stage expects it)
+		LeanToCamera = 0, // lean back with the camera's tilt so the quad faces it fully
 		Vertical          // stand straight up and only turn about Z, like a cardboard standee; under 30 degrees of tilt
 		                  // they still lean, so they never turn edge-on
 	};

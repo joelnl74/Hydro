@@ -1,6 +1,6 @@
 # Qwen Code + local Ollama: Hydro / Oxygen setup
 
-These files give Qwen Code (with a local Ollama model, `qwen3.6-64k`) the rules Claude uses in this repository, sized for a local model. In this repository Qwen reads, explains and makes small edits; engine changes are handed to a frontier model. Game scripting is set up in Eonlore (`..\Eonlore\.qwen\INSTALL.md`).
+These files give Qwen Code (with a local Ollama model, `qwen3.6-64k`) the rules Claude uses in this repository, sized for a local model. In this repository Qwen reads, explains and makes small edits; engine changes are handed to a frontier model. Game scripting is set up in each game's own repository.
 
 ## What's here
 
@@ -10,7 +10,7 @@ These files give Qwen Code (with a local Ollama model, `qwen3.6-64k`) the rules 
 | `.qwen/rules/hydro-cpp-conventions.md` | The C++ rules in short form | When Qwen reads or edits `.h` / `.hpp` / `.inl` / `.cpp` files |
 | `.qwen/skills/hydro-quick-edit/SKILL.md` | Small edits: what counts as small, recipes, checklist | On demand |
 | `.qwen/skills/hydro-engine-architecture/SKILL.md` | The full architecture rules, the same text as Claude's skill (about 23 KB) | On demand: only to explain or review architecture |
-| `%USERPROFILE%\.qwen\skills\hydro-handoff\SKILL.md` | The brief for a frontier model (shared with Eonlore) | On demand |
+| `%USERPROFILE%\.qwen\skills\hydro-handoff\SKILL.md` | The brief for a frontier model (shared with the game repositories) | On demand |
 
 Qwen Code reads `QWEN.md` from the folder it starts in, so start it in the repository root. Project rules and skills load only once the folder is trusted.
 
