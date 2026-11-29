@@ -9,8 +9,7 @@
 
 namespace Hydro
 {
-	// Physics bodies are made from the world transform, but under a rotated parent with non-uniform scale a shape
-	// would need shear to match what is drawn, which it can't have.
+	// Under a rotated parent with non-uniform scale a shape would need shear to match what is drawn.
 	static bool HasNonUniformlyScaledParent(Entity entity)
 	{
 		Scene* scene = entity.GetScene();

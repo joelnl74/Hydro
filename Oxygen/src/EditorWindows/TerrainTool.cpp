@@ -57,7 +57,6 @@ namespace Hydro
 
 	void TerrainTool::DrawInspector(Entity entity, TerrainComponent& component, bool playing)
 	{
-		// The asset: picked, dropped, or made here.
 		Ref<Terrain> terrain = (uint64_t)component.Terrain != 0 ? AssetManager::GetLoadedAsset<Terrain>(component.Terrain)
 			: nullptr;
 		std::string detail;
@@ -136,8 +135,7 @@ namespace Hydro
 		{
 			return;
 		}
-		// The first change of an interaction keeps the settings from before it; the step is pushed once no widget is
-		// active, so a drag is one step.
+		// The first change of an interaction keeps the settings from before it; pushed once no widget is active, so a drag is one step.
 		if (m_SettingsEditing == false && now != before)
 		{
 			m_SettingsEditing = true;
@@ -307,8 +305,7 @@ namespace Hydro
 			}
 		}
 
-		// A ray from the camera through the cursor, unprojected at the near and far planes (zero-to-one depth; the
-		// projection's Y flip puts the image's top at -1).
+		// Unprojected at the near and far planes (zero-to-one depth; the projection's Y flip puts the image's top at -1).
 		const glm::vec2 mouse(io.MousePos.x, io.MousePos.y);
 		const glm::vec2 uv = (mouse - imageMin) / glm::max(imageSize, glm::vec2(1.0f));
 		m_Origin = selected.GetComponent<WorldTransformComponent>().Translation;

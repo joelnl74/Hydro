@@ -5,7 +5,7 @@
 
 #include "Hydro/Renderer/Texture2D.h"
 
-// stb_image's implementation is compiled here, once for the engine. Vendored code: its warnings are not ours.
+// Vendored code: its warnings are not ours.
 #if defined(_MSC_VER)
 	#pragma warning(push, 0)
 #endif
@@ -20,7 +20,7 @@
 
 namespace Hydro
 {
-	// Key-coloured pixels become transparent black, so linear filtering doesn't pull the key colour into the edge.
+	// Transparent black, so linear filtering doesn't pull the key colour into the edge.
 	static void ApplyColorKey(uint8_t* pixels, size_t pixelCount, const glm::uvec3& key)
 	{
 		for (size_t i = 0; i < pixelCount; i++)

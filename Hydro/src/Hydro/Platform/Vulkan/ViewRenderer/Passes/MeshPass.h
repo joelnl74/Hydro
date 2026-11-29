@@ -3,8 +3,7 @@
 
 namespace Hydro
 {
-	// Meshes and terrain surfaces (Renderer3D) at Opaque, before the sprites, so decals and sprites test against them.
-	// Needs shared depth.
+	// Before the sprites, so decals and sprites test against them. Needs shared depth.
 	class MeshPass : public RenderPass
 	{
 	public:

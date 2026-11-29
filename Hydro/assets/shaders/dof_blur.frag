@@ -4,12 +4,7 @@
 
 #include "dof_common.glsl"
 
-// Depth of field, step 3 (#135): a gather blur at half size ("Bokeh depth of field in a single pass", Dennis
-// Gustafsson, 2018). Samples spiral out from the pixel by the golden angle, each a little further (texel.w / radius),
-// up to texel.z pixels; a sample counts where its own circle of confusion reaches back to the pixel. So a blurred
-// foreground spreads over a sharp background, while a blurred background never spreads over a sharp foreground
-// (a sample behind the pixel counts at most as far as the pixel's own blur). Alpha: how far a blurred foreground
-// reaches over the pixel (full-size pixels), so the tonemap mixes the blur in there even where the pixel is sharp.
+// Gather blur at half size (Gustafsson 2018, single-pass bokeh): a sample counts where its own CoC reaches the pixel.
 
 layout(set = 0, binding = 0) uniform sampler2D halfColor; // step 2: colour, alpha the signed CoC (full-size pixels)
 

@@ -6,7 +6,6 @@
 
 namespace Hydro
 {
-	// Sprites write the entity ID in the Editor view.
 	static std::vector<std::string> GetSpriteWrites(bool editorView)
 	{
 		std::vector<std::string> writes = { "SceneColor" };

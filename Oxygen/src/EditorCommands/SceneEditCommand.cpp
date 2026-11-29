@@ -16,7 +16,6 @@ namespace Hydro
 		return (bool)entity && entity.IsValid() ? entity : Entity{};
 	}
 
-	// The parent's children, or the roots, in list order.
 	static void GetSiblings(Scene& scene, Entity parent, std::vector<Entity>& siblings)
 	{
 		siblings.clear();
@@ -125,8 +124,7 @@ namespace Hydro
 			}
 		}
 
-		// 3. Parents and places: parents before children, siblings from the first, so every index refers to a list
-		// whose earlier places are already right.
+		// Parents before children, siblings from the first, so every index refers to a list whose earlier places are already right.
 		std::stable_sort(present.begin(), present.end(), [](const EntityState* a, const EntityState* b)
 		{
 			return a->Depth != b->Depth ? a->Depth < b->Depth : a->SiblingIndex < b->SiblingIndex;

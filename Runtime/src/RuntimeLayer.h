@@ -5,8 +5,6 @@
 
 namespace Hydro
 {
-	// Plays a project without the editor: runs its start scene on a SceneStack and shows the game over the whole
-	// window, through one full-window ImGui::Image like the editor's Game view.
 	class RuntimeLayer : public Layer
 	{
 	public:
@@ -18,9 +16,9 @@ namespace Hydro
 		virtual void OnImGuiRender() override;
 
 	private:
-		// Opens m_ProjectPath and applies its settings; false (logged) when it can't.
+		// False (logged) when it can't.
 		bool OpenProject();
-		// The project's start scene, loaded and Init'ed; null (logged) when it has none or it can't be loaded.
+		// Null (logged) when it has none or it can't be loaded.
 		Ref<Scene> LoadStartScene();
 		void UpdateFullscreenKey();
 		void ResizeView(uint32_t width, uint32_t height);

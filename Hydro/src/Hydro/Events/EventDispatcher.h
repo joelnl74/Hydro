@@ -7,8 +7,6 @@
 
 namespace Hydro
 {
-	// Event subsystem: observers subscribe per EventType; the window posts into it. Application calls Init() before
-	// the window exists and Shutdown() after it is gone.
 	class EventDispatcher
 	{
 	public:
@@ -25,7 +23,6 @@ namespace Hydro
 		{
 			auto type = postEvent.GetEventType();
 
-			// Ignore events for which we do not have an observer.
 			if (m_Observers.find(type) == m_Observers.end())
 			{
 				return;

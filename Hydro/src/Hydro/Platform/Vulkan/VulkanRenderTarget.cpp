@@ -13,7 +13,6 @@ namespace Hydro
 		}
 	}
 
-	// A layout transition of one whole image, covering every use of the targets: drawing, fragment sampling, copies.
 	static VkImageMemoryBarrier2 MakeTransition(VkImage image, VkImageAspectFlags aspect, VkImageLayout from,
 		VkImageLayout to)
 	{
@@ -83,8 +82,7 @@ namespace Hydro
 		vkCmdPipelineBarrier2(commandBuffer, &dependency);
 	}
 
-	// DEPTH_STENCIL_ATTACHMENT_OPTIMAL works for depth-only formats; DEPTH_ATTACHMENT_OPTIMAL would need the
-	// separateDepthStencilLayouts feature.
+	// DEPTH_ATTACHMENT_OPTIMAL would need the separateDepthStencilLayouts feature.
 	static VkImageAspectFlags GetDepthAspect(ImageFormat format)
 	{
 		return format == ImageFormat::DEPTH24STENCIL8 ? (VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT)

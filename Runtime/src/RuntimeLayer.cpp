@@ -116,7 +116,6 @@ namespace Hydro
 			return;
 		}
 
-		// Scripts and engine systems.
 		m_Scenes.GetActiveScene()->OnUpdateRuntime(deltaTime);
 
 		// A script may have asked for another scene or to quit (the scene was not touched while it ran).

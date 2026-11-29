@@ -8,8 +8,7 @@
 
 namespace Hydro
 {
-	// Drag and drop of assets between editor windows. The payload is the asset's handle, so a rename meanwhile is fine;
-	// files that aren't registered assets can't be dropped.
+	// The payload is the asset's handle, so a rename meanwhile is fine; unregistered files can't be dropped.
 	class AssetDragDrop
 	{
 	public:
@@ -25,8 +24,7 @@ namespace Hydro
 			}
 		}
 
-		// Call between BeginDragDropTarget / EndDragDropTarget. True (with `outHandle`) when an asset was dropped this frame;
-		// with a `type`, only assets of that type light up the target.
+		// Call between BeginDragDropTarget / EndDragDropTarget. With a `type`, only assets of that type light up the target.
 		static bool AcceptHandle(AssetHandle& outHandle, AssetType type = AssetType::None)
 		{
 			const ImGuiPayload* peek = ImGui::AcceptDragDropPayload(PayloadType, ImGuiDragDropFlags_AcceptPeekOnly);
@@ -42,7 +40,6 @@ namespace Hydro
 				return false;
 			}
 
-			// The right kind of asset: highlight the target, and deliver when the mouse is released.
 			if (ImGui::AcceptDragDropPayload(PayloadType) == nullptr)
 			{
 				return false;
@@ -52,7 +49,7 @@ namespace Hydro
 			return true;
 		}
 
-		// Like AcceptHandle for any asset, as the file's absolute path.
+		// Any asset, as the file's absolute path.
 		static bool AcceptPayload(std::filesystem::path& outPath)
 		{
 			AssetHandle handle = 0;

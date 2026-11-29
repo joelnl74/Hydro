@@ -4,8 +4,7 @@
 
 #include "sprite_common.glsl"
 
-// Sun shadow casters (R14): only depth is written. Pixels a cut-out sprite drops (alpha under 0.5, as
-// sprite_cutout.frag) cast nothing, so leaves throw dappled shadows. Uses shadow_caster.vert.
+// Depth only; pixels a cut-out sprite drops (alpha under 0.5) cast nothing.
 
 layout(location = 0) in float fragAlpha;
 layout(location = 1) in vec2 fragTexCoord;

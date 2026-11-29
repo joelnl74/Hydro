@@ -18,15 +18,14 @@ namespace Hydro
 {
 	struct Light2DPassData
 	{
-		Scope<VulkanPipeline> LightPipeline;  // lights added up in the light buffer
-		Scope<VulkanPipeline> ShadowPipeline; // blob shadows darkening it; optional on top of the lights
+		Scope<VulkanPipeline> LightPipeline;
+		Scope<VulkanPipeline> ShadowPipeline;
 		Scope<VulkanDescriptorBuilder> CompositeLayoutDescriptorSet;
 		Scope<VulkanPipeline> CompositePipeline;
 	};
 
 	static Light2DPassData* s_Data = nullptr;
 
-	// Lights are drawn as quads through the view's camera set.
 	static Scope<VulkanPipeline> BuildLightPipeline(VulkanShader& shader, BlendMode blend)
 	{
 		PipelineSpecification specification;
@@ -41,7 +40,7 @@ namespace Hydro
 		return CreateScope<VulkanPipeline>(specification);
 	}
 
-	// Set 0 of the composite shader: the light buffer. Only its layout is used; each lit view gets a per-frame set.
+	// Only its layout is used; each lit view gets a per-frame set.
 	static Scope<VulkanDescriptorBuilder> BuildLightBufferDescriptorSet()
 	{
 		const VulkanImageInfo& image = GetTexture2DData(*QuadBatcher::GetWhiteTexture()).Image->GetVulkanImageInfo();
@@ -54,7 +53,6 @@ namespace Hydro
 		return descriptorSet;
 	}
 
-	// One triangle over the whole view (no vertex buffer), multiplied over what the scene pass has drawn.
 	static Scope<VulkanPipeline> BuildCompositePipeline(VulkanShader& shader)
 	{
 		PipelineSpecification specification;
@@ -206,8 +204,7 @@ namespace Hydro
 			view.LightTarget->Resize(width, height);
 		}
 
-		// One quad per light, covering its radius. Texture coordinates run -1..1, which light.frag turns into the distance
-		// to the light; the "texture index" carries the number of bands (0 = smooth).
+		// Texture coordinates run -1..1 (light.frag's distance); the texture index carries the number of bands.
 		const float bands = settings.LightFalloff == LightFalloffStyle::Banded ? (float)std::min(std::max(settings.LightBands, 2u), 32u)
 			: 0.0f;
 		static const glm::vec2 corners[4] = { { -1.0f, -1.0f }, { 1.0f, -1.0f }, { 1.0f, 1.0f }, { -1.0f, 1.0f } };
@@ -254,8 +251,7 @@ namespace Hydro
 			view.LightVertexBuffers[frame]->SetData(view.LightVertices.data(), view.LightVertices.size() * sizeof(QuadVertex));
 		}
 
-		// A per-frame set, gone when this frame slot is reused, so a resized light buffer needs no rewrite. Every element
-		// of the shader's array points at this frame's light image.
+		// A per-frame set, gone when the frame slot is reused, so a resized light buffer needs no rewrite.
 		const VulkanImageInfo& lightImage = view.LightTarget->GetImage(frame).GetVulkanImageInfo();
 		std::array<VkDescriptorImageInfo, VulkanDescriptorBuilder::MaxImageArraySize> imageInfos{};
 		for (VkDescriptorImageInfo& imageInfo : imageInfos)
@@ -278,7 +274,7 @@ namespace Hydro
 		write.pImageInfo = imageInfos.data();
 		vkUpdateDescriptorSets(Renderer::GetVulkanDevice().GetDevice(), 1, &write, 0, nullptr);
 
-		// Cleared to the ambient light, every point light added on top. End makes it readable by the composite.
+		// Cleared to the ambient light.
 		Statistics& stats = ViewRenderer::GetFrameStats();
 		PassTimers::BeginLitView();
 		PassTimers::WritePhase(commandBuffer, frame, TimerPhase::LightBuffer, false);
@@ -320,7 +316,7 @@ namespace Hydro
 	void Light2DPass::RecordComposite(RenderPassContext& context)
 	{
 		RenderViewData& view = context.View;
-		// Built for the view's attachments; it never writes entity IDs.
+		// Never writes entity IDs.
 		VulkanPipeline* pipeline = ViewPipelineCache::Get(ViewPipelineKind::Composite, *view.Target, false, false, view.PassColorTarget);
 		if (pipeline == nullptr)
 		{

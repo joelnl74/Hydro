@@ -38,7 +38,7 @@ namespace Hydro
 		return AnimationLoopMode::Loop;
 	}
 
-	// A frame's sprite by name, or by index when it is a plain number. -1 when it matches neither.
+	// By name, or by index when it is a plain number. -1 when it matches neither.
 	static int32_t ResolveSprite(const Texture2D& texture, const std::string& value)
 	{
 		const int32_t byName = texture.FindSprite(value);
@@ -58,7 +58,7 @@ namespace Hydro
 		return -1;
 	}
 
-	// The texture's path as written in the file: relative to the .hyanim's folder when possible.
+	// Relative to the .hyanim's folder when possible.
 	static std::string ToSavedTexturePath(const std::filesystem::path& texturePath, const std::filesystem::path& animationFile)
 	{
 		std::error_code error;

@@ -181,8 +181,8 @@ namespace Hydro
 
 	static bool EndFile(YAML::Emitter& out, std::string& text)
 	{
-		out << YAML::EndMap; // the section
-		out << YAML::EndMap; // the file
+		out << YAML::EndMap;
+		out << YAML::EndMap;
 		if (out.good() == false)
 		{
 			HY_CORE_ERROR("DataSerializer: can't write the data: {}", out.GetLastError());

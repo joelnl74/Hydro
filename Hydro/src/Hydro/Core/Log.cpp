@@ -12,8 +12,7 @@
 
 namespace Hydro
 {
-	// The last Log::MaxKeptMessages messages of both loggers (a ring buffer), for the application to show. spdlog
-	// calls sink_it_ with the sink's mutex held.
+	// spdlog calls sink_it_ with the sink's mutex held.
 	class LogHistorySink : public spdlog::sinks::base_sink<std::mutex>
 	{
 	public:

@@ -13,8 +13,6 @@
 
 namespace Hydro
 {
-	// ---- Random numbers (xorshift32: small, fast, repeatable from a seed) ---------
-
 	static uint32_t NextRandom(uint32_t& state)
 	{
 		uint32_t x = state;
@@ -43,8 +41,6 @@ namespace Hydro
 		return mixed == 0 ? 1u : mixed;
 	}
 
-	// ---- Buffers ------------------------------------------------------------------
-
 	static void ResizeBuffer(ParticleSimulation2D::ParticleBuffer& buffer, uint32_t capacity)
 	{
 		buffer.Position.resize(capacity);
@@ -56,7 +52,6 @@ namespace Hydro
 		buffer.AngularVelocity.resize(capacity);
 	}
 
-	// Moves particle `from` into slot `to` (swap-remove).
 	static void MoveParticle(ParticleSimulation2D::ParticleBuffer& buffer, uint32_t to, uint32_t from)
 	{
 		buffer.Position[to] = buffer.Position[from];
@@ -122,8 +117,6 @@ namespace Hydro
 			buffer = ParticleBuffer();
 		}
 	}
-
-	// ---- Emission and simulation --------------------------------------------------
 
 	uint32_t ParticleSimulation2D::Emit(EmitterRuntime& runtime, const ParticleEmitter2DComponent& emitter, const glm::vec2& origin,
 		uint32_t count)
@@ -338,8 +331,6 @@ namespace Hydro
 		m_Stats = {};
 	}
 
-	// ---- Game control -------------------------------------------------------------
-
 	void ParticleSimulation2D::Play(entt::entity emitter)
 	{
 		EmitterRuntime& runtime = GetOrCreate(emitter);
@@ -398,8 +389,6 @@ namespace Hydro
 		return found != m_Emitters.end() ? &found->second : nullptr;
 	}
 
-	// ---- System -------------------------------------------------------------------
-
 	void UpdateParticles(Scene& scene, const SystemContext& context)
 	{
 		if (context.IsPlaying == false)
@@ -412,9 +401,7 @@ namespace Hydro
 		}
 	}
 
-	// ---- Particles2D --------------------------------------------------------------
-
-	// The scene's ParticleSimulation2D when `entity` is a live emitter in a running scene, else nullptr.
+	// nullptr unless `entity` is a live emitter in a running scene.
 	static ParticleSimulation2D* FindParticleSimulation2D(Entity entity)
 	{
 		if ((bool)entity == false || entity.GetScene() == nullptr || entity.GetScene()->m_Registry.valid(entity) == false)

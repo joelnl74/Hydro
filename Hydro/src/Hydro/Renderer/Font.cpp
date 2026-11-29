@@ -9,7 +9,6 @@
 
 namespace Hydro
 {
-	// One line of a BMFont text file: its tag ("char", "common"...) and key=value pairs (quoted values may hold spaces).
 	struct BMFontLine
 	{
 		std::string Tag;

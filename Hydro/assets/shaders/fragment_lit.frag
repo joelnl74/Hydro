@@ -6,9 +6,6 @@
 #include "lighting.glsl"
 #include "surface_derivatives.glsl"
 
-// fragment.frag under forward lighting (plan M6): translucent and decal sprites lit by the view's sun,
-// ambient and point/spot lights, then fogged. Uses vertex.vert.
-
 layout(location = 0) in vec4 fragColor;
 layout(location = 1) in vec2 fragTexCoord;
 layout(location = 2) flat in float texIndex;
@@ -18,15 +15,14 @@ layout(location = 5) in vec3 fragShadowPos;
 layout(location = 6) flat in vec3 fragEmission;
 
 layout(location = 0) out vec4 outColor;
-layout(location = 1) out int outEntityID; // see fragment.frag
+layout(location = 1) out int outEntityID;
 
-// Sprites are paper: lit from behind they still show (the wrap), so a character walking away from the
-// sun isn't a black cut-out.
+// Wrap lighting: a sprite lit from behind still shows instead of going black.
 const float SpriteWrap = 1.5;
 
 void main()
 {
-	// Before the discard: how the positions change across the screen, for the pixel snap.
+	// Derivatives must be taken before the discard.
 	SurfaceDerivatives surface = GetSurfaceDerivatives(fragWorldPos, fragTexCoord);
 	SurfaceDerivatives shadowSurface = GetSurfaceDerivatives(fragShadowPos, fragTexCoord);
 	vec4 color = SampleTexture(int(texIndex), fragTexCoord) * fragColor;
@@ -34,7 +30,7 @@ void main()
 	{
 		discard;
 	}
-	// Pixel snap (#136): light, shadow and fog at the centre of the texel, so they step with the sprite's pixels.
+	// Pixel snap: light, shadow and fog at the texel centre, so they step with the sprite's pixels.
 	vec3 position = fragWorldPos;
 	vec3 shadowPosition = fragShadowPos;
 	if (SnapsToTexels())
@@ -44,7 +40,7 @@ void main()
 		shadowPosition += TexelCentreOffset(shadowSurface, fragTexCoord, size);
 	}
 	vec3 lit = color.rgb * ComputeLighting(position, QuadNormal(fragWorldPos), SpriteWrap, SunShadowSprite(shadowPosition));
-	// Emission (plan P3) after the lighting, so a flame isn't darkened by night or shadow; fogged like the rest.
+	// After the lighting, so a flame isn't darkened by night or shadow.
 	lit += color.rgb * fragEmission;
 	outColor = vec4(ApplyFog(lit, position), color.a);
 	outEntityID = entityID;

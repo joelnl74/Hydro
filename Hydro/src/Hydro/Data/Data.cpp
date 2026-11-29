@@ -13,8 +13,6 @@
 
 namespace Hydro
 {
-	// ---- Lookups -----------------------------------------------------------------------------------------
-
 	// Each problem a lookup finds is logged once per run, not every time a script asks.
 	static void WarnOnce(const std::string& key, const std::string& text)
 	{
@@ -36,7 +34,6 @@ namespace Hydro
 		return type != nullptr ? type->Name : std::string("an unregistered type (is it marked HY_DATA?)");
 	}
 
-	// The registered asset behind `handle` if it is of `expected` type; warned once (keyed by `what`) otherwise.
 	static const AssetMetadata* FindDataAsset(AssetHandle handle, AssetType expected, const char* what)
 	{
 		const AssetMetadata* metadata = AssetManager::GetMetadata(handle);
@@ -189,8 +186,6 @@ namespace Hydro
 		return it->second.Get();
 	}
 
-	// ---- Validation --------------------------------------------------------------------------------------
-
 	static std::string JoinPath(const std::string& parent, const std::string& child)
 	{
 		return parent.empty() ? child : parent + "." + child;
@@ -199,7 +194,6 @@ namespace Hydro
 	static void CheckReferences(const DataTypeInfo& type, const void* object, const std::string& path, const std::string& row,
 		DataReport& report);
 
-	// An asset reference: registered, its file there, of the field's asset type and, for data, of its data type.
 	static void CheckAssetReference(const DataField& field, AssetHandle handle, const std::string& path, const std::string& row,
 		DataReport& report)
 	{
@@ -239,7 +233,6 @@ namespace Hydro
 		}
 	}
 
-	// A row reference: both halves set, the table there and of the field's row type, the row in it.
 	static void CheckRowReference(const DataField& field, const DataRowRef& ref, const std::string& path, const std::string& row,
 		DataReport& report)
 	{
@@ -327,7 +320,7 @@ namespace Hydro
 		}
 	}
 
-	// Why a data file doesn't load: read it again for the report (the loader has only logged it).
+	// Read again for the report: the loader has only logged it.
 	static void ReportUnreadable(AssetHandle handle, AssetType type, DataReport& report)
 	{
 		std::ifstream in(AssetManager::GetAbsolutePath(handle), std::ios::binary);

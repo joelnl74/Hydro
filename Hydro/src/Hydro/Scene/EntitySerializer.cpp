@@ -92,8 +92,7 @@ namespace Hydro
 		// CreateEntityWithUUID adds the Tag + ID components.
 		Entity entity = scene.CreateEntityWithUUID(uuid, name);
 
-		// Only when loading a scene: the parent is in the same file, and the loader orders the list afterwards
-		// (Scene::RepairHierarchy). Prefab instances get new UUIDs and are linked by PrefabSerializer::Instantiate.
+		// Only when loading a scene; prefab instances get new UUIDs and are linked by PrefabSerializer::Instantiate.
 		if (keepUUID)
 		{
 			if (auto relationshipNode = entityNode["RelationshipComponent"])

@@ -11,8 +11,6 @@
 
 namespace Hydro
 {
-	// Oxygen's command line (--project, --scene, --play, --frames, --capture, --validate, --exit; --help lists them),
-	// so a scene can be opened, played, captured and checked unattended. See docs/TestBed.md.
 	struct EditorLaunchOptions
 	{
 		std::filesystem::path Project;
@@ -27,8 +25,6 @@ namespace Hydro
 		bool IsAutomated() const { return Capture.empty() == false || Validate || Exit; }
 	};
 
-	// Does what the command line asked for: opens its project and scene, then validates or plays; afterwards counts
-	// frames, captures the Game view and quits. Opening and playing are EditorLayer's, reached through the callbacks.
 	class EditorLaunch
 	{
 	public:
@@ -38,18 +34,17 @@ namespace Hydro
 
 		EditorLaunch(const EditorLaunchOptions& options, EditorContext& context, GameViewport& gameViewport);
 
-		// After the startup project: the command line's project and scene, then --validate (quits) or --play.
+		// After the startup project.
 		void Apply();
-		// Every frame: counts frames for --frames, then captures (--capture) and quits (--exit).
 		void Update();
 
 		bool IsAutomated() const { return m_Options.IsAutomated(); }
 		bool HasProject() const { return m_Options.Project.empty() == false; }
 
 	private:
-		// A scene by name (in the project's Assets/Scenes) or path; empty when there is none.
+		// By name (in the project's Assets/Scenes) or path; empty when there is none.
 		static std::filesystem::path FindScene(const std::string& nameOrPath);
-		// Loads every scene of the project into a scratch scene; true when none warned.
+		// True when none warned.
 		static bool ValidateProject();
 
 	private:

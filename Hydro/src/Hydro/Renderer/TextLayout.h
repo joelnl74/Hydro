@@ -22,7 +22,7 @@ namespace Hydro
 		float LineSpacing = 1.0f;        // times the font's line height
 	};
 
-	// One glyph to draw, in pixels from the text's top-left corner (Y down), and where it is in its font page.
+	// In pixels from the text's top-left corner (Y down).
 	struct TextGlyphQuad
 	{
 		glm::vec2 Min{ 0.0f, 0.0f };          // top-left
@@ -41,15 +41,14 @@ namespace Hydro
 		uint32_t CharacterCount = 0;          // characters that count for VisibleCharacters (not spaces or line breaks)
 	};
 
-	// Lays text out in a bitmap font, in whole pixels: UTF-8, line breaks, wrapping, kerning, horizontal alignment. The
-	// layout never depends on how much is shown, so a typewriter reveal never moves anything.
+	// The layout never depends on how much is shown, so a typewriter reveal never moves anything.
 	class TextLayout
 	{
 	public:
-		// Clears and fills `result` (keeping its capacity). Missing characters draw as '?'; with `font`, each is logged once.
+		// Missing characters draw as '?'; with `font`, each is logged once.
 		static void Layout(const std::string& text, const FontData& data, const TextLayoutProperties& properties, TextLayoutResult& result,
 			const Font* font = nullptr);
-		// The next code point at `position` (moved past it). A malformed sequence gives U+FFFD and moves one byte.
+		// A malformed sequence gives U+FFFD and moves one byte.
 		static uint32_t DecodeUTF8(const std::string& text, size_t& position);
 	};
 }

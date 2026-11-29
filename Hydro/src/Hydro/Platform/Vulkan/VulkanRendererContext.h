@@ -7,8 +7,6 @@
 
 namespace Hydro
 {
-	// Owns the Vulkan instance, debug messenger, window surface and device; a part of the Renderer
-	// (Renderer::GetRendererContext, Renderer::GetVulkanDevice).
 	class VulkanRendererContext
 	{
 	public:

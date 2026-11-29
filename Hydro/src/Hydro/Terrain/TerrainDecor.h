@@ -8,8 +8,7 @@ namespace Hydro
 	class TerrainAnalysis;
 	struct TerrainMeshBuilder;
 
-	// Generated terrain decor: the instances of a terrain's decor rules, placed from the seed and the data (nothing
-	// stored), as cut-out quads and small boxes in the chunk's Parts mesh, so they cast shadows and need no entities.
+	// Placed from the seed and the data (nothing stored), as quads and boxes in the chunk's Parts mesh so they cast shadows.
 	class TerrainDecor
 	{
 	public:

@@ -16,7 +16,7 @@ namespace Hydro
 		return snapshot;
 	}
 
-	// The rectangle (in elements of `channels` values) where `a` and `b` differ; false when they don't.
+	// False when they don't differ.
 	template<typename T>
 	static bool FindChanges(const std::vector<T>& a, const std::vector<T>& b, uint32_t width, uint32_t channels, TerrainRect& rect)
 	{

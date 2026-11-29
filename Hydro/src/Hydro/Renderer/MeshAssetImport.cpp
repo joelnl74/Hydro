@@ -13,11 +13,8 @@
 #include <fstream>
 #include <iterator>
 
-// The asset side of a model import: the model's images and materials become project assets with stable handles.
-
 namespace Hydro
 {
-	// A file name part without characters Windows doesn't allow.
 	static std::string ToFileNamePart(std::string name)
 	{
 		for (char& c : name)
@@ -41,7 +38,7 @@ namespace Hydro
 		return true;
 	}
 
-	// True when `stem` is `expected` or `expected` followed by " <number>" (a second material of the same name).
+	// `expected`, or `expected` followed by " <number>" (a second material of the same name).
 	static bool StemIs(const std::string& stem, const std::string& expected)
 	{
 		if (stem == expected)
@@ -55,8 +52,7 @@ namespace Hydro
 		return std::all_of(stem.begin() + (std::ptrdiff_t)expected.size() + 1, stem.end(), [](char c) { return c >= '0' && c <= '9'; });
 	}
 
-	// A re-exported model may list its images and materials in another order, so a mapping is only kept while its
-	// file still carries the name; otherwise the same-named file is found again (or made).
+	// A re-export may reorder images and materials: a mapping is kept only while its file still carries the name.
 	static bool ImageFileCarriesName(AssetHandle handle, const std::string& name)
 	{
 		const std::string stem = AssetManager::GetAbsolutePath(handle).stem().u8string();
@@ -64,7 +60,6 @@ namespace Hydro
 		return underscore != std::string::npos && stem.compare(underscore + 1, std::string::npos, ToFileNamePart(name)) == 0;
 	}
 
-	// An image file an earlier import made for an image of this name, at any index; empty when there is none.
 	static std::filesystem::path FindImageFile(const std::filesystem::path& folder, const std::string& name, const std::string& extension)
 	{
 		std::error_code error;
@@ -99,8 +94,7 @@ namespace Hydro
 		return true;
 	}
 
-	// The texture asset for image `index`, made the first time: an embedded image is written to "<model>.textures/",
-	// an external file is registered where it is. 0 when there is none (logged).
+	// Made the first time: an embedded image is written to "<model>.textures/", an external file is registered in place.
 	static AssetHandle ResolveImage(const ImportedModel& model, uint32_t index, const std::filesystem::path& modelPath,
 		MeshImportMapping& mapping)
 	{
@@ -191,7 +185,7 @@ namespace Hydro
 		}
 	}
 
-	// The material asset for material `index`, made the first time next to the model. Never rewritten: it may be edited.
+	// Made the first time next to the model. Never rewritten: it may be edited.
 	static AssetHandle ResolveMaterial(const ImportedModel& model, uint32_t index, const std::filesystem::path& modelPath,
 		MeshImportMapping& mapping)
 	{

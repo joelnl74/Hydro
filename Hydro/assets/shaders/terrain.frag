@@ -5,12 +5,8 @@
 #include "lighting.glsl"
 #include "normal_mapping.glsl"
 
-// A terrain's top surface (Terrain plan, "Surface"; scripts/terrain/splat.py is the reference): per art pixel
-// (1/32 m) the layer whose painted weight plus edge noise plus texture height is highest wins. Near the border (Blend)
-// its colour is mixed with the runner-up's in two steps (75 %, 50 %), so borders soften but stay pixel art; with
-// Blend 0 and HeightBlend 0 a layer has the hard pixel borders of TR1. Lit and fogged like mesh.frag, with the
-// layers' normal maps (their materials' Normal) sampled and mixed like their albedos. Runs on mesh.vert: fragUV is the position in the terrain's
-// own space (TerrainMesher), so the pattern doesn't move with the entity.
+// Per art pixel the layer with the highest painted weight + edge noise + texture height wins; near the border its
+// colour mixes with the runner-up's in two steps. fragUV is in the terrain's own space, so the pattern stays put.
 
 layout(location = 0) in vec2 fragUV;
 layout(location = 1) in vec4 fragColor;
@@ -34,22 +30,18 @@ layout(set = 1, binding = 2) uniform sampler2D layer0;
 layout(set = 1, binding = 3) uniform sampler2D layer1;
 layout(set = 1, binding = 4) uniform sampler2D layer2;
 layout(set = 1, binding = 5) uniform sampler2D layer3;
-// The layers' normal maps (tangent space, green up; the flat normal for a layer without one).
 layout(set = 1, binding = 6) uniform sampler2D layerNormal0;
 layout(set = 1, binding = 7) uniform sampler2D layerNormal1;
 layout(set = 1, binding = 8) uniform sampler2D layerNormal2;
 layout(set = 1, binding = 9) uniform sampler2D layerNormal3;
 
 layout(location = 0) out vec4 outColor;
-// The Editor view's entity-ID attachment; ignored in views without it.
 layout(location = 1) out int outEntityID;
 
 const float ArtPixelsPerMetre = 32.0;
-// Hash tags, as in scripts/terrain/terrain_mesher.py.
 const uint TagSplatCluster = 4u;
 const uint TagSplatPixel = 5u;
 
-// terrain_mesher.hash_u32, one value at a time.
 uint HashStep(uint h, uint value)
 {
 	h ^= value;
@@ -62,7 +54,6 @@ uint HashStep(uint h, uint value)
 	return h;
 }
 
-// hash01(seed, x, y, layer, tag)
 float Hash01(uint seed, int x, int y, int layer, uint tag)
 {
 	uint h = 0x811C9DC5u;
@@ -74,8 +65,7 @@ float Hash01(uint seed, int x, int y, int layer, uint tag)
 	return float(h) / 4294967296.0;
 }
 
-// splat.edge_noise: value noise with a lattice every `cluster` art pixels (smoothstep between), plus a share of
-// per-pixel noise. 0..1.
+// Value noise with a lattice every `cluster` art pixels plus a share of per-pixel noise. 0..1.
 float EdgeNoise(ivec2 pixel, int layer)
 {
 	uint seed = surface.seed.x;
@@ -106,7 +96,6 @@ vec4 SampleLayer(int layer, vec2 position)
 	}
 }
 
-// A layer's normal map at `position` (terrain space, metres), decoded with its strength (DecodeTangentNormal).
 vec3 SampleLayerNormal(int layer, vec2 position)
 {
 	float strength = surface.layerTiling[layer].z;
@@ -126,7 +115,7 @@ vec3 SampleLayerNormal(int layer, vec2 position)
 	return DecodeTangentNormal(encoded, strength);
 }
 
-// Brightness of an albedo, as its height for HeightBlend.
+// An albedo's brightness stands in for its height (HeightBlend).
 float Luminance(vec3 colour)
 {
 	return dot(colour, vec3(0.299, 0.587, 0.114));
@@ -134,18 +123,16 @@ float Luminance(vec3 colour)
 
 void main()
 {
-	// The tangent frame follows the terrain's own space (fragUV), continuous across art pixels; taken before any return.
+	// Taken before any return.
 	SurfaceDerivatives derivatives = GetSurfaceDerivatives(fragWorldPos, fragUV);
 
-	// 1. The art pixel this fragment is in (in the terrain's space) and its centre.
 	ivec2 pixel = ivec2(floor(fragUV * ArtPixelsPerMetre));
 	vec2 centre = (vec2(pixel) + 0.5) / ArtPixelsPerMetre;
 
-	// 2. The painted weights there (filtered between texels: constant within an art pixel, smooth across the map).
+	// Filtered between texels: constant within an art pixel, smooth across the map.
 	vec4 weights = texture(weightMap, centre * surface.weightMap.xy);
 
-	// 3. Weight plus edge noise plus texture height per layer; the highest wins (the first on a tie, like numpy's
-	// argmax), the second highest is the one it blends with.
+	// The highest score wins (the first on a tie); the second highest is the one it blends with.
 	int layerCount = int(surface.weightMap.z + 0.5);
 	int best = 0;
 	int second = 0;
@@ -159,8 +146,7 @@ void main()
 			break;
 		}
 		albedos[layer] = SampleLayer(layer, centre);
-		// The height is the texture's own brightness (the tint is a colour, not a height), so a darker tinted copy
-		// of a layer (shade) has the same height and only the weights decide between them.
+		// Height is the texture's own brightness, not the tint's, so a darker tinted copy of a layer has the same height.
 		float height = Luminance(albedos[layer].rgb / max(surface.layerTint[layer].rgb, vec3(1.0e-3)));
 		float score = weights[layer] + (EdgeNoise(pixel, layer) - 0.5) * surface.roughness[layer]
 			+ (height - 0.5) * surface.heightBlend[layer];
@@ -178,8 +164,7 @@ void main()
 		}
 	}
 
-	// 4. The winner's albedo at the art pixel's centre, mixed with the runner-up's inside the blend band: 50 % where
-	// the scores tie, 75 % halfway out, the winner alone beyond.
+	// Mixed with the runner-up inside the blend band: 50 % where the scores tie, 75 % halfway out.
 	vec4 albedo = albedos[best];
 	float band = 0.5 * (surface.blend[best] + surface.blend[second]);
 	float share = 1.0;
@@ -202,7 +187,7 @@ void main()
 	{
 		normal = -normal;
 	}
-	// Pixel snap (#136): light, shadow and fog at the art pixel's centre, as the albedo already is.
+	// Pixel snap: light, shadow and fog at the art pixel's centre, as the albedo already is.
 	vec3 position = fragWorldPos;
 	if (SnapsToTexels())
 	{

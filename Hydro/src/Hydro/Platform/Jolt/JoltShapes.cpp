@@ -56,8 +56,7 @@ namespace Hydro
 					break;
 				case ColliderShapeType::TriangleMesh:
 				{
-					// Walkable ground as modelled (a bridge's arch, a slope): hollow triangles, allowed for static and
-					// game-moved bodies only.
+					// Hollow triangles: allowed for static and game-moved bodies only.
 					JPH::VertexList vertices;
 					vertices.reserve(shape.Points.size());
 					for (const glm::vec3& point : shape.Points)
@@ -89,7 +88,7 @@ namespace Hydro
 					{
 						points.push_back(JoltMath::ToJolt(point));
 					}
-					// The points are where the shape is: no extra offset. A sharp hull (no rounding) keeps ramps exact.
+					// A sharp hull (no rounding) keeps ramps exact.
 					position = JPH::Vec3::sZero();
 					const JPH::ShapeSettings::ShapeResult result = JPH::ConvexHullShapeSettings(points, 0.0f).Create();
 					if (result.HasError())

@@ -21,7 +21,6 @@
 
 namespace Hydro
 {
-	// The colours the editor already uses for problems, readable on dark and light themes.
 	static const ImVec4 s_ErrorColor = { 0.9f, 0.4f, 0.4f, 1.0f };
 	static const ImVec4 s_WarningColor = { 0.9f, 0.7f, 0.3f, 1.0f };
 
@@ -47,7 +46,6 @@ namespace Hydro
 		return ImGui::InputText(id, text.data(), text.capacity() + 1, ImGuiInputTextFlags_CallbackResize, StringResizeCallback, &text);
 	}
 
-	// A value kept from the file, as one line ("Weapon", "[1, 2]").
 	static std::string DumpNode(const YAML::Node& node)
 	{
 		if (node.IsScalar())
@@ -59,8 +57,7 @@ namespace Hydro
 		return out.c_str();
 	}
 
-	// Clamps Int / Float / vector components into the field's Range once the field is left. Files are not clamped:
-	// validation warns about them instead.
+	// Files are not clamped: validation warns about them instead.
 	static bool ClampOnLeave(const DataField& field, float* components, int count)
 	{
 		if (ImGui::IsItemDeactivatedAfterEdit() == false || field.HasRange() == false)
@@ -81,7 +78,7 @@ namespace Hydro
 
 	static DataFieldRenderer::EntityRefWidget s_EntityRefWidget;
 
-	// The widget for a value of a "flat" kind (everything but Struct and List), filling the current item width.
+	// Every kind but Struct and List.
 	static bool DrawValueWidget(const DataField& field, const DataValueType& valueType, void* value)
 	{
 		switch (valueType.Kind)
@@ -189,7 +186,7 @@ namespace Hydro
 		return false;
 	}
 
-	// A one-line summary of a struct list entry for its header: its first non-empty text field, shortened.
+	// Its first non-empty text field, shortened.
 	static std::string SummarizeStruct(const DataTypeInfo& type, const void* object)
 	{
 		for (const DataField& field : type.Fields)
@@ -215,7 +212,6 @@ namespace Hydro
 		Remove
 	};
 
-	// The up / down / remove buttons of a list entry, right-aligned on the current line.
 	static ListAction DrawEntryButtons(size_t index, size_t size)
 	{
 		ListAction action = ListAction::None;
@@ -259,8 +255,7 @@ namespace Hydro
 		return button * 3.0f + 4.0f + style.ItemSpacing.x;
 	}
 
-	// A list field: a foldout with its entries, each with up, down and remove, and Add at the end. The kept values
-	// of struct entries move with them.
+	// The kept values of struct entries move with them.
 	static bool DrawList(const char* label, const DataField& field, void* list, DataKeptValues& kept, bool readOnly)
 	{
 		const DataListOps& ops = *field.Type.List;

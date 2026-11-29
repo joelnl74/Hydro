@@ -13,7 +13,6 @@ namespace Hydro
 {
 	struct SystemContext;
 
-	// A ray's first hit in the 3D world.
 	struct RaycastHit3D
 	{
 		Entity HitEntity;
@@ -25,13 +24,12 @@ namespace Hydro
 	struct CharacterGround
 	{
 		bool IsGrounded = false; // standing on walkable ground (not too steep)
-		Entity GroundEntity;     // the entity under it, when there is one
+		Entity GroundEntity;
 		glm::vec3 Normal{ 0.0f, 0.0f, 1.0f };
 		float SlopeDegrees = 0.0f;
 	};
 
-	// The 3D physics world (Jolt) of one running Scene, made at Scene::OnRuntimeStart; Jolt types stay in the .cpp.
-	// Characters own their transform (interpolated), kinematic bodies follow it; see docs/SceneAndECS.md, Physics.
+	// Characters own their transform (interpolated), kinematic bodies follow it. Jolt types stay in the .cpp.
 	class PhysicsWorld3D
 	{
 	public:
@@ -43,7 +41,7 @@ namespace Hydro
 		PhysicsWorld3D(const PhysicsWorld3D&) = delete;
 		PhysicsWorld3D& operator=(const PhysicsWorld3D&) = delete;
 
-		// This update's trigger events (a character B entering or leaving a trigger A). Rebuilt by every Step.
+		// Rebuilt by every Step.
 		struct Event
 		{
 			enum class Type : uint8_t { TriggerBegin, TriggerEnd };
@@ -53,10 +51,9 @@ namespace Hydro
 		};
 		const std::vector<Event>& GetEvents() const { return m_Events; }
 
-		// Makes new bodies, moves kinematic bodies, runs the fixed steps, writes characters' blended positions back.
 		void Step(const SystemContext& context);
 
-		// Returns the triggers a destroyed character was inside, so the scene can send OnTriggerExit (#150).
+		// Returns the triggers a destroyed character was inside, so the scene can send OnTriggerExit.
 		std::vector<entt::entity> OnEntityDestroyed(entt::entity handle);
 
 		bool HasBody(entt::entity handle) const;
@@ -67,12 +64,11 @@ namespace Hydro
 		// Metres per second along X and Y (gravity and the ground decide Z). Kept until changed.
 		bool SetCharacterVelocity(entt::entity handle, const glm::vec3& velocity);
 		bool GetCharacterGround(entt::entity handle, CharacterGround& ground) const;
-		// Feet at the simulated position (not the blended one). False when the entity has no character.
+		// Feet at the simulated position, not the blended one.
 		bool GetCharacterCapsule(entt::entity handle, glm::vec3& feet, float& radius, float& height) const;
 
-		// The first hit on the segment, on the layers in `layerMask` (bit 1 << layer).
+		// `layerMask`: bit 1 << layer.
 		bool Raycast(const glm::vec3& from, const glm::vec3& to, uint32_t layerMask, RaycastHit3D& hit) const;
-		// Entities with a body on those layers overlapping the sphere, without repeats.
 		void OverlapSphere(const glm::vec3& centre, float radius, uint32_t layerMask, std::vector<Entity>& entities) const;
 
 	private:

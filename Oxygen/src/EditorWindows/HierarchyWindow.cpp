@@ -16,15 +16,12 @@
 
 namespace Hydro
 {
-	// Drag-and-drop payload of a hierarchy row: the dragged entt::entity.
 	static const char* s_EntityPayloadType = "HYDRO_HIERARCHY_ENTITY";
 
-	// The share of a row's height, at its top and bottom, that drops before or after it as a sibling; the middle
-	// makes the dragged entity its child.
+	// At a row's top and bottom, a drop makes a sibling; the middle makes the dragged entity its child.
 	static constexpr float SiblingDropEdge = 0.25f;
 
-	// The font new UI text gets: a smooth font nearest 30 px (body text on the 1920 x 1080 canvas), else the first
-	// pixel font; ties go to the first by path. 0 when the project has none.
+	// A smooth font nearest 30 px, else the first pixel font; ties go to the first by path. 0 when the project has none.
 	static AssetHandle FindDefaultFont()
 	{
 		AssetHandle found = 0;
@@ -90,7 +87,6 @@ namespace Hydro
 		m_Pending = {};
 
 		// "###Hierachy" keeps the window's ImGui ID from before the rename, so saved docking layouts still find it.
-		// Collapsed or a hidden tab: nothing to list.
 		if (ImGui::Begin("Hierarchy###Hierachy") == false)
 		{
 			ImGui::End();
@@ -233,8 +229,7 @@ namespace Hydro
 	{
 		m_Rows.clear();
 
-		// Rows that aren't drawn can't ask TreeNodeEx whether they are open, so read the state it keeps (by the same ID
-		// as DrawRow's tree node; rows start open).
+		// Rows that aren't drawn can't ask TreeNodeEx whether they are open, so read the state it keeps (rows start open).
 		ImGuiStorage* foldState = ImGui::GetStateStorage();
 		// While folded rows' descendants are skipped: rows deeper than this are hidden.
 		uint32_t hideDeeperThan = UINT32_MAX;
@@ -299,8 +294,7 @@ namespace Hydro
 			flags |= ImGuiTreeNodeFlags_Selected;
 		}
 
-		// The ID is the entity's UUID, so a row stays folded or open while it moves around the tree. Whether it is open
-		// is read back in CollectRows, next frame.
+		// The ID is the entity's UUID, so a row stays folded or open while it moves around the tree.
 		ImGui::TreeNodeEx((void*)id, flags, "%s", name.c_str());
 		// Clicking the arrow only folds or unfolds.
 		if (ImGui::IsItemClicked() && ImGui::IsItemToggledOpen() == false)
@@ -548,7 +542,6 @@ namespace Hydro
 			rect.SizeDelta = { 380.0f, 56.0f };
 			element.AddComponent<UIImageComponent>().Color = { 0.16f, 0.17f, 0.22f, 0.9f };
 			element.AddComponent<UIButtonComponent>();
-			// Its label fills it.
 			Entity label = scene.CreateEntity("Text");
 			UIRectComponent& labelRect = label.AddComponent<UIRectComponent>();
 			labelRect.AnchorMin = { 0.0f, 0.0f };
@@ -629,8 +622,7 @@ namespace Hydro
 		case PendingEdit::Type::MakeChild:
 		case PendingEdit::Type::MakeRoot:
 		{
-			// Only the subject changes (its parent, its place and, under a new parent, its local transform); its
-			// subtree moves with it.
+			// Only the subject changes; its subtree moves with it.
 			const char* verb = edit.Kind == PendingEdit::Type::MakeChild ? "Reparent "
 				: (edit.Kind == PendingEdit::Type::MakeRoot ? "Unparent " : "Move ");
 			SceneEditScope undo = m_Context.BeginSceneEdit(verb + edit.Subject.GetName());

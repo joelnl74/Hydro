@@ -19,7 +19,6 @@ namespace Hydro
 		PingPong  // forwards, then backwards, and again
 	};
 
-	// One keyframe: a sprite of the set's texture, shown for Duration seconds.
 	struct SpriteAnimationFrame
 	{
 		uint32_t Sprite = 0;   // index into the texture's sprites (Texture2D::GetSprite)
@@ -43,20 +42,18 @@ namespace Hydro
 		AnimationLoopMode Loop = AnimationLoopMode::Loop;
 		bool FlipX = false; // e.g. "WalkLeft" made from the right-facing frames
 
-		// Seconds for one pass through the frames.
 		float GetLength() const;
 	};
 
 	struct SpriteAnimationSetSpecification
 	{
-		// The sprite sheet every clip's frames come from (a Multiple texture). TODO(assets): becomes an AssetHandle.
+		// TODO(assets): becomes an AssetHandle.
 		Ref<Texture2D> Texture;
 		std::vector<SpriteAnimationClip> Clips;
 		uint32_t DefaultClip = 0;
 	};
 
-	// Named clips over one texture's sprites, from a .hyanim file. Give every character the same clip names ("WalkLeft")
-	// so one script drives any of them. Immutable once made; shared in a Ref.
+	// Give every character the same clip names so one script drives any of them. Immutable once made.
 	class SpriteAnimationSet : public Asset
 	{
 	public:
@@ -65,11 +62,10 @@ namespace Hydro
 		SpriteAnimationSet(const SpriteAnimationSet&) = delete;
 		SpriteAnimationSet& operator=(const SpriteAnimationSet&) = delete;
 
-		// Reads a .hyanim file and its texture into a new, unshared set; null (logged) on failure. The asset loader uses it.
+		// Null (logged) on failure.
 		static Ref<SpriteAnimationSet> LoadUncached(const std::filesystem::path& path);
 
-		// Reads a .hyanim file and its texture; null (logged) on failure. Asset-folder files are shared by the AssetManager,
-		// others while a set from them is alive. `reload` reads them again even when shared (after a re-slice).
+		// Null (logged) on failure. `reload` reads the files again even when shared (after a re-slice).
 		static Ref<SpriteAnimationSet> LoadFromFile(const std::filesystem::path& path, bool reload = false);
 
 		static AssetType GetStaticType() { return AssetType::SpriteAnimation; }
@@ -80,11 +76,11 @@ namespace Hydro
 		const SpriteAnimationClip& GetClip(uint32_t index) const { return m_Clips[index]; }
 		// -1 when there is no clip with that name.
 		int32_t FindClip(std::string_view name) const;
-		// Index of the clip played when an animator names none; only valid when GetClipCount() > 0.
+		// Only valid when GetClipCount() > 0.
 		uint32_t GetDefaultClip() const { return m_DefaultClip; }
-		// `startClip` by name, else the default clip; -1 without clips. Quiet, so editors can show the start frame.
+		// -1 without clips. Quiet, so editors can show the start frame.
 		int32_t FindStartClip(std::string_view startClip) const;
-		// The .hyanim file it was loaded from (absolute), or empty for sets made in code.
+		// Absolute; empty for sets made in code.
 		const std::filesystem::path& GetPath() const { return m_Path; }
 
 	private:

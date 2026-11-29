@@ -15,8 +15,7 @@ namespace Hydro
 	class Entity;
 	class ScriptableEntity;
 
-	// True for a script type (a class deriving from ScriptableEntity, which declares ScriptTypeTag); false for an
-	// ECS component. Entity's component functions look script types up in the entity's NativeScriptComponent.
+	// True for a script type (derives from ScriptableEntity), false for an ECS component.
 	template<typename T, typename = void>
 	struct IsScriptType : std::false_type
 	{
@@ -27,20 +26,18 @@ namespace Hydro
 	{
 	};
 
-	// Entity's script lookups. Defined in ScriptableEntity.h, which every script includes, so Entity.h doesn't need
-	// the script headers.
+	// Defined in ScriptableEntity.h, so Entity.h doesn't need the script headers.
 	struct ScriptLookup
 	{
-		// The entity's running script that is a T (the script's own class or a class it derives from), or nullptr.
 		// Two scripts deriving from the same T: the first, with a warning once.
 		template<typename T>
 		static T* Find(const Entity& entity);
 
-		// Every running script of the entity that is a T, in binding order.
+		// In binding order.
 		template<typename T>
 		static std::vector<T*> FindAll(const Entity& entity);
 
-		// A running script that is a T, or a binding of exactly T without an instance yet (outside Play).
+		// Or a binding of exactly T without an instance yet (outside Play).
 		template<typename T>
 		static bool Has(const Entity& entity);
 	};
@@ -52,15 +49,13 @@ namespace Hydro
 		Entity(entt::entity handle, Scene* scene);
 		Entity(const Entity& other) = default;
 
-		// A live entity that isn't empty, destroyed or pending destruction. Check it on Entities kept from an earlier
-		// frame. Pending ones can still be read until their stage ends.
+		// Check it on Entities kept from an earlier frame. Pending ones can still be read until their stage ends.
 		bool IsValid() const
 		{
 			return IsAlive() && m_Scene->IsPendingDestroy(*this) == false;
 		}
 
-		// These also take a script type: the entity's running script of that class (or a derived one). Outside Play
-		// lookups find nothing and HasComponent means "bound". Debug builds assert the entity (and component) exist.
+		// These also take a script type. Outside Play lookups find nothing and HasComponent means "bound".
 		template<typename T, typename... Args>
 		T& AddComponent(Args&&... args)
 		{
@@ -105,7 +100,7 @@ namespace Hydro
 			}
 		}
 
-		// The component (or running script), or nullptr when the entity has none or doesn't exist.
+		// nullptr when the entity has none or doesn't exist.
 		template<typename T>
 		T* TryGetComponent()
 		{
@@ -140,8 +135,7 @@ namespace Hydro
 			}
 		}
 
-		// Every running script of the entity that is a T (its own class or one it derives from), in binding order.
-		// Script types only: an entity has at most one ECS component of a type.
+		// Script types only, in binding order.
 		template<typename T>
 		std::vector<T*> GetComponents() const
 		{
@@ -181,8 +175,7 @@ namespace Hydro
 			return m_Scene;
 		}
 
-		// The descendant at `path` ("Panel/Buttons/Ok"; the first child of that name at each step), or empty. For the
-		// inside of a view or prefab; other parts of the scene are EntityRef properties.
+		// `path`: "Panel/Buttons/Ok" (the first child of that name at each step); empty when not found.
 		Entity FindChild(const std::string& path) const;
 
 		UUID GetUUID() const { return GetComponent<IDComponent>().Id; }
@@ -196,7 +189,7 @@ namespace Hydro
 		bool operator!=(const Entity& other) const { return (*this == other) == false; }
 
 	private:
-		// The scene's registry still holds this handle (it ignores pending destruction).
+		// Ignores pending destruction.
 		bool IsAlive() const
 		{
 			return m_Scene != nullptr && m_EntityHandle != entt::null && m_Scene->m_Registry.valid(m_EntityHandle);

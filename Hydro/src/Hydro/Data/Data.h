@@ -1,4 +1,3 @@
-// Hydro/Data/Data.h
 #pragma once
 
 #include "Hydro/Asset/Asset.h"
@@ -20,8 +19,7 @@ namespace Hydro
 	class DefinitionAsset;
 	class DataTableAsset;
 
-	// One read-only record: a definition's values (Data::Get) or a table row (Data::GetRow). It keeps its asset alive,
-	// but shows old data after a reload: keep the AssetHandle or DataRowRef and look it up again.
+	// Keeps its asset alive but shows old data after a reload: keep the AssetHandle or DataRowRef and look it up again.
 	template<typename T>
 	class DataView
 	{
@@ -53,8 +51,7 @@ namespace Hydro
 		const T* m_Value = nullptr;
 	};
 
-	// A data table's rows by ID, sorted (Data::GetTable). Like DataView it keeps its asset alive but shows old data
-	// after a reload: keep the handle and look it up again.
+	// Like DataView: shows old data after a reload.
 	template<typename T>
 	class DataTableView
 	{
@@ -110,12 +107,10 @@ namespace Hydro
 		{
 		}
 
-		// False when the handle is 0, or the table is missing or of another row type (warned once).
 		bool IsValid() const { return m_Rows != nullptr; }
 		AssetHandle GetHandle() const { return m_Owner != nullptr ? m_Owner->GetHandle() : AssetHandle(0); }
 		size_t GetRowCount() const { return m_Rows != nullptr ? m_Rows->size() : 0; }
 
-		// nullptr when there is no row with that ID.
 		const T* FindRow(const std::string& id) const
 		{
 			if (m_Rows == nullptr)
@@ -126,7 +121,6 @@ namespace Hydro
 			return it == m_Rows->end() ? nullptr : it->second.template As<T>();
 		}
 
-		// A reference to one of its rows, to store (inventories, saves).
 		DataRowRef MakeRef(const std::string& id) const { return DataRowRef{ GetHandle(), id }; }
 
 		RowRange Rows() const { return RowRange(m_Rows); }
@@ -136,8 +130,7 @@ namespace Hydro
 		const RowMap* m_Rows = nullptr;
 	};
 
-	// Game data: definitions (.hydef) and data tables (.hytable) by handle. Keep the AssetHandle or DataRowRef and ask
-	// here when you need the data, never a view between frames; edits show on the next call.
+	// Never keep a view between frames: keep the AssetHandle or DataRowRef and ask again; edits show on the next call.
 	class Data
 	{
 	public:
@@ -165,13 +158,11 @@ namespace Hydro
 			return DataTableView<T>(std::move(owner), rows);
 		}
 
-		// Untyped, for the editor and tools: nullptr when the handle isn't a definition / table that loads.
 		static Ref<DefinitionAsset> GetDefinitionAsset(AssetHandle handle);
 		static Ref<DataTableAsset> GetTableAsset(AssetHandle handle);
-		// The data type a .hydef or .hytable holds; nullptr for other assets and files that can't be read.
 		static const DataTypeInfo* GetDataType(AssetHandle handle);
 
-		// Every problem of a definition or table: the file's own, its values' and its references'. Loads what it refers to.
+		// Loads what it refers to.
 		static DataReport Validate(AssetHandle handle);
 
 	private:

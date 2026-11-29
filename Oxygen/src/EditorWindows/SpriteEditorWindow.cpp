@@ -37,7 +37,6 @@ namespace Hydro
 		{ "Top Right", { 1.0f, 1.0f } },
 	};
 
-	// A pivot preset combo plus the two numbers. True when the pivot changed.
 	static bool DrawPivotField(const char* id, glm::vec2& pivot)
 	{
 		ImGui::PushID(id);
@@ -506,7 +505,6 @@ namespace Hydro
 			}
 		}
 
-		// The selected sprite on top, with its pivot.
 		if (m_Selected >= 0 && m_Selected < (int32_t)m_Config.Sprites.size())
 		{
 			const SpriteRegion& sprite = m_Config.Sprites[m_Selected];

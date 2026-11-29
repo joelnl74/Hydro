@@ -19,7 +19,7 @@ namespace Hydro
 		return shape;
 	}
 
-	// A prism along X from a profile in the YZ plane (points (y, z)), from x0 to x1.
+	// Along X from x0 to x1; the profile's points are (y, z).
 	static ColliderShape MakeProfilePrism(const std::vector<glm::vec2>& profile, float x0, float x1)
 	{
 		ColliderShape shape;
@@ -35,7 +35,6 @@ namespace Hydro
 		return shape;
 	}
 
-	// A built-in shape of a MeshComponent (MeshFactory: Z up, standing on the entity's position), scaled.
 	static ColliderShape MakeMeshShape(const MeshComponent& mesh, const glm::vec3& scale)
 	{
 		const glm::vec3 size = glm::max(glm::abs(mesh.Size) * scale, glm::vec3(2.0f * ColliderShapes::MinHalfSize));
@@ -59,8 +58,7 @@ namespace Hydro
 			}
 			case MeshShape::Stairs:
 			{
-				// A ramp through the middle of each tread, so the feet stay close to the drawn steps while walking stays smooth.
-				// Its foot is a half-step lip; the top tread is flat.
+				// A ramp through the middle of each tread: feet stay close to the drawn steps while walking stays smooth.
 				const float steps = (float)std::clamp(mesh.Steps, 1u, 64u);
 				const float depth = size.y / steps;
 				const float rise = h / steps;

@@ -4,10 +4,6 @@
 
 #include "frame_lighting.glsl"
 
-// Sun shadow casters (R14, Renderer2D's SunShadows pass): sprite quads drawn into the view's shadow map,
-// seen from the sun (lighting.shadowMatrix). The quad vertex layout (vertex.vert); colour, UV and texture
-// slot go on for the alpha test.
-
 layout(location = 0) in vec3 inPosition;
 layout(location = 1) in vec4 inColor;
 layout(location = 2) in vec2 inTexCoord;

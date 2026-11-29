@@ -1,13 +1,8 @@
-// Forward lighting (plan M6) and sun shadows (R14), shared by the lit sprite shaders (fragment_lit.frag,
-// sprite_cutout_lit.frag) and the mesh shader (mesh.frag). Set 0 bindings 2, 3 and 4 are the view's, filled
-// every frame by Renderer2D from SceneRenderer's SceneLighting. Included, not compiled on its own.
-
 #include "light_falloff.glsl"
 
 #include "frame_lighting.glsl"
 
-// The sun shadow map (R14): depth seen from the sun, compared in the sampler (1 = lit, 0 = in shadow).
-// Always bound (an empty map in views without one); read only when counts.z = 1.
+// Depth from the sun, compared in the sampler (1 = lit). Always bound; read only when counts.z = 1.
 layout(set = 0, binding = 4) uniform sampler2DShadow sunShadowMap;
 
 // Must match GPULight in VulkanGPUData.h (std430, 64 bytes).
@@ -26,22 +21,18 @@ bool IsForwardLit()
 	return lighting.counts.y == 1;
 }
 
-// Seconds since the engine started, wrapping every hour (fogOrigin.w): for animated materials (water, wind). Lit or not.
+// Wraps every hour.
 float FrameSeconds()
 {
 	return lighting.fogOrigin.w;
 }
 
-// Pixel stability (#136, RenderFeatureSettings::PixelSnap): lighting, shadows and fog are taken at the centre of the
-// texel a pixel samples (TexelCentreOffset in surface_derivatives.glsl), so they step texel by texel like the art.
 bool SnapsToTexels()
 {
 	return lighting.counts.w == 1;
 }
 
-// How much sunlight reaches `position` (1 = all, 0 = none, less shadow with a lower strength), looked up
-// `offset` metres along `pushDirection` (out of the surface, or towards the sun for a sprite) so a surface
-// doesn't shadow itself. Outside the map: lit.
+// 1 = fully lit. Looked up `offset` metres along `pushDirection` so a surface doesn't shadow itself; outside the map: lit.
 float SunShadow(vec3 position, vec3 pushDirection, float offset)
 {
 	if (lighting.counts.z == 0)
@@ -79,22 +70,18 @@ float SunShadow(vec3 position, vec3 pushDirection, float offset)
 	return mix(1.0, visibility, lighting.shadowParams.x);
 }
 
-// SunShadow for a mesh surface: pushed out along its normal.
 float SunShadowSurface(vec3 position, vec3 normal)
 {
 	return SunShadow(position, normal, lighting.shadowParams.w);
 }
 
-// SunShadow for a sprite pixel, looked up at `shadowPosition` (QuadVertex::ShadowPosition: the same texel of
-// the quad that casts the sprite's shadow) and pushed towards the sun, past its own entry in the map.
+// `shadowPosition`: the texel of the quad that casts the sprite's shadow; pushed towards the sun past its own entry.
 float SunShadowSprite(vec3 shadowPosition)
 {
 	return SunShadow(shadowPosition, lighting.sunDirection.xyz, lighting.shadowParams.w * 1.5);
 }
 
-// The light reaching a surface at `position` with normal `normal`. `wrap` softens the terminator:
-// 0 = Lambert, 1 = lit all round (half-lambert style); sprites use more wrap than meshes. `sunVisibility`
-// (SunShadow*) scales the sun only: ambient and point and spot lights reach into shadows.
+// `wrap`: 0 = Lambert, 1 = lit all round. `sunVisibility` scales the sun only; ambient and local lights reach into shadow.
 vec3 ComputeLighting(vec3 position, vec3 normal, float wrap, float sunVisibility)
 {
 	// Hemisphere ambient: Z is up.
@@ -121,7 +108,6 @@ vec3 ComputeLighting(vec3 position, vec3 normal, float wrap, float sunVisibility
 		float attenuation = LightFalloff(distanceToLight / range, bands);
 		if (source.colorType.w > 0.5)
 		{
-			// A spot: full inside the inner angle, nothing outside the outer one.
 			float cosAngle = dot(-l, source.directionCosInner.xyz);
 			attenuation *= smoothstep(source.params.x, source.directionCosInner.w, cosAngle);
 		}
@@ -131,11 +117,7 @@ vec3 ComputeLighting(vec3 position, vec3 normal, float wrap, float sunVisibility
 	return light;
 }
 
-// Linear distance fog towards the fog colour, by how far a point lies behind what the camera looks at, along
-// the view direction (not from the camera itself, so how far away the camera is doesn't matter). Only what is
-// beyond the focus point hazes: the foreground between the camera and the player (front canopy cards, the
-// lower terrace) stays clear, as in a diorama photographed with atmospheric depth. A camera that never meets
-// the ground (fogOrigin is the camera itself) falls back to the plain distance from it.
+// Fog by distance behind the camera's focus point along the view direction, so the foreground stays clear.
 vec3 ApplyFog(vec3 color, vec3 position)
 {
 	if (lighting.fogColor.w < 0.5)
@@ -154,8 +136,7 @@ vec3 ApplyFog(vec3 color, vec3 position)
 	return mix(color, lighting.fogColor.rgb, amount);
 }
 
-// A quad's normal from its world-position derivatives, turned to face the camera (a sprite has no
-// back, and is drawn either way round).
+// From world-position derivatives, turned to face the camera (a sprite has no back).
 vec3 QuadNormal(vec3 position)
 {
 	vec3 normal = normalize(cross(dFdx(position), dFdy(position)));

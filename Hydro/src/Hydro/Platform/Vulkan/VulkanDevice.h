@@ -22,11 +22,9 @@ namespace Hydro
 		VkQueue GetGraphicsQueue() const { return m_GraphicsQueue; }
 		VkQueue GetPresentQueue() const { return m_PresentQueue; }
 
-		// One-off GPU work outside the frame (uploads, transitions): records, submits and waits, so staging memory
-		// can be freed right after. Blocks: never for per-frame work. Main thread only.
+		// Records, submits and waits. Blocks: never for per-frame work. Main thread only.
 		void SubmitImmediate(const std::function<void(VkCommandBuffer)>& record);
 
-		// Enabled features (Vulkan 1.3 core: dynamic rendering, synchronization2; optional: the rest).
 		bool IsDynamicRenderingEnabled() const { return m_DynamicRenderingEnabled; }
 		bool IsSynchronization2Enabled() const { return m_Synchronization2Enabled; }
 		bool IsSamplerAnisotropyEnabled() const { return m_SamplerAnisotropyEnabled; }

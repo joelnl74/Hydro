@@ -27,8 +27,7 @@ namespace Hydro
 			queueCreateInfos.push_back(queueCreateInfo);
 		}
 
-		// Required features were checked when the GPU was picked; optional ones are enabled when present, and the rest
-		// of the engine asks what was enabled (IsWideLinesEnabled, ...), never what the GPU merely supports.
+		// The rest of the engine asks what was enabled (IsWideLinesEnabled, ...), never what the GPU merely supports.
 		const VkPhysicalDeviceFeatures& supported = m_PhysicalDevice->GetFeatures();
 		const VkPhysicalDeviceVulkan13Features& supported13 = m_PhysicalDevice->GetVulkan13Features();
 
@@ -46,7 +45,6 @@ namespace Hydro
 		enabledFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 		enabledFeatures.pNext = &enabled13;
 
-		// Optional.
 		m_SamplerAnisotropyEnabled = supported.samplerAnisotropy == VK_TRUE;
 		enabledFeatures.features.samplerAnisotropy = m_SamplerAnisotropyEnabled ? VK_TRUE : VK_FALSE;
 		// Needed by PipelineSpecification::Wireframe and ::LineWidth != 1.

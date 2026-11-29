@@ -7,7 +7,7 @@ namespace Hydro
 		return ImVec4(r / 255.0f, g / 255.0f, b / 255.0f, a);
 	}
 
-	// Linear blend: t = 0 gives a, t = 1 gives b. Alpha comes from a.
+	// t = 0 gives a, t = 1 gives b. Alpha comes from a.
 	static ImVec4 Mix(const ImVec4& a, const ImVec4& b, float t)
 	{
 		return ImVec4(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t, a.w);
@@ -18,7 +18,6 @@ namespace Hydro
 		return ImVec4(color.x, color.y, color.z, alpha);
 	}
 
-	// The surfaces a Hydro theme is built on; the accent colour supplies every highlight.
 	struct HydroSurfaces
 	{
 		ImVec4 Deep;         // title bars, menu bar, empty dock space, inactive tabs
@@ -32,21 +31,18 @@ namespace Hydro
 		bool Light;
 	};
 
-	// Hydro: deep ocean. Blue-slate surfaces that get darker towards the window edges.
 	static HydroSurfaces OceanSurfaces()
 	{
 		return { Rgb(10, 15, 21), Rgb(16, 22, 30), Rgb(19, 27, 37), Rgb(25, 34, 46), Rgb(31, 42, 56),
 			Rgb(35, 48, 65), Rgb(213, 225, 236), Rgb(93, 111, 132), false };
 	}
 
-	// Abyss: the same ocean, deeper. For dark rooms and OLED screens.
 	static HydroSurfaces AbyssSurfaces()
 	{
 		return { Rgb(4, 7, 11), Rgb(9, 13, 19), Rgb(13, 19, 26), Rgb(18, 25, 34), Rgb(24, 33, 44),
 			Rgb(26, 36, 48), Rgb(201, 214, 227), Rgb(83, 100, 119), false };
 	}
 
-	// Glacier: ice-white panels, blue-grey text.
 	static HydroSurfaces GlacierSurfaces()
 	{
 		return { Rgb(213, 223, 232), Rgb(237, 242, 246), Rgb(249, 251, 252), Rgb(255, 255, 255), Rgb(225, 233, 240),

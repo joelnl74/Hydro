@@ -4,11 +4,10 @@
 
 namespace Hydro
 {
-	// Keeps a remembered path pointing at the same file or folder after it was renamed or moved.
 	class PathFollower
 	{
 	public:
-		// If `path` is `from` or inside it, points it at the same place under `to` and returns true.
+		// True when `path` was `from` or inside it.
 		static bool Follow(std::filesystem::path& path, const std::filesystem::path& from, const std::filesystem::path& to)
 		{
 			if (path.empty())

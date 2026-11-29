@@ -13,7 +13,7 @@
 
 namespace Hydro
 {
-	// The material's shader: none = Standard, or a game's .frag (MaterialData::Shader).
+	// None = Standard.
 	static void DrawShaderField(MaterialData& material)
 	{
 		const AssetMetadata* metadata = AssetManager::GetMetadata(material.Shader);
@@ -31,7 +31,6 @@ namespace Hydro
 		}
 	}
 
-	// The Standard material's fields (a mesh slot's inline settings or a material asset). True when something changed.
 	static bool DrawMaterialFields(MaterialData& material)
 	{
 		const MaterialData before = material;

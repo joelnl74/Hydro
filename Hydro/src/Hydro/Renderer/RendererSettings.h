@@ -7,41 +7,35 @@
 
 namespace Hydro
 {
-	// How a 2D light fades out towards the edge of its radius (RendererSettings::LightFalloff).
 	enum class LightFalloffStyle : uint8_t
 	{
 		Smooth = 0, // a continuous fade
 		Banded      // RendererSettings::LightBands visible steps: the retro, pixel-art look
 	};
 
-	// Live options of the Renderer, applied from the next frame by Renderer::SetSettings and saved with the project.
 	struct RendererSettings
 	{
-		// Colour the scene's offscreen target is cleared to each frame.
 		glm::vec4 ClearColor = { 0.0f, 0.0f, 0.0f, 1.0f };
 
-		// Wait for the display's refresh (FIFO). Off: mailbox if available, else immediate. Recreates the swapchain.
+		// Off: mailbox if available, else immediate. Recreates the swapchain.
 		bool VSync = true;
 
-		// Draw sprites as outlines. Needs fillModeNonSolid (RendererCapabilities::Wireframe); ignored with a warning otherwise.
+		// Needs fillModeNonSolid; ignored with a warning otherwise.
 		bool Wireframe = false;
 
-		// 2D lighting: a view with Light2DComponents is drawn lit (a light buffer multiplied over the scene).
 		// Off: lights are ignored. Views without lights are never changed.
 		bool Lighting = true;
-		// How lights fade out: Smooth, or Banded in LightBands steps (clamped to 2..32 when used).
+		// LightBands is clamped to 2..32.
 		LightFalloffStyle LightFalloff = LightFalloffStyle::Smooth;
 		uint32_t LightBands = 8;
-		// Blob shadows (Shadow2DComponent) in lit views: they darken the light buffer. Needs Lighting.
+		// Needs Lighting.
 		bool Shadows = true;
 
-		// Sun shadow map size in texels (clamped to 512..4096), and whether its edges are filtered (soft, 3 x 3 taps) or
-		// hard (crisp pixel steps, which suit pixel art).
+		// Texels, clamped to 512..4096. Hard edges suit pixel art.
 		uint32_t SunShadowMapSize = 2048;
 		bool SoftSunShadows = true;
 
-		// The project's render features: what every scene uses unless it overrides them. Changing them rebuilds the views'
-		// render graphs. Missing from an older .hyproj: the 2D preset.
+		// Changing them rebuilds the views' render graphs. Missing from an older .hyproj: the 2D preset.
 		RenderFeatureSettings Features;
 
 		// Rebuild shaders when their source files change (checked a few times per second).
@@ -52,11 +46,10 @@ namespace Hydro
 #endif
 	};
 
-	// What the GPU and driver can do, found when the renderer starts. Optional features are true only when enabled.
+	// Optional features are true only when enabled.
 	struct RendererCapabilities
 	{
 		const char* GPUName = "";
-		// The Vulkan version the driver reports for the GPU (at least 1.3: the renderer requires it).
 		uint32_t VulkanVersionMajor = 0;
 		uint32_t VulkanVersionMinor = 0;
 		uint32_t VulkanVersionPatch = 0;
@@ -75,7 +68,6 @@ namespace Hydro
 		// Supported but not enabled yet (bindless textures, later).
 		bool DescriptorIndexing = false;
 
-		// Limits that the 3D work depends on.
 		uint32_t MaxPushConstantsSize = 0;        // bytes; Vulkan guarantees 128
 		uint32_t MaxSampledImagesPerStage = 0;    // maxPerStageDescriptorSampledImages
 		float MaxSamplerAnisotropy = 1.0f;

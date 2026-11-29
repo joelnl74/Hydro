@@ -1,8 +1,6 @@
-// Tools/DataTests/DataTestTypes.h
 #pragma once
 
-// Data types for the headless data tests (scripts/test_data.sh), shaped like the game's planned ones (D4/D5).
-// They live here, not in Game/src: the generator reads this folder only when the test runs.
+// They live here, not in Game/src: the generator reads this folder only for the tests.
 
 #include "Hydro/Data/DataRowRef.h"
 #include "Hydro/Scene/Scripting/ReflectionMacros.h"
@@ -83,7 +81,6 @@ namespace Hydro
 		std::vector<ShopEntry> Stock;
 	};
 
-	// Every other kind, both shapes (a definition and a table).
 	HY_DATA(Definition, Table)
 	struct TuningDefinition
 	{
@@ -107,8 +104,7 @@ namespace Hydro
 		DialogueLine Greeting;
 	};
 
-	// Renamed in C++ after files were saved (SC1, former names): the files still say PrizeDefinition, Title, Amount
-	// and Line.
+	// Renamed in C++ after files were saved: the files still say PrizeDefinition, Title, Amount and Line.
 	HY_DATA(Definition, FormerName("PrizeDefinition"))
 	struct RewardDefinition
 	{

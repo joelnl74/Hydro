@@ -9,24 +9,21 @@
 
 namespace Hydro
 {
-	// The Standard material: albedo times tint, an optional normal map, emission, opaque or cut out. Plain data, inline
-	// on a mesh slot or saved as a .hymat; Renderer3D caches GPU state per distinct MaterialData.
+	// Plain data, inline on a mesh slot or saved as a .hymat.
 	struct MaterialData
 	{
-		// A game's fragment shader (.frag asset) given these fields and textures instead of the Standard shader (0);
-		// runs on mesh.vert, interface in mesh_material.glsl (docs/Architecture.md, "Material shaders").
+		// A .frag asset run instead of the Standard shader (0 = Standard); interface in mesh_material.glsl.
 		AssetHandle Shader = 0;
 		AssetHandle Albedo = 0;   // a Texture2D; 0 = white
 		AssetHandle Emissive = 0; // a Texture2D multiplied by EmissionColor * EmissionIntensity; 0 = white
-		// A tangent-space normal map (imported as RGBA data, green up the image, glTF style), sampled at the albedo's UV.
-		// 0 = the surface's own normal. scripts/game/textures/make_normal_maps.py makes them from albedos.
+		// Tangent space, green up the image (glTF style). 0 = the surface's own normal.
 		AssetHandle Normal = 0;
 		float NormalStrength = 1.0f; // 0 = flat, 1 = as the map says, 2 = twice as steep
 		glm::vec4 Tint{ 1.0f };   // linear RGBA, multiplies the albedo
 		glm::vec2 Tiling{ 1.0f }; // texture repeats per metre (built-in shapes have UVs in metres)
 		glm::vec3 EmissionColor{ 0.0f }; // linear RGB; black = no emission
 		float EmissionIntensity = 1.0f;
-		// Pixels whose albedo alpha is below this are dropped (cut-out: railings, leaves). 0 = opaque.
+		// Pixels whose albedo alpha is below this are dropped. 0 = opaque.
 		float AlphaCutoff = 0.0f;
 		TextureFilter Filter = TextureFilter::Nearest; // nearest keeps pixel art crisp
 
@@ -41,8 +38,7 @@ namespace Hydro
 		bool operator!=(const MaterialData& other) const { return (*this == other) == false; }
 	};
 
-	// A .hymat material asset shared by every mesh slot that names it. Only data, so it is editable: SetData changes
-	// every mesh using it at once.
+	// SetData changes every mesh using it at once.
 	class MaterialAsset : public Asset
 	{
 	public:
@@ -52,7 +48,7 @@ namespace Hydro
 		MaterialAsset(const MaterialAsset&) = delete;
 		MaterialAsset& operator=(const MaterialAsset&) = delete;
 
-		// Reads a .hymat and loads its textures, unshared (the AssetManager's loader). nullptr (logged) on failure.
+		// nullptr (logged) on failure.
 		static Ref<MaterialAsset> LoadUncached(const std::filesystem::path& path);
 
 		static AssetType GetStaticType() { return AssetType::Material; }

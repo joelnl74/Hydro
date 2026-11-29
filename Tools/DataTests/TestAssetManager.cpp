@@ -1,7 +1,4 @@
-// A stand-in for the AssetManager in the headless data tests (scripts/test_data.sh): only what Hydro/Data uses
-// (GetMetadata, GetAbsolutePath, GetAsset of definitions and tables), over files the test registers. Like the real
-// one it loads a file again when its modification time changed, and holders of the old object keep it.
-// The real AssetManager pulls in the renderer, so it can't be built here.
+// Only what Hydro/Data uses, over files the test registers.
 
 #include "hypch.h"
 

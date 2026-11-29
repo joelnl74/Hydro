@@ -5,8 +5,7 @@
 
 namespace Hydro
 {
-	// A scene camera's projection settings (CameraComponent). Position and rotation come from the entity, aspect ratio
-	// from the scene's viewport.
+	// Position and rotation come from the entity, aspect ratio from the scene's viewport.
 	struct SceneCamera
 	{
 		ProjectionType Projection = ProjectionType::Orthographic;
@@ -19,8 +18,7 @@ namespace Hydro
 		float OrthographicNear = -1.0f;
 		float OrthographicFar = 1.0f;
 
-		// Metres along the view to the depth of field's focus (#135). 0 = where the view meets the ground. A camera script
-		// aiming above the ground sets it, so the subject stays sharp.
+		// Metres along the view to the depth of field's focus. 0 = where the view meets the ground.
 		float FocusDistance = 0.0f;
 
 		glm::mat4 GetProjection(float aspectRatio) const

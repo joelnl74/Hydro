@@ -1,18 +1,11 @@
-// Shared by the bloom passes (post-processing plan P2; Renderer2D::RecordBloom), all on composite.vert's
-// fullscreen triangle into one level of the chain. Included, not compiled on its own.
-
-// The image this pass reads (the scene colour, or a level of the chain), linear filtered, clamped.
 layout(set = 0, binding = 0) uniform sampler2D source;
 
-// Must match BloomPushConstants in VulkanGPUData.h (std430, 16 bytes). xy = one texel of `source` in UV,
-// z and w depend on the pass.
+// Must match BloomPushConstants in VulkanGPUData.h (std430, 16 bytes). xy = one texel of `source` in UV.
 layout(push_constant) uniform BloomPushConstants {
     vec4 params;
 } bloom;
 
-// The 13-tap downsample of "Next generation post processing in Call of Duty: Advanced Warfare" (Jimenez, 2014):
-// five overlapping 2 x 2 boxes, each read with one bilinear tap per corner. `karis`: each box is weighted by
-// 1 / (1 + its brightness), so a single very bright pixel can't flicker into a big blotch (fireflies).
+// 13-tap downsample (Jimenez 2014, Call of Duty: Advanced Warfare). `karis` weighting stops single bright pixels flickering.
 vec3 Downsample13(vec2 uv, vec2 texel, bool karis)
 {
 	vec3 a = texture(source, uv + texel * vec2(-2.0,  2.0)).rgb;

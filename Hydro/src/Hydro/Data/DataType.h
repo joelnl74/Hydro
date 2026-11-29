@@ -1,4 +1,3 @@
-// Hydro/Data/DataType.h
 #pragma once
 
 #include "Hydro/Asset/Asset.h"
@@ -17,8 +16,7 @@
 
 namespace Hydro
 {
-	// The kinds of value an HY_DATA field can hold: the script kinds plus enums, structs, lists and row references.
-	// EntityRef is for script properties only (a definition has no scene, so the generator refuses it in data).
+	// EntityRef is for script properties only: a definition has no scene.
 	enum class DataFieldKind : uint8_t
 	{
 		Bool,
@@ -41,12 +39,8 @@ namespace Hydro
 	struct DataListOps;
 	struct DataValueType;
 
-	// Every EntityRef inside a value at any depth, for a script's data-typed property: its scene is set when it is
-	// applied, and copies remap its UUID.
 	void ForEachEntityRef(const DataValueType& type, void* value, const std::function<void(EntityRef&)>& visit);
 
-	// What a value is, without its name: its kind and how to reach the C++ type behind it. Built at compile time by
-	// MakeDataValueType<T>().
 	struct DataValueType
 	{
 		DataFieldKind Kind = DataFieldKind::Int;
@@ -58,11 +52,9 @@ namespace Hydro
 		int64_t (*ReadEnum)(const void* value) = nullptr;
 		void (*WriteEnum)(void* value, int64_t number) = nullptr;
 
-		// List: the element type and how to change the vector.
 		const DataListOps* List = nullptr;
 	};
 
-	// How to read and change a std::vector<T> field without knowing T.
 	struct DataListOps
 	{
 		DataValueType Element;
@@ -74,33 +66,29 @@ namespace Hydro
 		void (*Insert)(void* list, size_t index) = nullptr; // a default value before `index` (index == size appends)
 		void (*Erase)(void* list, size_t index) = nullptr;
 		void (*Swap)(void* list, size_t first, size_t second) = nullptr;
-		void (*Assign)(void* destination, const void* source) = nullptr; // destination = source (the whole list)
+		void (*Assign)(void* destination, const void* source) = nullptr;
 	};
 
-	// One HY_PROPERTY field of a data type: what the serializer reads and writes, and what the inspector shows.
 	struct DataField
 	{
-		// The saved key. Renaming the field leaves the old key in files as an unknown (kept) key unless it is a FormerName.
+		// The saved key. A renamed field's old key stays in files as an unknown key unless it is a FormerName.
 		std::string Name;
-		// Old keys read when the record has nothing under Name (reported, so the file gets saved). Delete them once every
-		// file is saved.
+		// Old keys read when the record has nothing under Name. Delete them once every file is saved.
 		std::vector<std::string> FormerNames;
-		// The inspector's label: the name split at capitals, or DisplayName("...").
 		std::string DisplayName;
 
 		DataValueType Type;
 
-		// HY_PROPERTY(...) arguments. For a List they apply to its elements.
+		// For a List they apply to its elements.
 		std::string Tooltip;
 		float Min = -FLT_MAX; // Int, Float and each vector component: validation warns outside it, the inspector clamps
 		float Max = FLT_MAX;
 		bool IsColor = false;                    // Vec3 / Vec4 edited as a colour
-		AssetType AssetFilter = AssetType::None; // Asset: which assets the picker lists
+		AssetType AssetFilter = AssetType::None;
 		std::string DataTypeFilter;              // RowRef: the row type; Asset of a Definition / DataTable: its data type
-		bool ReadOnly = false;                   // shown, not editable
-		bool HideInInspector = false;            // saved, not shown
+		bool ReadOnly = false;
+		bool HideInInspector = false;
 
-		// The field inside an instance of its type (generated: &instance.*member).
 		void* (*Access)(void* object) = nullptr;
 
 		void* Get(void* object) const
@@ -119,34 +107,31 @@ namespace Hydro
 		}
 	};
 
-	// An HY_DATA struct, as registered. Instances are made, copied and freed only through these functions, since data
-	// types hold strings, lists and nested structs.
+	// Instances are made, copied and freed only through these functions: data types hold strings, lists and structs.
 	struct DataTypeInfo
 	{
-		// The saved type name (the struct's name) and the Create menu label ("Dialogue" for DialogueDefinition).
 		std::string Name;
 		std::string DisplayName;
 		std::type_index CppType = typeid(void);
-		// Old type names: such a file loads as this type (reported) and saves with Name. Delete them once every file is saved.
+		// Old type names: such a file loads as this type and saves with Name.
 		std::vector<std::string> FormerNames;
 
-		// Which assets it can be created as; neither means a helper type used inside other types.
+		// Neither: a helper type used inside other types.
 		bool CanBeDefinition = false;
 		bool CanBeTable = false;
 
-		// The string field row lists and pickers show (empty = the row ID). Editor only.
+		// Empty = the row ID. Editor only.
 		std::string DisplayField;
 
 		// In declaration order, which is also the write order.
 		std::vector<DataField> Fields;
 
-		void* (*Construct)() = nullptr;                              // new T()
-		void (*Destroy)(void* object) = nullptr;                     // delete (T*)object
-		void (*Copy)(void* destination, const void* source) = nullptr; // destination = source
-		void (*Move)(void* destination, void* source) = nullptr;       // destination = std::move(source)
+		void* (*Construct)() = nullptr;
+		void (*Destroy)(void* object) = nullptr;
+		void (*Copy)(void* destination, const void* source) = nullptr;
+		void (*Move)(void* destination, void* source) = nullptr;
 
 		const DataField* FindField(const std::string& name) const;
-		// The field that had `name` as a former name; nullptr when none.
 		const DataField* FindFieldByFormerName(const std::string& name) const;
 
 		bool IsCreatable() const
@@ -161,20 +146,16 @@ namespace Hydro
 		int64_t Value = 0;
 	};
 
-	// An HY_ENUM enum class, saved by enumerator name: reordering is safe, renaming is not (validation reports it).
+	// Saved by enumerator name: reordering is safe, renaming is not.
 	struct DataEnumInfo
 	{
 		std::string Name;
 		std::type_index CppType = typeid(void);
 		std::vector<DataEnumValue> Values;
 
-		// nullptr when no enumerator has this value.
 		const char* FindName(int64_t value) const;
-		// false when no enumerator has this name.
 		bool FindValue(const std::string& name, int64_t& value) const;
 	};
-
-	// ---- Compile-time description of field types (used by DataTypeRegistration<T>) ----------------------
 
 	template<typename>
 	inline constexpr bool DataAlwaysFalse = false;
@@ -189,7 +170,7 @@ namespace Hydro
 	{
 	};
 
-	// A struct field type that isn't one of the value kinds: it must be an HY_DATA struct.
+	// Must be an HY_DATA struct.
 	template<typename T>
 	inline constexpr bool DataIsStruct =
 		std::is_class_v<T> && std::is_same_v<T, std::string> == false && std::is_same_v<T, glm::vec2> == false &&
@@ -251,7 +232,6 @@ namespace Hydro
 		return ops;
 	}
 
-	// The DataValueType of a C++ field type, checked at compile time.
 	template<typename T>
 	DataValueType MakeDataValueType()
 	{

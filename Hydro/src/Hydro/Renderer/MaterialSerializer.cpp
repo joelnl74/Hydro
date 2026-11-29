@@ -11,10 +11,8 @@
 
 namespace Hydro
 {
-	// The type name in the file; the only material type so far.
 	static constexpr const char* StandardMaterialType = "Standard";
 
-	// The fields of a material, inside a map the caller opened.
 	static void WriteFields(YAML::Emitter& out, const MaterialData& data)
 	{
 		if ((uint64_t)data.Shader != 0)

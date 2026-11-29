@@ -9,14 +9,13 @@
 
 namespace Hydro
 {
-	// Whether a texture is one sprite (the whole image) or a sheet sliced into many named sprites.
 	enum class SpriteMode : uint8_t
 	{
 		Single = 0,
 		Multiple
 	};
 
-	// How a Multiple texture's sprites were made; only the editor uses it (to slice again).
+	// Only the editor uses it (to slice again).
 	enum class SpriteSlicingMode : uint8_t
 	{
 		Manual = 0, // rectangles placed by hand
@@ -24,14 +23,13 @@ namespace Hydro
 		Auto        // a grid proposed by SpriteSlicer::DetectGrid, then sliced like Grid
 	};
 
-	// One sprite inside a texture, in pixels with (0, 0) at the image's top-left corner.
+	// In pixels with (0, 0) at the image's top-left corner.
 	struct SpriteRegion
 	{
 		std::string Name;
 		glm::uvec2 Position{ 0 };
 		glm::uvec2 Size{ 0 };
-		// The point the sprite is placed by, as a fraction of its size: (0.5, 0.5) is the centre,
-		// (0.5, 0) the bottom centre (feet).
+		// A fraction of its size: (0.5, 0.5) is the centre, (0.5, 0) the bottom centre (feet).
 		glm::vec2 Pivot{ 0.5f, 0.5f };
 	};
 
@@ -48,8 +46,7 @@ namespace Hydro
 		glm::vec2 DefaultPivot{ 0.5f, 0.5f };
 	};
 
-	// How an image is imported, saved next to it as "<file>.hymeta"; files without one use these defaults.
-	// TODO(assets): becomes the texture's entry in the asset registry.
+	// Saved next to the image as "<file>.hymeta". TODO(assets): becomes the texture's entry in the asset registry.
 	struct TextureImportConfig
 	{
 		ImageFormat Format = ImageFormat::SRGB;   // SRGB for colour, RGBA for data
@@ -61,7 +58,7 @@ namespace Hydro
 		SpriteMode Mode = SpriteMode::Single;
 		float PixelsPerUnit = 32.0f;
 		SpriteSlicingConfig Slicing;
-		// Multiple only. Empty: LoadFromFile slices the image with Slicing. Single textures have one whole-image sprite.
+		// Multiple only. Empty: LoadFromFile slices the image with Slicing.
 		std::vector<SpriteRegion> Sprites;
 	};
 }

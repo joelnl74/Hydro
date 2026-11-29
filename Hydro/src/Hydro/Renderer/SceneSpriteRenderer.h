@@ -16,7 +16,6 @@ namespace Hydro
 {
 	class Scene;
 
-	// How the camera of the view being drawn is turned, for SpriteFacing. Made once per frame.
 	struct SceneCameraBasis
 	{
 		glm::mat3 Rotation{ 1.0f };          // the camera's rotation: what a Billboard quad turns by
@@ -44,8 +43,7 @@ namespace Hydro
 			return true;
 		}
 
-		// Where the camera's view meets the ground (z = 0): the fog and depth of field measure from it.
-		// A camera looking level or up measures from itself.
+		// Where the view meets the ground (z = 0). A camera looking level or up measures from itself.
 		glm::vec3 GetGroundFocus() const
 		{
 			if (Forward.z < -0.05f)
@@ -56,39 +54,29 @@ namespace Hydro
 		}
 	};
 
-	// The scene's sprites and particle emitters for SceneRenderer: sorted, turned for their facing, with the sun
-	// shadows of standing cut-outs; then the unlit emitters and the overlay (HUD) sprites.
 	class SceneSpriteRenderer
 	{
 	public:
-		// Once per frame before the Submit calls: the scene, its render features, the camera, and whether and how
-		// sprites cast sun shadows (from the features and the main light).
+		// Once per frame before the Submit calls.
 		void BeginFrame(Scene& scene, const RenderFeatureSettings& features, const SceneCameraBasis& camera);
 
-		// Sorts sprites and lit emitters (SortOrder, then flat sprites by Z, then standing ones far to near) and
-		// submits them back to front. With shared depth it also picks each one's SpriteDrawMode.
 		void SubmitSprites();
-		// Unlit emitters: drawn after the lighting is composited, so night doesn't darken them. They go on top of
-		// every sprite.
+		// After the lighting is composited, so night doesn't darken them.
 		void SubmitUnlitParticles();
-		// Overlay (HUD) sprites in SortOrder: unlit, no depth test.
 		void SubmitOverlaySprites();
 
-		// The sprite's quad: the entity transform, moved so a sprite sheet's pivot sits on the entity.
+		// Moved so a sprite sheet's pivot sits on the entity.
 		static glm::mat4 GetSpriteQuadTransform(const glm::mat4& transform, const Texture2D* texture, uint32_t spriteIndex);
-		// The quad turned for its facing: Upright about the middle of its bottom edge, Billboard about its
-		// centre; Flat (and any facing under a top-down camera) unchanged.
 		static glm::mat4 ApplyFacing(const glm::mat4& quad, SpriteFacing facing, const SceneCameraBasis& camera);
 
 	private:
-		// How sprites cast sun shadows in the view being drawn.
 		struct SunShadowCasting
 		{
 			bool Sprites = false;                      // cut-out standing sprites cast (the feature is on, the sun casts)
 			SpriteShadowMode Mode = SpriteShadowMode::FaceSun;
 			glm::mat3 SunUpright{ 1.0f };              // FaceSun: what turns a flat quad to stand facing the sun
 		};
-		// One sprite's shadow caster, queued and drawn after the sprites so it doesn't split their draw calls.
+		// Queued and drawn after the sprites so it doesn't split their draw calls.
 		struct ShadowCasterQuad
 		{
 			glm::mat4 Transform{ 1.0f };
@@ -111,16 +99,13 @@ namespace Hydro
 		};
 
 		void PrepareSunShadowCasting();
-		// One emitter's live particles, at the emitter's Z; billboards when the camera is tilted.
 		static void SubmitParticles(const ParticleEmitter2DComponent& emitter, const ParticleSimulation2D::EmitterRuntime& runtime,
 			const glm::vec3& origin, const SceneCameraBasis& camera);
-		// One sprite, flipped and turned for its facing. `shadowCaster`: also queue its sun shadow caster.
 		void SubmitSprite(const glm::mat4& transform, const SpriteRendererComponent& sprite, const SceneCameraBasis& camera,
 			bool shadowCaster = false);
-		// The texture a sprite draws (null = a plain colour quad) and the part of it, flipped as asked.
+		// Null = a plain colour quad.
 		static Ref<Texture2D> GetSpriteImage(const SpriteRendererComponent& sprite, TextureRect& rect);
 
-		// This frame's (BeginFrame).
 		Scene* m_Scene = nullptr;
 		RenderFeatureSettings m_Features;
 		SceneCameraBasis m_Camera;

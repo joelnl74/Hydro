@@ -1,5 +1,4 @@
-// Headless tests of the data serializer (D1, #168), the data API (D2, #169) and the editing operations (D3, #170). Built and run by scripts/test_data.sh with g++ on Linux: the
-// engine's Data/ sources, the types in DataTestTypes.h and their generated registration. No window, GPU or project.
+// Built and run by scripts/test_data.sh with g++ on Linux.
 
 #include "hypch.h"
 
@@ -61,7 +60,7 @@ namespace Hydro
 		}
 	}
 
-	// Write, read what was written, write again: the same bytes (canonical output is stable).
+	// The same bytes: canonical output is stable.
 	static std::string RoundTripDefinition(const DefinitionData& data, const char* name)
 	{
 		std::string first;
@@ -231,7 +230,6 @@ namespace Hydro
 		CHECK(back != nullptr && back->Greeting.Text == "Line one\nline two");
 		CHECK(back != nullptr && back->Thresholds == std::vector<int>({ 10, 20 }));
 
-		// The same type as a table.
 		DataTableData table;
 		table.RowType = DataTypeRegistry::Find("TuningDefinition");
 		table.Rows.emplace("Fast", DataRecord(*table.RowType));
@@ -438,10 +436,9 @@ namespace Hydro
 			CHECK(report.IsEmpty());
 			std::string written;
 			CHECK(DataSerializer::WriteTable(data, written));
-			CHECK(written.find("Handle") == std::string::npos); // no handle yet: the asset manager gives it one (D2)
+			CHECK(written.find("Handle") == std::string::npos); // no handle yet: the asset manager gives it one
 		}
 		{
-			// An empty table and an empty list.
 			DataTableData data;
 			data.RowType = DataTypeRegistry::Find("ItemDefinition");
 			std::string written = RoundTripTable(data, "Empty.hytable");
@@ -507,7 +504,6 @@ namespace Hydro
 		TestRegisterAsset(gone, folder / "Gone.hydef", "Data/Gone.hydef");
 		TestMarkMissing(gone);
 
-		// A definition.
 		const DataView<DialogueDefinition> dialogue = Data::Get<DialogueDefinition>(inn);
 		CHECK(dialogue.IsValid() && dialogue->Speaker == "Innkeeper" && dialogue->Lines.size() == 1);
 		CHECK(Data::Get<DialogueDefinition>(AssetHandle(0)).IsValid() == false); // none: no warning
@@ -631,7 +627,6 @@ namespace Hydro
 		CHECK(DataSerializer::WriteDefinition(broken, brokenText));
 		CHECK(brokenText.find("[not, maps]") == std::string::npos && brokenText.find("      - Speaker: \"\"\n        Text: \"\"\n") != std::string::npos);
 
-		// Rows: add, duplicate, change ID, delete.
 		DataTableData table;
 		DataReport tableReport;
 		CHECK(DataSerializer::ReadTable("DataTable:\n  Version: 1\n  Type: ItemDefinition\n  Rows:\n    Potion:\n      Name: Potion\n      Price: 5\n", table, tableReport));
@@ -660,7 +655,7 @@ namespace Hydro
 
 namespace Hydro
 {
-	// Former names (SC1): a file saved before a type or field was renamed loads, says so, and saves the new names.
+	// A file saved before a type or field was renamed loads, says so, and saves the new names.
 	static void TestFormerNames()
 	{
 		std::printf("Former names: renamed types and fields\n");
@@ -748,7 +743,7 @@ namespace Hydro
 
 	int TestScriptSerializer(int& checks); // ScriptSerializerTest.cpp: returns its failures
 #if defined(HY_GAME_TESTS)
-	// A game's rule tests (test_data.sh --game-tests): returns its failures.
+	// Returns its failures (test_data.sh --game-tests).
 	int TestGameRules(int& checks);
 #endif
 }

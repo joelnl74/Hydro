@@ -36,8 +36,6 @@
 
 namespace Hydro
 {
-	// ---- Data ------------------------------------------------------------------------------------------------
-
 	struct PhysicsWorld3D::Data
 	{
 		struct EntityBodies
@@ -62,7 +60,7 @@ namespace Hydro
 			glm::vec3 Previous{ 0.0f }; // positions after the last two steps, blended for the transform
 			glm::vec3 Current{ 0.0f };
 			glm::vec3 Written{ 0.0f };  // what was last written to the transform: anything else is a teleport
-			std::vector<entt::entity> Triggers; // the triggers it is inside
+			std::vector<entt::entity> Triggers;
 		};
 
 		Data()
@@ -82,17 +80,13 @@ namespace Hydro
 		std::vector<Character> Characters;
 		std::unordered_map<entt::entity, size_t> CharacterIndex; // entity -> position in Characters
 		std::unordered_set<entt::entity> WarnedMissingModel;
-		// Entities whose shapes or capsule could not be built: not tried again this run, so the warning isn't
-		// repeated every frame (#148). Fix the model or the collider and press Play again.
+		// Not tried again this run, so the warning isn't repeated every frame.
 		std::unordered_set<entt::entity> FailedBodies;
 		size_t BodyCount = 0;
 		float Accumulator = 0.0f;
 	};
 
-	// ---- Helpers ---------------------------------------------------------------------------------------------
-
-	// An entity's world pose now: a root's TransformComponent, a child's Scene::GetWorldTransform (the
-	// WorldTransformComponent is from the last transforms stage, after physics).
+	// A child's pose comes from Scene::GetWorldTransform: its WorldTransformComponent is from before physics.
 	struct Pose3D
 	{
 		glm::vec3 Translation{ 0.0f };
@@ -128,12 +122,10 @@ namespace Hydro
 		return (entt::entity)(uint32_t)bodies.GetUserData(id);
 	}
 
-	// ---- PhysicsWorld3D --------------------------------------------------------------------------------------
-
 	PhysicsWorld3D::PhysicsWorld3D(Scene& scene)
 		: m_Data(CreateScope<Data>()), m_Scene(&scene)
 	{
-		// Room for the largest field scene with margin; Jolt allocates these tables up front.
+		// Jolt allocates these tables up front.
 		const JPH::uint maxBodies = 16384;
 		const JPH::uint maxBodyPairs = 8192;
 		const JPH::uint maxContactConstraints = 4096;
@@ -141,7 +133,7 @@ namespace Hydro
 			m_Data->ObjectVsBroadPhaseFilter, m_Data->ObjectLayerPairFilter);
 		m_Data->System.SetGravity(JPH::Vec3(0.0f, 0.0f, Gravity));
 
-		// The entities that exist when the game starts, in scene order. Later ones get theirs in Step.
+		// Entities created later get theirs in Step.
 		for (entt::entity handle : scene.GetEntityOrder())
 		{
 			CreateBodies(handle);
@@ -195,7 +187,7 @@ namespace Hydro
 		const char* name = registry.has<TagComponent>(handle) ? registry.get<TagComponent>(handle).Tag.c_str() : "Entity";
 		bool created = false;
 
-		// A character: its capsule stands on the entity's position. The transform's scale (a sprite's size) is not used.
+		// The capsule stands on the entity's position; the transform's scale (a sprite's size) is not used.
 		if (registry.has<CharacterBodyComponent>(handle))
 		{
 			if (HasCharacter(handle))
@@ -297,8 +289,7 @@ namespace Hydro
 			settings.mUserData = (JPH::uint64)(uint32_t)handle;
 			if (kinematic)
 			{
-				// A moving body needs a mass, and hollow shapes (a _WALK mesh) have none: Jolt asserts "Invalid mass"
-				// (#149). Kinematic bodies are only moved by the game, so any mass will do.
+				// A moving body needs a mass and hollow shapes have none (Jolt asserts "Invalid mass"); any mass will do for kinematic.
 				settings.mOverrideMassProperties = JPH::EOverrideMassProperties::MassAndInertiaProvided;
 				settings.mMassPropertiesOverride.mMass = 1.0f;
 				settings.mMassPropertiesOverride.mInertia = JPH::Mat44::sIdentity();
@@ -330,7 +321,6 @@ namespace Hydro
 
 	void PhysicsWorld3D::CreateNewBodies()
 	{
-		// Entities that got a 3D collider or a character after the world was built.
 		entt::registry& registry = m_Scene->m_Registry;
 		for (entt::entity handle : registry.view<CharacterBodyComponent>())
 		{
@@ -416,8 +406,7 @@ namespace Hydro
 			const JPH::RVec3 start = body.GetPosition();
 			const JPH::Vec3 startVelocity = body.GetLinearVelocity();
 
-			// Ground right under the feet, within a step. The ledge guard trusts this over the ground state: at a
-			// terrace's corner the rounded capsule can count as unsupported while there is ground under it.
+			// The ledge guard trusts this over the ground state: at a corner the rounded capsule can count as unsupported.
 			const auto groundUnder = [&](JPH::RVec3Arg feet)
 			{
 				const JPH::RRayCast down{ feet + JPH::Vec3(0.0f, 0.0f, 0.1f), JPH::Vec3(0.0f, 0.0f, -(character.StepHeight + 0.15f)) };
@@ -426,8 +415,7 @@ namespace Hydro
 			};
 			const bool guarded = character.StaysOnLedges && groundUnder(start);
 
-			// One move along the ground (with what it stands on; gravity in the air). False, and undone, when it
-			// would walk off a ledge it must stay on.
+			// False, and undone, when it would walk off a ledge it must stay on.
 			const auto tryWalk = [&](const glm::vec2& walk)
 			{
 				JPH::Vec3 velocity(walk.x, walk.y, 0.0f);
@@ -517,7 +505,6 @@ namespace Hydro
 				continue;
 			}
 			const glm::vec3 position = glm::mix(character.Previous, character.Current, blend);
-			// A root's Translation, or a child's local Translation that puts it there (its rotation and scale stay).
 			m_Scene->SetWorldPosition(Entity{ character.Handle, m_Scene }, position);
 			character.Written = position;
 		}
@@ -532,12 +519,10 @@ namespace Hydro
 
 		m_Events.clear();
 
-		// Bodies and characters for entities that appeared since the last update.
 		CreateNewBodies();
 		MoveKinematicBodies();
 
-		// A character whose transform isn't what physics wrote was moved by the game (a spawn point, a scene
-		// change): it is teleported there, and stops falling.
+		// A transform that isn't what physics wrote was moved by the game: teleport there and stop falling.
 		entt::registry& registry = m_Scene->m_Registry;
 		for (Data::Character& character : m_Data->Characters)
 		{
@@ -575,8 +560,7 @@ namespace Hydro
 			m_Data->Accumulator = 0.0f;
 		}
 
-		// Interpolation: the transform is between the last two steps by how far the time is into the next one, so
-		// a frame without a step still moves (one step behind the simulation).
+		// Interpolated between the last two steps, so a frame without a step still moves (one step behind).
 		WriteCharacterTransforms(std::clamp(m_Data->Accumulator / fixed, 0.0f, 1.0f));
 	}
 
@@ -603,7 +587,7 @@ namespace Hydro
 		const auto found = m_Data->CharacterIndex.find(handle);
 		if (found != m_Data->CharacterIndex.end())
 		{
-			// The triggers it was inside get their exit from the scene (#150).
+			// The triggers it was inside get their exit from the scene.
 			const size_t index = found->second;
 			triggersLeft = std::move(m_Data->Characters[index].Triggers);
 

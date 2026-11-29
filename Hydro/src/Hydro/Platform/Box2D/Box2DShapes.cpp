@@ -20,8 +20,7 @@ namespace Hydro
 			shapeDef.material.friction = material.Friction;
 			shapeDef.material.restitution = material.Restitution;
 			shapeDef.isSensor = isSensor;
-			// Box2D has both kinds of events off by default. Sensors need them to work; a shape is seen by sensors when
-			// it can move (a static wall never triggers a zone).
+			// Both kinds of events are off by default. A shape is seen by sensors only when it can move.
 			shapeDef.enableSensorEvents = isSensor || bodyType != b2_staticBody;
 			shapeDef.enableContactEvents = isSensor == false;
 			return shapeDef;

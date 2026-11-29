@@ -10,8 +10,7 @@
 
 namespace Hydro
 {
-	// The saved handle (TextureHandle, AnimationsHandle) when the registry knows it, else the file an older scene names
-	// (Texture, Animations; registered now). An unknown handle with no path is kept, so a file that comes back is found.
+	// An unknown handle with no path is kept, so a file that comes back is found.
 	static AssetHandle ResolveSavedAsset(const YAML::Node& handleNode, const YAML::Node& pathNode)
 	{
 		AssetHandle handle = 0;
@@ -123,7 +122,7 @@ namespace Hydro
 		return EmitterShape::Point;
 	}
 
-	// A FloatRange is saved as [Min, Max]. Read back clamped to at least `minimum`, with Min <= Max.
+	// Saved as [Min, Max]. Read back clamped to at least `minimum`, with Min <= Max.
 	static FloatRange ReadRange(const YAML::Node& node, FloatRange fallback, float minimum = -FLT_MAX)
 	{
 		const glm::vec2 values = node.as<glm::vec2>(glm::vec2(fallback.Min, fallback.Max));
@@ -170,7 +169,6 @@ namespace Hydro
 		{
 			out << YAML::Key << "CastShadows" << YAML::Value << false;
 		}
-		// Emission, only when the sprite glows.
 		if (sprite.EmissionIntensity > 0.0f)
 		{
 			out << YAML::Key << "EmissionColor" << YAML::Value << sprite.EmissionColor;

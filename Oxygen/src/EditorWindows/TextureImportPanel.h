@@ -8,8 +8,7 @@
 
 namespace Hydro
 {
-	// The inspector's view of an image file: a preview and its import settings. Apply writes "<image>.hymeta"
-	// and asks the editor to re-import it.
+	// Apply writes "<image>.hymeta" and asks the editor to re-import it.
 	class TextureImportPanel
 	{
 	public:
@@ -19,7 +18,7 @@ namespace Hydro
 		void OnImguiRender(const std::filesystem::path& imagePath);
 
 	private:
-		// Reads the file's current settings and drops unapplied edits.
+		// Drops unapplied edits.
 		void Load(const std::filesystem::path& imagePath);
 		void Apply();
 

@@ -8,8 +8,6 @@
 
 namespace Hydro
 {
-	// Checks on values in memory: the same for a record just read and one being edited.
-
 	static void CheckRange(const DataField& field, const float* components, int count, const std::string& path,
 		const std::string& row, DataReport& report)
 	{
@@ -113,8 +111,6 @@ namespace Hydro
 		}
 	}
 
-	// What a record kept from its file, at every level: unknown keys (warnings) and unreadable values (errors, with
-	// the reason found by reading them again into a scratch instance).
 	static void CheckKept(const DataKeptValues& kept, const DataTypeInfo& type, const std::string& path, const std::string& row,
 		DataReport& report)
 	{

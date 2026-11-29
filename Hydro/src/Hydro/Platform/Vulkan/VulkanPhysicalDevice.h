@@ -14,13 +14,12 @@ namespace Hydro
 		bool IsComplete() const { return graphics >= 0 && present >= 0; }
 	};
 
-	// The Vulkan version the engine needs: dynamic rendering and synchronization2 are core in 1.3.
+	// Dynamic rendering and synchronization2 are core in 1.3.
 	constexpr uint32_t HY_REQUIRED_VULKAN_VERSION = VK_API_VERSION_1_3;
 
 	class VulkanPhysicalDevice
 	{
 	public:
-		// Picks the best GPU that can present to `surface` with Vulkan 1.3, dynamicRendering and synchronization2.
 		// Throws naming what is missing.
 		VulkanPhysicalDevice(VkInstance instance, VkSurfaceKHR surface);
 
@@ -32,7 +31,6 @@ namespace Hydro
 		const VkPhysicalDeviceVulkan12Features& GetVulkan12Features() const { return m_Features12; }
 		const VkPhysicalDeviceVulkan13Features& GetVulkan13Features() const { return m_Features13; }
 
-		// Optimal-tiling support for `format` as a depth attachment.
 		bool SupportsDepthAttachment(VkFormat format) const;
 
 		static const std::vector<const char*>& GetRequiredExtensions();

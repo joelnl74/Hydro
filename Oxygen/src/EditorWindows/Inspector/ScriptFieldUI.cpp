@@ -13,8 +13,6 @@
 
 namespace Hydro
 {
-	// The colour of a script field that needs attention: an empty Required one, or a reference whose entity is gone
-	// or lacks what the field needs.
 	static const ImVec4 s_ScriptWarningColor = { 1.0f, 0.45f, 0.35f, 1.0f };
 
 	bool ScriptFieldUI::EntityRefWidget(Entity owner, const ScriptProperty& property, EntityRef& reference)
@@ -107,7 +105,6 @@ namespace Hydro
 		return changed;
 	}
 
-	// The same with its label column.
 	static bool DrawEntityRefField(const char* label, Entity owner, const ScriptProperty& property, EntityRef& reference)
 	{
 		bool changed = false;
@@ -115,8 +112,7 @@ namespace Hydro
 		return changed;
 	}
 
-	// A list, enum or struct property drawn as a data field. The property's Range, colour, asset filter and row
-	// type apply to the entries; entities in it are picked like a reference field.
+	// The property's Range, colour, asset filter and row type apply to the entries.
 	static bool DrawScriptDataField(const ScriptProperty& property, ScriptDataValue& data, Entity owner)
 	{
 		if (data.IsSet() == false)

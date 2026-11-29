@@ -7,17 +7,15 @@
 
 namespace Hydro
 {
-	// The inspector rows of a terrain asset's own settings (layers, walls, edges, cap stones, decor, edge noise),
-	// edited on a copy and applied when something changed; the scene's save writes them.
+	// Edited on a copy and applied when something changed.
 	class TerrainSettingsPanel
 	{
 	public:
 		static void Draw(const Ref<Terrain>& terrain);
 
-		// Also used by the Terrain tool's Brush section. A section title: a separator and a label (the vendored ImGui
-		// has no SeparatorText).
+		// The vendored ImGui has no SeparatorText.
 		static void DrawSection(const char* title);
-		// The file name of an asset ("FarmDirt"), "none" or "missing".
+		// "none" or "missing" without a file name.
 		static std::string GetAssetName(AssetHandle handle);
 	};
 }

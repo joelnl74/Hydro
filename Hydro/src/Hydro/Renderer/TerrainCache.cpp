@@ -212,7 +212,7 @@ namespace Hydro
 		return &entry->Data;
 	}
 
-	// Whether a ray meets a box before `limit` (in units of `direction`). Not "near"/"far": windows.h defines those.
+	// Not "near"/"far": windows.h defines those.
 	static bool RayHitsBox(const glm::vec3& origin, const glm::vec3& direction, const glm::vec3& low, const glm::vec3& high, float limit)
 	{
 		float enter = 0.0f;

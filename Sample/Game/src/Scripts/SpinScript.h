@@ -4,8 +4,7 @@
 
 namespace Hydro
 {
-	// Turns its entity around Z: the smallest script there is, and the test bed's check that scripts run and that
-	// properties reach them (the menu's Spin button turns Spinning on and off through a ComponentRef).
+	// The test bed's check that scripts run and that properties reach them.
 	HY_SCRIPT()
 	class SpinScript : public ScriptableEntity
 	{

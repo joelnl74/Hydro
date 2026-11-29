@@ -13,23 +13,21 @@ namespace Hydro
 	class MaterialEditor;
 	class TerrainTool;
 
-	// What the component drawers need from the inspector while it draws one entity.
 	struct InspectorContext
 	{
 		TerrainTool* Terrain = nullptr;   // may be null
 		MaterialEditor* Materials = nullptr;
 		// While playing, some edits (painting a terrain asset shared with the editor scene) wait for Stop.
 		bool Playing = false;
-		// Requested while drawing, applied after it, when no component reference is held.
+		// Applied after drawing, when no component reference is held.
 		std::vector<std::function<void(Entity)>> Removals;
 	};
 
-	// One engine component's inspector section and Add Component menu item.
 	struct ComponentDrawer
 	{
 		const char* Name = "";
 		std::type_index CppType = typeid(void);
-		// The Add Component submenu ("" = the top level) and the item's label there.
+		// "" = the top level.
 		const char* Menu = "";
 		const char* MenuLabel = "";
 		bool (*Has)(const Entity& entity) = nullptr;
@@ -40,23 +38,18 @@ namespace Hydro
 		bool (*CanAdd)(const Entity& entity) = nullptr;
 	};
 
-	// The inspector's component sections, one drawer per engine component, then the game's components and the
-	// scripts. A new engine component gets a drawer in its family's file (SpriteComponentDrawers.cpp, ...).
 	class ComponentDrawers
 	{
 	public:
 		using RemoveFunction = void (*)(Entity entity);
 
-		// In inspector order: scene, sprite, mesh, physics, then UI drawers.
+		// In inspector order: scene, sprite, mesh, physics, then UI.
 		static const std::vector<ComponentDrawer>& GetAll();
 
-		// Every section the entity has, then the requested removals.
 		static void DrawAll(Entity entity, InspectorContext& context);
-		// The Add Component popup's items: top-level drawers, their submenus, Game and Script.
 		static void DrawAddMenuItems(Entity entity);
 
-		// A collapsible section for one component type; right-click the header to remove it. The removal (`remove`, or
-		// RemoveComponent<T>) is only requested here.
+		// Right-click the header to remove it; the removal is only requested here.
 		template<typename T, typename UIFunction>
 		static void Section(const char* name, Entity entity, InspectorContext& context, UIFunction uiFunction,
 			RemoveFunction remove = nullptr)
@@ -124,7 +117,7 @@ namespace Hydro
 			entity.AddComponent<T>();
 		}
 
-		// Placed by the entity's transform (a sprite needs one to be drawn, a body to be placed): one comes with it.
+		// One comes with it: a sprite needs a transform to be drawn, a body to be placed.
 		template<typename T>
 		static void AddWithTransform(Entity entity)
 		{
@@ -135,7 +128,7 @@ namespace Hydro
 			}
 		}
 
-		// UI elements are placed by a rect: every visual gets one with it. A canvas needs none.
+		// Every visual gets a rect with it. A canvas needs none.
 		template<typename T>
 		static void AddWithRect(Entity entity)
 		{
@@ -146,7 +139,6 @@ namespace Hydro
 			}
 		}
 
-		// One menu item per registered script; picking one binds it to the entity.
 		static void DrawScriptMenuItems(Entity entity);
 
 	private:
@@ -156,7 +148,6 @@ namespace Hydro
 		static void AddPhysicsDrawers(std::vector<ComponentDrawer>& drawers);
 		static void AddUIDrawers(std::vector<ComponentDrawer>& drawers);
 
-		// The game's components (HY_COMPONENT), their fields drawn as data.
 		static void DrawGameComponents(Entity entity, InspectorContext& context);
 		static void DrawGameMenuItems(Entity entity);
 		static void DrawScripts(Entity entity, InspectorContext& context);

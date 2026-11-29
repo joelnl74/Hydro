@@ -41,7 +41,7 @@ namespace Hydro
 		return text;
 	}
 
-	// Whether `handle` holds `dataType` (always, without a data type): definitions and tables are loaded to see.
+	// Definitions and tables are loaded to see.
 	static bool HoldsDataType(AssetHandle handle, const std::string& dataType)
 	{
 		if (dataType.empty())
@@ -52,7 +52,6 @@ namespace Hydro
 		return held != nullptr && held->Name == dataType;
 	}
 
-	// The project's assets of `type` (holding `dataType`, for game data) that exist, by path.
 	static void BuildRows(AssetType type, const std::string& dataType)
 	{
 		s_State.Rows.clear();
@@ -75,7 +74,6 @@ namespace Hydro
 		std::sort(s_State.Rows.begin(), s_State.Rows.end(), [](const PickerRow& a, const PickerRow& b) { return a.Lower < b.Lower; });
 	}
 
-	// The rows whose path contains the search text.
 	static void FilterRows()
 	{
 		s_State.Visible.clear();
@@ -89,7 +87,7 @@ namespace Hydro
 		}
 	}
 
-	// The row's small image; an empty square while it is still being made.
+	// An empty square while it is still being made.
 	static void DrawRowThumbnail(AssetHandle handle, float size)
 	{
 		const Thumbnail& thumbnail = ThumbnailManager::Get(handle);
@@ -103,7 +101,6 @@ namespace Hydro
 		}
 	}
 
-	// The list popup of one field. Returns true when a row was chosen (`picked`).
 	static bool DrawList(ImGuiID owner, AssetType type, const std::string& dataType, AssetHandle current, AssetHandle& picked)
 	{
 		ImGui::SetNextWindowSize({ 380.0f, 360.0f }, ImGuiCond_Appearing);

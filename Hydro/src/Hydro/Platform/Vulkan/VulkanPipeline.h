@@ -36,28 +36,25 @@ namespace Hydro
 		std::vector<VkDescriptorSetLayout> DescriptorSetLayouts;
 
 		VertexBufferLayout Layout;
-		// The target's attachment formats (dynamic rendering), colour in attachment order; must match exactly.
-		// Integer formats are never blended. Empty with a DepthFormat: a depth-only pipeline (shadow maps).
+		// Must match the target exactly, colour in attachment order. Empty with a DepthFormat: a depth-only pipeline.
 		std::vector<ImageFormat> ColorFormats = { ImageFormat::SRGB };
 		ImageFormat DepthFormat = ImageFormat::None;
-		// Bytes of push constants for the vertex and fragment stages; 0 = none. Keep it within 128 (the guaranteed minimum).
+		// 0 = none. Keep it within 128 (the guaranteed minimum).
 		uint32_t PushConstantSize = 0;
 		PrimitiveTopology Topology = PrimitiveTopology::Triangles;
 		bool BackfaceCulling = true;
 		bool DepthTest = true;
 		bool DepthWrite = true;
-		// Depth bias (both 0 = off): Constant depth units plus Slope times the depth slope; negative = towards the camera.
+		// Both 0 = off. Negative = towards the camera.
 		float DepthBiasConstant = 0.0f;
 		float DepthBiasSlope = 0.0f;
 		bool Wireframe = false;
 		float LineWidth = 1.0f; // other values need the wideLines feature
 		BlendMode Blend = BlendMode::None;
-		// False: integer colour attachments (the entity ID) aren't written, so draws without an ID keep what earlier
-		// draws wrote.
+		// False: integer attachments (the entity ID) aren't written, so draws without an ID keep what earlier draws wrote.
 		bool WriteIntegerAttachments = true;
 	};
 
-	// A graphics pipeline and its layout, freed through Renderer::SubmitResourceFree so it can be replaced mid-frame.
 	class VulkanPipeline
 	{
 	public:
@@ -69,9 +66,8 @@ namespace Hydro
 
 		// Also sets the viewport and scissor to `extent`.
 		void Bind(VkCommandBuffer commandBuffer, VkExtent2D extent);
-		// This frame's set of every DescriptorSets entry.
 		void BindDescriptorSets(VkCommandBuffer commandBuffer);
-		// Binds this frame's set of `descriptorSet` at `setIndex` instead; its layout must match the specification's.
+		// Its layout must match the specification's.
 		void BindDescriptorSet(VkCommandBuffer commandBuffer, uint32_t setIndex, VulkanDescriptorBuilder& descriptorSet);
 		// `set`'s layout must be the one this pipeline was built with for that index.
 		void BindDescriptorSet(VkCommandBuffer commandBuffer, uint32_t setIndex, VkDescriptorSet set);

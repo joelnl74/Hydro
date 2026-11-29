@@ -11,16 +11,13 @@ namespace Hydro
 	class Scene;
 	class SceneGraph;
 
-	// A scene's world transforms. TransformComponent is local (relative to the parent); WorldTransformComponent is the
-	// whole chain, comes and goes with it and is written only by Resolve. Scene owns one and forwards its API here.
 	class SceneTransforms
 	{
 	public:
 		SceneTransforms(Scene& scene, SceneGraph& graph);
 
-		// Writes every WorldTransformComponent, parents first, in one pass.
 		void Resolve();
-		// The world matrices of the last Resolve, in list order.
+		// In list order.
 		const std::vector<glm::mat4>& GetResolvedMatrices() const { return m_WorldMatrices; }
 
 		glm::mat4 GetWorld(Entity entity);

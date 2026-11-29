@@ -6,7 +6,6 @@
 
 namespace Hydro
 {
-	// The focused button is inside `entity`'s subtree (or is it).
 	static bool HoldsFocus(Scene& scene, Entity entity)
 	{
 		UIInteraction* ui = scene.GetUIInteraction();

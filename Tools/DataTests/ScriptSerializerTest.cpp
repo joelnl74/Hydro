@@ -1,8 +1,3 @@
-// Tools/DataTests/ScriptSerializerTest.cpp
-// Script bindings in scene files (ScriptSerializer): former names (SC1), saved values no property reads (#143), and
-// references and one script of a class per entity (SC4); lists, enums and structs as script properties (Nov 3, 2026).
-// Built into DataRoundTripTest by scripts/test_data.sh; no scene, window or GPU.
-
 #include "hypch.h"
 #include "Hydro/Scene/Scripting/ScriptSerializer.h"
 #include "DataTestTypes.h"
@@ -138,7 +133,6 @@ namespace Hydro
 		ScriptSerializer::Read(YAML::Load("- Name: TestDoor\n  Properties: { Speed: 1, OpenSpeed: 3 }\n"), both, "Test");
 		SCRIPT_CHECK(FloatOf(both.Scripts[0], "OpenSpeed") == 3.0f && both.Scripts[0].KeptProperties.count("Speed") == 1);
 
-		// ---- References and one script of a class (SC4) ----------------------------------------------------------
 		std::printf("Script bindings: references, one script of a class\n");
 		ScriptRegistry::Register<TestLeverScript>("TestLever")
 			.Property("Target", "Target", &TestLeverScript::Target).Required()
@@ -183,7 +177,6 @@ namespace Hydro
 		once.Bind("TestLever").Bind("TestLever").Bind<TestLeverScript>().Bind<TestDoorScript>();
 		SCRIPT_CHECK(once.Scripts.size() == 2 && once.Has("TestLever") && once.Has("TestDoor"));
 
-		// ---- Lists, enums and structs (Nov 3, 2026) ---------------------------------------------------------------
 		std::printf("Script bindings: lists, enums and structs\n");
 		ScriptRegistry::Register<TestRouteScript>("TestRoute")
 			.Property("Kind", "Kind", &TestRouteScript::Kind)

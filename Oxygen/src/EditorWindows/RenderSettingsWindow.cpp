@@ -31,7 +31,6 @@ namespace Hydro
 		}
 	}
 
-	// Warning / error colours that stay readable on light and dark themes (as the Console's).
 	static ImVec4 GetValidationColor(RenderValidationSeverity severity)
 	{
 		const ImVec4& background = ImGui::GetStyle().Colors[ImGuiCol_WindowBg];
@@ -43,7 +42,6 @@ namespace Hydro
 		return light ? ImVec4(0.70f, 0.45f, 0.00f, 1.0f) : ImVec4(1.00f, 0.80f, 0.30f, 1.0f);
 	}
 
-	// A combo over `names`; true when the choice changed.
 	template<typename T>
 	static bool EnumCombo(const char* label, T& value, const char* const* names, int count)
 	{
@@ -56,7 +54,6 @@ namespace Hydro
 		return false;
 	}
 
-	// The preset, every render feature setting and what the render graph would report for them.
 	static bool DrawRenderFeatures(const char* id, RenderFeatureSettings& features)
 	{
 		ImGui::PushID(id);
@@ -130,7 +127,7 @@ namespace Hydro
 		return changed;
 	}
 
-	// Applies a look change to the edited scene and the running copy.
+	// To the edited scene and the running copy.
 	static void SetLook(Scene& editorScene, Scene* activeScene, const SceneLook& look)
 	{
 		editorScene.SetLook(look);
@@ -282,7 +279,6 @@ namespace Hydro
 		const RendererCapabilities& capabilities = Renderer::GetCapabilities();
 		bool changed = false;
 
-		// ---- Output ------------------------------------------------------------
 		if (ImGui::CollapsingHeader("Output", ImGuiTreeNodeFlags_DefaultOpen))
 		{
 			changed |= ImGui::ColorEdit4("Clear color", &settings.ClearColor.x, ImGuiColorEditFlags_Float);
@@ -292,7 +288,6 @@ namespace Hydro
 			HelpMarker("Wait for the display refresh. Off: uncapped (mailbox, or immediate if the GPU has no mailbox).\nChanging it recreates the swapchain.");
 		}
 
-		// ---- Lighting ----------------------------------------------------------
 		if (ImGui::CollapsingHeader("Lighting", ImGuiTreeNodeFlags_DefaultOpen))
 		{
 			changed |= ImGui::Checkbox("2D lighting", &settings.Lighting);
@@ -339,14 +334,12 @@ namespace Hydro
 			ImGui::TextDisabled("The light curve is Hydro/assets/shaders/light_falloff.glsl (both lighting modes).\nWith Shader hot reload on, saving it changes the look of the running editor.");
 		}
 
-		// ---- Render features (project default) ----------------------------------
 		if (ImGui::CollapsingHeader("Rendering (project)", ImGuiTreeNodeFlags_DefaultOpen))
 		{
 			ImGui::TextDisabled("Every scene uses these unless it overrides them below.");
 			changed |= DrawRenderFeatures("ProjectFeatures", settings.Features);
 		}
 
-		// ---- Render features (scene override) ----------------------------------
 		if (ImGui::CollapsingHeader("Rendering (scene)", ImGuiTreeNodeFlags_DefaultOpen))
 		{
 			if (editorScene == nullptr)
@@ -379,7 +372,6 @@ namespace Hydro
 			}
 		}
 
-		// ---- Look (scene) ------------------------------------------------------
 		if (ImGui::CollapsingHeader("Look (scene)", ImGuiTreeNodeFlags_DefaultOpen))
 		{
 			if (editorScene == nullptr)
@@ -393,7 +385,6 @@ namespace Hydro
 		}
 		RenderLookUI::SaveEditedProfile(false);
 
-		// ---- Debug -------------------------------------------------------------
 		if (ImGui::CollapsingHeader("Debug", ImGuiTreeNodeFlags_DefaultOpen))
 		{
 			ImGui::BeginDisabled(capabilities.Wireframe == false);
@@ -411,7 +402,6 @@ namespace Hydro
 			Renderer::SetSettings(settings);
 		}
 
-		// ---- Device (read-only) ------------------------------------------------
 		if (ImGui::CollapsingHeader("Device") && StatsUI::BeginStatTable("##render_device"))
 		{
 			const Statistics stats = Renderer2D::GetStats();
@@ -436,7 +426,6 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// ---- Project -----------------------------------------------------------
 		ImGui::Separator();
 		Ref<Project> project = Project::GetActive();
 		if (project == nullptr)

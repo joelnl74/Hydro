@@ -1,4 +1,3 @@
-// Hydro/Data/DataTypeRegistry.h
 #pragma once
 
 #include "Hydro/Data/DataType.h"
@@ -11,8 +10,7 @@
 
 namespace Hydro
 {
-	// The data types (HY_DATA) and enums (HY_ENUM) by name: a lookup table filled by the generated
-	// RegisterGeneratedDataReflection() before any data is read. The types themselves are the game's.
+	// Filled by the generated RegisterGeneratedDataReflection() before any data is read.
 	class DataTypeRegistry
 	{
 	public:
@@ -24,15 +22,13 @@ namespace Hydro
 		template<typename E>
 		static DataEnumRegistration<E> RegisterEnum(const std::string& name);
 
-		// nullptr when nothing is registered under that name or C++ type.
 		static const DataTypeInfo* Find(const std::string& name);
 		static const DataTypeInfo* Find(std::type_index cppType);
-		// The type that had `name` as a former name (a file saved before a rename); nullptr when none.
 		static const DataTypeInfo* FindByFormerName(const std::string& name);
 		static const DataEnumInfo* FindEnum(const std::string& name);
 		static const DataEnumInfo* FindEnum(std::type_index cppType);
 
-		// Every registered type, sorted by name.
+		// Sorted by name.
 		static std::vector<const DataTypeInfo*> GetTypes();
 
 	private:

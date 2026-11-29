@@ -6,15 +6,12 @@
 
 namespace Hydro
 {
-	// The YAML of every engine component, as scenes and prefabs save it: a Save and a Load per component, written in its
-	// family's file (SceneComponentSerializers.cpp, ...) and registered with ComponentRegistry in RegisterEngineComponents.
 	class ComponentSerializers
 	{
 	public:
-		// Registers every engine component, in the order entities save them (ComponentRegistry calls it on first use).
 		static void RegisterEngineComponents();
 
-		// Pulls saved values the physics engine would choke on into range. max(minimum, value) also turns NaN into minimum.
+		// max(minimum, value) also turns NaN into minimum.
 		static float AtLeast(float minimum, float value);
 		static const char* PhysicsLayerToString(PhysicsLayer layer);
 		static PhysicsLayer PhysicsLayerFromString(const std::string& name, PhysicsLayer fallback);

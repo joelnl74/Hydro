@@ -15,8 +15,7 @@ namespace Hydro
 	static constexpr uint32_t BloomMaxLevels = 6;
 	static constexpr uint32_t BloomMinLevelSize = 8;
 
-	// One fullscreen step: `source` (sampled) into `target`, cleared or added onto (`load`). Leaves `target` readable.
-	// False when it couldn't be recorded (no pipeline after a failed hot reload, or no descriptor set).
+	// Leaves `target` readable. False when it couldn't be recorded (no pipeline after a failed hot reload).
 	static bool RecordStep(VkCommandBuffer commandBuffer, uint32_t frame, ViewPipelineKind kind, const VulkanImage& source,
 		VulkanRenderTarget& target, bool load, const glm::vec2& extra)
 	{
@@ -74,7 +73,7 @@ namespace Hydro
 		const ScenePostProcess& settings = view.PostProcess;
 		if (view.SceneColor == nullptr || settings.Bloom == false || settings.BloomIntensity <= 0.0f)
 		{
-			// Off for this view: don't keep its chain (#157). The images go through the deletion queue.
+			// Off for this view: don't keep its chain.
 			view.BloomLevels.clear();
 			return;
 		}
@@ -107,14 +106,11 @@ namespace Hydro
 			}
 		}
 
-		// Prefilter: the scene colour into level 0, a 13-tap downsample (Karis-weighted against fireflies) with the soft
-		// threshold. Then each level into the next, then back up, each level filtered and added onto the one above it.
 		VkCommandBuffer commandBuffer = context.CommandBuffer;
 		const uint32_t frame = context.Frame;
 		const float threshold = std::max(settings.BloomThreshold, 0.0f);
 		const float knee = std::clamp(settings.BloomKnee, 0.0f, 1.0f) * threshold;
-		// Each step reads what the one before wrote, so the chain stops at the first step that can't be recorded, and the
-		// tonemap only samples level 0 when every step ran (#156): otherwise it could read an image never written.
+		// The chain stops at the first step that fails, and the tonemap samples level 0 only when every step ran.
 		if (RecordStep(commandBuffer, frame, ViewPipelineKind::BloomPrefilter, view.SceneColor->GetImage(frame), *view.BloomLevels[0],
 				false, glm::vec2(threshold, knee))
 			== false)

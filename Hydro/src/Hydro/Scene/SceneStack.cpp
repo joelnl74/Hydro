@@ -36,8 +36,7 @@ namespace Hydro
 		SceneTransition::SetDepth(0);
 		SceneTransition::SetBelowName(std::string());
 
-		// The run is over once its scenes (and their scripts' OnDestroy) are gone. A host that still holds a scene
-		// releases it before Stop, so those scripts end while the session exists.
+		// A host that still holds a scene releases it before Stop, so its scripts end while the session exists.
 		GameSession::Stop();
 	}
 
@@ -121,7 +120,7 @@ namespace Hydro
 		return scene;
 	}
 
-	// Destroying a scene runs its scripts' OnDestroy: the running one first, then the ones below it, the top one first.
+	// The running one first, then the ones below it, the top one first.
 	void SceneStack::DropScenes()
 	{
 		if (m_Active != nullptr)

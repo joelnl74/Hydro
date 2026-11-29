@@ -1,9 +1,4 @@
-// The Standard material's fragment stage as a function (mesh.frag, mesh_fade.frag); included, not compiled on its
-// own. Needs lighting.glsl and normal_mapping.glsl included first.
-
-// The Standard material (plan M4): albedo * tint, lit by the view's forward lighting when it has it
-// (plan M6; unlit otherwise) with the normal map's normal when it has one, plus emission, then fog; cut out below
-// AlphaCutoff.
+// Needs lighting.glsl and normal_mapping.glsl included first.
 
 #include "mesh_material.glsl"
 
@@ -30,7 +25,7 @@ void ShadeStandardMesh()
 	{
 		normal = -normal;
 	}
-	// Pixel snap (#136): light, shadow and fog at the centre of the albedo texel, so they step with the art's pixels.
+	// Pixel snap: light, shadow and fog at the albedo texel's centre.
 	vec3 position = fragWorldPos;
 	if (SnapsToTexels())
 	{

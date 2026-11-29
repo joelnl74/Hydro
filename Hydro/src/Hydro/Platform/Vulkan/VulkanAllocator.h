@@ -20,7 +20,7 @@ namespace Hydro
 		~VulkanAllocator();
 
 		VmaAllocation AllocateBuffer(VkBufferCreateInfo bufferCreateInfo, VmaMemoryUsage usage, VkBuffer& outBuffer);
-		// `outInfo` (optional) receives the allocation's info, its persistent mapping included.
+		// `outInfo` (optional) includes the persistent mapping.
 		VmaAllocation AllocateBuffer(VkBufferCreateInfo bufferCreateInfo, VmaMemoryUsage usage, VkBuffer& outBuffer,
 			VmaAllocationCreateFlags flags, VmaAllocationInfo* outInfo);
 		VmaAllocation AllocateImage(VkImageCreateInfo imageCreateInfo, VmaMemoryUsage usage, VkImage& outImage);

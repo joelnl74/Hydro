@@ -7,25 +7,25 @@ namespace Hydro
 	{
 		// From glfw3.h
 		Space = 32,
-		Apostrophe = 39, /* ' */
-		Comma = 44, /* , */
-		Minus = 45, /* - */
-		Period = 46, /* . */
-		Slash = 47, /* / */
+		Apostrophe = 39,
+		Comma = 44,
+		Minus = 45,
+		Period = 46,
+		Slash = 47,
 
-		D0 = 48, /* 0 */
-		D1 = 49, /* 1 */
-		D2 = 50, /* 2 */
-		D3 = 51, /* 3 */
-		D4 = 52, /* 4 */
-		D5 = 53, /* 5 */
-		D6 = 54, /* 6 */
-		D7 = 55, /* 7 */
-		D8 = 56, /* 8 */
-		D9 = 57, /* 9 */
+		D0 = 48,
+		D1 = 49,
+		D2 = 50,
+		D3 = 51,
+		D4 = 52,
+		D5 = 53,
+		D6 = 54,
+		D7 = 55,
+		D8 = 56,
+		D9 = 57,
 
-		Semicolon = 59, /* ; */
-		Equal = 61, /* = */
+		Semicolon = 59,
+		Equal = 61,
 
 		A = 65,
 		B = 66,
@@ -54,15 +54,14 @@ namespace Hydro
 		Y = 89,
 		Z = 90,
 
-		LeftBracket = 91,  /* [ */
-		Backslash = 92,  /* \ */
-		RightBracket = 93,  /* ] */
-		GraveAccent = 96,  /* ` */
+		LeftBracket = 91,
+		Backslash = 92,
+		RightBracket = 93,
+		GraveAccent = 96,
 
-		World1 = 161, /* non-US #1 */
-		World2 = 162, /* non-US #2 */
+		World1 = 161,
+		World2 = 162,
 
-		/* Function keys */
 		Escape = 256,
 		Enter = 257,
 		Tab = 258,
@@ -108,7 +107,6 @@ namespace Hydro
 		F24 = 313,
 		F25 = 314,
 
-		/* Keypad */
 		KP0 = 320,
 		KP1 = 321,
 		KP2 = 322,
@@ -145,13 +143,12 @@ namespace Hydro
 	}
 }
 
-// From glfw3.h
 #define KEY_SPACE           ::Hydro::Key::Space
-#define KEY_APOSTROPHE      ::Hydro::Key::Apostrophe    /* ' */
-#define KEY_COMMA           ::Hydro::Key::Comma         /* , */
-#define KEY_MINUS           ::Hydro::Key::Minus         /* - */
-#define KEY_PERIOD          ::Hydro::Key::Period        /* . */
-#define KEY_SLASH           ::Hydro::Key::Slash         /* / */
+#define KEY_APOSTROPHE      ::Hydro::Key::Apostrophe
+#define KEY_COMMA           ::Hydro::Key::Comma
+#define KEY_MINUS           ::Hydro::Key::Minus
+#define KEY_PERIOD          ::Hydro::Key::Period
+#define KEY_SLASH           ::Hydro::Key::Slash
 #define KEY_0               ::Hydro::Key::D0
 #define KEY_1               ::Hydro::Key::D1
 #define KEY_2               ::Hydro::Key::D2
@@ -162,8 +159,8 @@ namespace Hydro
 #define KEY_7               ::Hydro::Key::D7
 #define KEY_8               ::Hydro::Key::D8
 #define KEY_9               ::Hydro::Key::D9
-#define KEY_SEMICOLON       ::Hydro::Key::Semicolon     /* ; */
-#define KEY_EQUAL           ::Hydro::Key::Equal         /* = */
+#define KEY_SEMICOLON       ::Hydro::Key::Semicolon
+#define KEY_EQUAL           ::Hydro::Key::Equal
 #define KEY_A               ::Hydro::Key::A
 #define KEY_B               ::Hydro::Key::B
 #define KEY_C               ::Hydro::Key::C
@@ -190,14 +187,13 @@ namespace Hydro
 #define KEY_X               ::Hydro::Key::X
 #define KEY_Y               ::Hydro::Key::Y
 #define KEY_Z               ::Hydro::Key::Z
-#define KEY_LEFT_BRACKET    ::Hydro::Key::LeftBracket   /* [ */
-#define KEY_BACKSLASH       ::Hydro::Key::Backslash     /* \ */
-#define KEY_RIGHT_BRACKET   ::Hydro::Key::RightBracket  /* ] */
-#define KEY_GRAVE_ACCENT    ::Hydro::Key::GraveAccent   /* ` */
-#define KEY_WORLD_1         ::Hydro::Key::World1        /* non-US #1 */
-#define KEY_WORLD_2         ::Hydro::Key::World2        /* non-US #2 */
+#define KEY_LEFT_BRACKET    ::Hydro::Key::LeftBracket
+#define KEY_BACKSLASH       ::Hydro::Key::Backslash
+#define KEY_RIGHT_BRACKET   ::Hydro::Key::RightBracket
+#define KEY_GRAVE_ACCENT    ::Hydro::Key::GraveAccent
+#define KEY_WORLD_1         ::Hydro::Key::World1
+#define KEY_WORLD_2         ::Hydro::Key::World2
 
-/* Function keys */
 #define KEY_ESCAPE          ::Hydro::Key::Escape
 #define KEY_ENTER           ::Hydro::Key::Enter
 #define KEY_TAB             ::Hydro::Key::Tab
@@ -243,7 +239,6 @@ namespace Hydro
 #define KEY_F24             ::Hydro::Key::F24
 #define KEY_F25             ::Hydro::Key::F25
 
-/* Keypad */
 #define KEY_KP_0            ::Hydro::Key::KP0
 #define KEY_KP_1            ::Hydro::Key::KP1
 #define KEY_KP_2            ::Hydro::Key::KP2
@@ -272,7 +267,6 @@ namespace Hydro
 #define KEY_RIGHT_SUPER     ::Hydro::Key::RightSuper
 #define KEY_MENU            ::Hydro::Key::Menu
 
- // Mouse buttons
 #define MOUSE_BUTTON_LEFT    0
 #define MOUSE_BUTTON_RIGHT   1
 #define MOUSE_BUTTON_MIDDLE  2

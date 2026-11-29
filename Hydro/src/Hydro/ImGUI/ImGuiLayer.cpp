@@ -1,15 +1,12 @@
 #include "hypch.h"
-// Header
 #include "ImGuiLayer.h"
 
-// Engine
 #include "Hydro/Renderer/Renderer.h"
 #include "Hydro/Core/Application.h"
 #include "Hydro/Core/EngineResources.h"
 
 #include "Hydro/Platform/Vulkan/VulkanUtils.h"
 
-// Libs
 #include <cstdio>
 #include <cstring>
 #include <vector>
@@ -81,7 +78,6 @@ namespace Hydro
 
 	void ImGuiLayer::OnAttach()
 	{
-		// Descriptor pool for ImGui.
 		VkDescriptorPoolSize pool_sizes[] =
 		{
 			{ VK_DESCRIPTOR_TYPE_SAMPLER, 100 },
@@ -152,7 +148,6 @@ namespace Hydro
 
 		ImGui_ImplVulkan_Init(&init_info, swapChain.GetRenderPass());
 
-		// Upload the font atlas (submits and waits), then free ImGui's staging buffer.
 		device.SubmitImmediate([](VkCommandBuffer commandBuffer)
 		{
 			ImGui_ImplVulkan_CreateFontsTexture(commandBuffer);
@@ -160,7 +155,6 @@ namespace Hydro
 
 		ImGui_ImplVulkan_DestroyFontUploadObjects();
 
-		// The renderer calls this inside the swapchain render pass every frame.
 		Renderer::SetPresentPassCallback([](VkCommandBuffer frameCommandBuffer)
 		{
 			ImDrawData* drawData = ImGui::GetDrawData();

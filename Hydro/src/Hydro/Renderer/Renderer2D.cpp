@@ -19,7 +19,6 @@
 
 namespace Hydro
 {
-	// One ImGui texture handle (from ImGui's descriptor pool) and the texture it shows.
 	struct ImGuiTextureEntry
 	{
 		VkDescriptorSet Set = VK_NULL_HANDLE;
@@ -44,7 +43,6 @@ namespace Hydro
 
 	static Renderer2DData* s_Data = nullptr;
 
-	// White, alpha falling from the centre to the edge of a size x size image by `falloff(r)`.
 	template<typename Falloff>
 	static Ref<Texture2D> MakeRoundTexture(uint32_t size, Falloff falloff)
 	{
@@ -84,8 +82,7 @@ namespace Hydro
 			const float falloff = std::max(0.0f, 1.0f - r);
 			return falloff * falloff;
 		});
-		// 1 - smoothstep(0, 1, r), the curve shadow.frag gives the light buffer's blobs, so forward-lit contact shadows read
-		// as strongly as 2D ones. The soft dot is half as dark halfway out: only a faint smudge at a sprite's feet.
+		// The curve shadow.frag gives the light buffer's blobs, so forward-lit contact shadows read as strongly as 2D ones.
 		s_Data->BlobShadowTexture = MakeRoundTexture(64, [](float distance)
 		{
 			const float r = std::min(1.0f, distance);
@@ -526,7 +523,7 @@ namespace Hydro
 		view.Shadows.push_back(shadow);
 	}
 
-	// From the view-projection; the same at every point for orthographic cameras.
+	// The same at every point for orthographic cameras.
 	static float GetWorldUnitsPerPixel(const RenderViewData& view)
 	{
 		const glm::mat4& matrix = view.ViewProjection;
@@ -551,8 +548,7 @@ namespace Hydro
 			return;
 		}
 
-		// Extended by its thickness at both ends, so lines meeting at a corner leave no gap. Only x and y set the
-		// direction; z is the start's.
+		// Extended by its thickness at both ends, so lines meeting at a corner leave no gap.
 		const float width = std::max(thickness, 0.0f) * GetWorldUnitsPerPixel(*s_Data->CurrentView);
 		const glm::vec2 delta = glm::vec2(end) - glm::vec2(start);
 		const float length = glm::length(delta);
@@ -583,8 +579,7 @@ namespace Hydro
 			return;
 		}
 
-		// The ray through the line's middle (from the inverse view-projection, so perspective and orthographic alike) gives
-		// the side the ribbon spreads along, and the pixel size there.
+		// The ray through the line's middle gives the side the ribbon spreads along, and the pixel size there.
 		const glm::mat4 inverse = glm::inverse(view->ViewProjection);
 		const glm::vec3 middle = 0.5f * (start + end);
 		const glm::vec4 clip = view->ViewProjection * glm::vec4(middle, 1.0f);

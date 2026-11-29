@@ -9,7 +9,6 @@
 
 namespace Hydro
 {
-	// The standalone player: runs one project's game, with no editor.
 	class RuntimeApplication : public Application
 	{
 	public:

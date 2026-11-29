@@ -6,8 +6,7 @@
 
 namespace Hydro
 {
-	// The Capture menu (in the Editor and Game windows' menu bars) and its keys. The views take the requests when they
-	// are drawn.
+	// The views take the requests when they are drawn.
 	class CaptureControls
 	{
 	public:

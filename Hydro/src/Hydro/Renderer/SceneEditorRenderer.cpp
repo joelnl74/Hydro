@@ -156,7 +156,6 @@ namespace Hydro
 		}
 	}
 
-	// A circle of 3D lines about `centre` in the plane spanned by `u` and `v` (unit vectors).
 	static void DrawCircle3D(const glm::vec3& centre, const glm::vec3& u, const glm::vec3& v, float radius, const glm::vec4& color,
 		uint32_t segments = 48)
 	{
@@ -170,7 +169,6 @@ namespace Hydro
 		}
 	}
 
-	// Two unit vectors at right angles to `axis` (unit length).
 	static void MakePerpendicular(const glm::vec3& axis, glm::vec3& u, glm::vec3& v)
 	{
 		const glm::vec3 helper = std::abs(axis.z) < 0.9f ? glm::vec3(0.0f, 0.0f, 1.0f) : glm::vec3(1.0f, 0.0f, 0.0f);
@@ -262,7 +260,7 @@ namespace Hydro
 		Renderer2D::EndDebugLines();
 	}
 
-	// One collider shape's edges. `world` places the shape's space (translation and rotation; the shape has the scale).
+	// `world` has translation and rotation only; the shape has the scale.
 	static void DrawColliderShape(const glm::mat4& world, const ColliderShape& shape, const glm::vec4& color)
 	{
 		const auto toWorld = [&world](const glm::vec3& local) { return glm::vec3(world * glm::vec4(local, 1.0f)); };
@@ -299,8 +297,6 @@ namespace Hydro
 			case ColliderShapeType::Capsule:
 			case ColliderShapeType::Cylinder:
 			{
-				// Both stand along Z: a ring at each end of the straight part and four lines between them; a capsule
-				// also shows its rounded ends as rings across.
 				const glm::vec3 bottom = toWorld(shape.Centre - glm::vec3(0.0f, 0.0f, shape.HalfHeight));
 				const glm::vec3 top = toWorld(shape.Centre + glm::vec3(0.0f, 0.0f, shape.HalfHeight));
 				DrawCircle3D(bottom, axisX, axisY, shape.Radius, color, 24);

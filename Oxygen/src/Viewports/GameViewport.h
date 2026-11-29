@@ -11,8 +11,6 @@
 
 namespace Hydro
 {
-	// The Game window: the active scene through its primary camera, as the game will show it, and game full screen
-	// (F11: the view covers the editor's window, and with FullscreenCoversMonitor the window covers the monitor).
 	class GameViewport
 	{
 	public:
@@ -22,12 +20,12 @@ namespace Hydro
 		// While the GPU is idle (the application waits before detaching layers).
 		void Shutdown();
 
-		// Puts the window in or out of full screen (outside the ImGui frame), then renders the view when it is shown.
+		// Full screen changes outside the ImGui frame.
 		void OnUpdate(float deltaTime, SceneRenderer& renderer);
 		void OnImGuiRender();
 		// Over everything else, so call it last in the frame.
 		void DrawFullscreen();
-		// F11 toggles full screen (not Escape: the game uses it for Back).
+		// Not Escape: the game uses it for Back.
 		void UpdateKeys();
 
 		void SetFullscreen(bool fullscreen);
@@ -37,12 +35,10 @@ namespace Hydro
 		uint32_t GetHeight() const { return m_View->GetHeight(); }
 
 	private:
-		// Sizes the view and the scene's viewport to the window. A pending capture is requested here, at the fixed
-		// capture size if that option is on.
+		// A pending capture is requested here, at the fixed capture size if that option is on.
 		void Resize(uint32_t width, uint32_t height);
-		// Tells the active scene where the pointer is over the view's image (view pixels, Y up), for the runtime UI.
+		// View pixels, Y up.
 		void UpdatePointer(const ImVec2& imagePosition, const ImVec2& imageSize);
-		// "No primary camera" or "Paused" over the image.
 		void DrawStatus(const ImVec2& textPosition);
 
 	private:

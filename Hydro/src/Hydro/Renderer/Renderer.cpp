@@ -43,13 +43,11 @@ namespace Hydro
 		renderer.m_Width = window.GetWidth();
 		renderer.m_Height = window.GetHeight();
 
-		// 1. Instance, surface, device.
 		renderer.m_RendererContext = CreateScope<VulkanRendererContext>();
 		renderer.m_RendererContext->Init(window);
 
 		VulkanDevice& device = renderer.m_RendererContext->GetVulkanDevice();
 
-		// 2. Swapchain.
 		renderer.m_SwapChain = CreateScope<VulkanSwapChain>(device, renderer.m_RendererContext->GetSurface());
 		if (renderer.m_SwapChain->Create(renderer.m_Width, renderer.m_Height, s_Settings.VSync) == false)
 		{
@@ -90,7 +88,6 @@ namespace Hydro
 		// 3. Per-frame command buffers and sync objects.
 		renderer.m_Frames.Init(device);
 
-		// 4. GPU memory allocator.
 		VulkanAllocator::Init(renderer.m_RendererContext->GetInstance(), device);
 		// Descriptor set layouts and pools (persistent and per frame in flight).
 		VulkanDescriptorAllocator::Init();
@@ -100,7 +97,6 @@ namespace Hydro
 		// 5. Sub-renderers. Renderer2D draws into RenderViews the application creates.
 		Renderer2D::Init();
 		Renderer3D::Init();
-		// Terrains' weight maps and chunk meshes.
 		TerrainCache::Init();
 	}
 
@@ -145,8 +141,7 @@ namespace Hydro
 			return; // Init picks them up.
 		}
 
-		// The present mode is fixed per swapchain: rebuild it at the start of the next frame. The other options are
-		// read by Renderer2D every frame.
+		// The present mode is fixed per swapchain: rebuild it at the start of the next frame.
 		if (vsyncChanged)
 		{
 			s_Instance->m_SwapChain->SetVSync(settings.VSync);
@@ -168,8 +163,7 @@ namespace Hydro
 			"Renderer::SubmitResourceFree after Renderer::Shutdown: a GPU resource outlived the renderer");
 		if (s_Instance == nullptr)
 		{
-			// The device is gone, so there is nothing left to free it with. Never happens when every
-			// owner releases its resources before Renderer::Shutdown (layers do it in OnDetach).
+			// The device is gone, so there is nothing left to free it with.
 			HY_CORE_ERROR("A GPU resource was released after Renderer::Shutdown; its handles are leaked.");
 			return;
 		}
@@ -182,8 +176,7 @@ namespace Hydro
 
 	void Renderer::FlushResourceFrees(bool all)
 	{
-		// BeginFrame has just waited for the last frame that used this slot, so it and every earlier frame are done.
-		// Frees run in queue order, so an owner that queues children first keeps that order.
+		// BeginFrame has just waited for the last frame that used this slot. Frees run in queue order.
 		while (m_ResourceFreeQueue.empty() == false)
 		{
 			PendingResourceFree& pending = m_ResourceFreeQueue.front();
@@ -222,8 +215,7 @@ namespace Hydro
 		Time::BeginPhase(FramePhase::Render);
 		VkCommandBuffer commandBuffer = renderer->m_Frames.BeginCommandBuffer();
 
-		// Offscreen scene passes first (dynamic rendering). Their targets end in SHADER_READ_ONLY_OPTIMAL,
-		// so the present pass below can sample them (the editor viewport does).
+		// Offscreen passes first: their targets end in SHADER_READ_ONLY_OPTIMAL, so the present pass can sample them.
 		Renderer2D::Render(commandBuffer);
 		// Its meshes were recorded by the views' Meshes passes; unused shapes and materials can go.
 		Renderer3D::EndFrame();
@@ -246,8 +238,7 @@ namespace Hydro
 
 	bool Renderer::BeginFrame(uint32_t& outImageIndex)
 	{
-		// The fence wait and the acquire are timed apart from the work around them, so the Stats window can tell waiting
-		// for the GPU or vsync from the renderer's own CPU time.
+		// Timed apart so the Stats window can tell waiting for the GPU or vsync from the renderer's own CPU time.
 		Time::BeginPhase(FramePhase::Render);
 		bool ready = true;
 		if (m_SwapChainDirty)

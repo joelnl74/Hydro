@@ -41,8 +41,7 @@ namespace Hydro
 		throw std::runtime_error("Unsupported shader stage for GLSL compilation.");
 	}
 
-	// Resolves #include relative to the including file, else in the engine's shader folder (so a game's material shader
-	// can include "lighting.glsl" or "mesh_material.glsl"), and records every included path for hot reload.
+	// Relative to the including file, else the engine's shader folder; records every included path for hot reload.
 	class ShaderIncluder : public shaderc::CompileOptions::IncluderInterface
 	{
 	public:

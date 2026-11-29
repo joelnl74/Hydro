@@ -7,7 +7,6 @@
 
 namespace Hydro
 {
-	// How a project relates to the game compiled into this Oxygen.
 	enum class ProjectCompatibility : uint8_t
 	{
 		Compatible, // made with this game
@@ -15,7 +14,6 @@ namespace Hydro
 		OtherGame   // another game's project: this build can't edit it safely
 	};
 
-	// A project the editor opened, as remembered in the hub.
 	struct RecentProject
 	{
 		std::filesystem::path Path; // the .hyproj, absolute
@@ -27,7 +25,7 @@ namespace Hydro
 		ProjectCompatibility GetCompatibility() const;
 	};
 
-	// The hub's recent projects, most recent first, per user (RecentProjects.yaml in EditorPaths::GetUserDirectory()).
+	// Most recent first, per user.
 	class RecentProjects
 	{
 	public:
@@ -37,13 +35,13 @@ namespace Hydro
 		void Load(const std::filesystem::path& path);
 		bool Save(const std::filesystem::path& path) const;
 
-		// Moves the project to the top (stamped with the current time), replacing an entry with the same path.
+		// Replaces an entry with the same path.
 		void Add(RecentProject project);
 		void Remove(const std::filesystem::path& path);
 
 		const std::vector<RecentProject>& GetEntries() const { return m_Entries; }
 
-		// The local time as "YYYY-MM-DD HH:MM".
+		// Local time, "YYYY-MM-DD HH:MM".
 		static std::string Now();
 
 	private:

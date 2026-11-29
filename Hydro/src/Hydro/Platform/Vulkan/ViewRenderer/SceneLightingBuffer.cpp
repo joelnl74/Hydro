@@ -38,8 +38,7 @@ namespace Hydro
 			const float bands = settings.LightFalloff == LightFalloffStyle::Banded ? (float)std::clamp(settings.LightBands, 2u, 32u) : 0.0f;
 			uniform.FogParams = glm::vec4(lighting.FogStart, std::max(lighting.FogEnd, lighting.FogStart + 0.01f), bands, 0.0f);
 
-			// Ranked by distance from FogOrigin (where the camera's view meets the ground) less the light's range, so a wide
-			// pool by the player outranks a small lamp under the camera, and a tilted camera keeps the lights in front of it.
+			// Ranked by distance from FogOrigin less the light's range: a wide pool by the player outranks a small lamp under the camera.
 			std::vector<const ForwardLight*> lights;
 			lights.reserve(lighting.Lights.size());
 			for (const ForwardLight& light : lighting.Lights)
@@ -82,8 +81,7 @@ namespace Hydro
 			{
 				const float mapSize = (float)view.ShadowTarget->GetWidth();
 				const float distance = std::max(lighting.ShadowDistance, 1.0f);
-				// Receivers are pushed out of their own shadow by about a texel and a half (along the surface normal,
-				// or towards the sun for sprites).
+				// Receivers are pushed out of their own shadow by about a texel and a half.
 				const float texelWorld = 2.0f * distance / mapSize;
 				uniform.ShadowMatrix = view.ShadowMatrix;
 				uniform.ShadowParams = glm::vec4(std::clamp(lighting.ShadowStrength, 0.0f, 1.0f), 1.0f / mapSize,
@@ -93,7 +91,7 @@ namespace Hydro
 			stats.ForwardLightCount += count;
 		}
 
-		// Seconds for animated materials (water, wind), lit or not; wrapped every hour so a float keeps its precision.
+		// Wrapped every hour so a float keeps its precision.
 		uniform.FogOrigin.w = (float)std::fmod(Time::GetUptime(), 3600.0);
 		view.LightingBuffers[frame]->SetData(&uniform, sizeof(FrameLightingUniform));
 	}

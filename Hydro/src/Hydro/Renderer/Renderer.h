@@ -11,8 +11,6 @@
 
 namespace Hydro
 {
-	// Owns the GPU context, swapchain and per-frame resources, and runs a frame: acquire, record, submit, present.
-	// Application calls Init after the window and Shutdown before it.
 	class Renderer
 	{
 	public:
@@ -26,25 +24,23 @@ namespace Hydro
 		static void OnWindowResize(uint32_t width, uint32_t height);
 		static void WaitIdle();
 
-		// Deletion queue: runs `freeFunction` once the GPU has finished every frame that may still use what it frees, so a
-		// resource can be released at any point in a frame. Capture only handles, never the object being destroyed.
+		// Runs once the GPU has finished every frame that may use what it frees. Capture only handles, never the object being destroyed.
 		static void SubmitResourceFree(ResourceFreeFunction freeFunction);
 
-		// May be called before Init; after it, changes apply from the next frame (vsync recreates the swapchain).
+		// May be called before Init; after it, changes apply from the next frame.
 		static const RendererSettings& GetSettings() { return s_Settings; }
 		static void SetSettings(const RendererSettings& settings);
 
-		// What the GPU supports. Valid after Init.
 		static const RendererCapabilities& GetCapabilities() { return s_Instance->m_Capabilities; }
 
 		// Called inside the swapchain render pass every frame (the ImGui layer draws the UI here).
 		static void SetPresentPassCallback(PresentPassCallback callback) { s_Instance->m_PresentPassCallback = std::move(callback); }
 
-		// Index of the frame in flight being recorded: use it to pick per-frame buffers and descriptor sets.
+		// Use it to pick per-frame buffers and descriptor sets.
 		static uint32_t GetRenderFrame() { return s_Instance->m_Frames.GetFrameIndex(); }
 		static VkCommandBuffer GetCurrentCommandBuffer() { return s_Instance->m_Frames.GetCommandBuffer(); }
 
-		// Backend access, valid between Init and Shutdown. The context is only for the instance and surface.
+		// Valid between Init and Shutdown.
 		static VulkanDevice& GetVulkanDevice() { return s_Instance->m_RendererContext->GetVulkanDevice(); }
 		static VulkanRendererContext& GetRendererContext() { return *s_Instance->m_RendererContext; }
 		static VulkanSwapChain& GetVulkanSwapChain() { return *s_Instance->m_SwapChain; }
@@ -54,7 +50,7 @@ namespace Hydro
 		void EndFrame(uint32_t imageIndex);
 		bool RecreateSwapChain();
 
-		// Runs the queued frees whose frames the GPU has finished (all of them when `all`: only when the device is idle).
+		// `all`: only when the device is idle.
 		void FlushResourceFrees(bool all);
 
 	private:
@@ -72,7 +68,6 @@ namespace Hydro
 		Scope<VulkanSwapChain> m_SwapChain;
 		VulkanFrameContext m_Frames;
 
-		// Frames submitted so far, which is also the number of the frame being (or about to be) recorded.
 		uint64_t m_FrameNumber = 0;
 		std::deque<PendingResourceFree> m_ResourceFreeQueue; // in submission order, so sorted by Frame
 

@@ -4,14 +4,10 @@
 
 #include "dof_common.glsl"
 
-// Depth of field, step 2 (#135): the HDR scene colour at half size, with the circle of confusion in alpha, for the
-// gather blur. Each output texel is the average of a 2 x 2 block; its CoC is the block's most negative one when any
-// pixel is in front of the focus point (a foreground's blur spreads over what is behind it), else its largest.
-// Behind the focus, the average is weighted by each pixel's CoC against the largest, so a sharp pixel in the block
-// (the edge of an object in focus) adds nothing to the blurred background's colour and isn't smeared over it.
+// Half-size colour with the CoC in alpha: the block's most negative CoC if any pixel is in front of focus, else its largest.
 
-layout(set = 0, binding = 0) uniform sampler2D sceneColor;        // the view's size, read texel for texel
-layout(set = 0, binding = 1) uniform sampler2D circleOfConfusion; // R16F, the view's size (step 1)
+layout(set = 0, binding = 0) uniform sampler2D sceneColor;
+layout(set = 0, binding = 1) uniform sampler2D circleOfConfusion;
 
 layout(location = 0) in vec2 fragUV;
 

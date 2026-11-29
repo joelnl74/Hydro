@@ -5,14 +5,13 @@
 
 namespace Hydro
 {
-	// The backend half of Mesh: its GPU-only buffers.
 	struct MeshBuffers
 	{
 		Scope<VulkanBuffer> Vertices;
 		Scope<VulkanBuffer> Indices;
 	};
 
-	// The attributes of MeshVertex, in the order of mesh.vert's input locations.
+	// In the order of mesh.vert's input locations.
 	inline VertexBufferLayout GetMeshVertexLayout()
 	{
 		return VertexBufferLayout

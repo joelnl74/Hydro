@@ -12,8 +12,6 @@
 
 namespace Hydro
 {
-	// ---- Shared by the system and the API ---------------------------------------
-
 	static void StartClip(SpriteAnimatorComponent& animator, int32_t clipIndex)
 	{
 		animator.State.ClipIndex = clipIndex;
@@ -24,7 +22,6 @@ namespace Hydro
 		animator.State.Finished = false;
 	}
 
-	// The clip to start with: StartClip by name, else the set's default clip.
 	static int32_t ResolveStartClip(const SpriteAnimationSet& set, const std::string& startClip)
 	{
 		if (startClip.empty() == false)
@@ -40,7 +37,6 @@ namespace Hydro
 		return (int32_t)set.GetDefaultClip();
 	}
 
-	// Moves to the next frame as the clip's loop mode says.
 	static void AdvanceFrame(SpriteAnimatorComponent& animator, const SpriteAnimationClip& clip)
 	{
 		const uint32_t frameCount = (uint32_t)clip.Frames.size();
@@ -91,7 +87,7 @@ namespace Hydro
 		}
 	}
 
-	// The entity's animator when its set is loaded (returned in `set`), else nullptr.
+	// nullptr unless its set is loaded (returned in `set`).
 	static SpriteAnimatorComponent* FindAnimator(Entity entity, Ref<SpriteAnimationSet>& set)
 	{
 		if ((bool)entity == false || entity.GetScene() == nullptr || entity.GetScene()->m_Registry.valid(entity) == false)
@@ -113,8 +109,6 @@ namespace Hydro
 		Ref<SpriteAnimationSet> set;
 		return FindAnimator(entity, set);
 	}
-
-	// ---- System -----------------------------------------------------------------
 
 	void UpdateSpriteAnimations(Scene& scene, const SystemContext& context)
 	{
@@ -185,8 +179,6 @@ namespace Hydro
 			view.get<SpriteAnimatorComponent>(entity).State = {};
 		}
 	}
-
-	// ---- API --------------------------------------------------------------------
 
 	bool SpriteAnimator::Play(Entity entity, std::string_view clip, bool restart)
 	{

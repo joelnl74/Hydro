@@ -15,30 +15,26 @@ namespace Hydro
 {
 	class Scene;
 
-	// The runtime UI for SceneRenderer (#164): every visible canvas in SortOrder, in screen space after the tonemap,
-	// in whole view pixels. Runtime only: a screen-space canvas has no place in the Editor view.
+	// Screen space, after the tonemap, in whole view pixels. Runtime only.
 	class SceneUIRenderer
 	{
 	public:
 		void Submit(Scene& scene);
 
 	private:
-		// One image over a resolved rect (canvas pixels), whole or nine-sliced, cut to clipMin..clipMax (view pixels).
 		static void SubmitImage(const UIImageComponent& image, const glm::vec2& min, const glm::vec2& max, const UICanvasMetrics& metrics,
 			const glm::vec4& tint, const glm::vec2& clipMin, const glm::vec2& clipMax);
-		// One text laid out in its rect (wrapped, vertically aligned, up to VisibleCharacters). Nothing without a font.
+		// Nothing without a font.
 		void SubmitText(const UITextComponent& text, const glm::vec2& min, const glm::vec2& max, const UICanvasMetrics& metrics,
 			const glm::vec4& tint, const glm::vec2& clipMin, const glm::vec2& clipMax);
 
-		// This frame's canvases (SortOrder, first place in the hierarchy, entity), reused.
 		struct CanvasItem
 		{
 			int32_t SortOrder = 0;
 			uint32_t Index = 0;
 			entt::entity Entity = entt::null;
 		};
-		// The buttons above the element being drawn, by depth (a stack): their tint (multiplied down) and whether the
-		// nearest is focused (UIFocusVisibilityComponent).
+		// A stack of the buttons above the element being drawn: their tint and whether the nearest is focused.
 		struct ButtonFrame
 		{
 			uint32_t Depth = 0;

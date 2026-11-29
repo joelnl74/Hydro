@@ -63,8 +63,7 @@ namespace Hydro
 		indexSpecification.DebugName = "Quad indices";
 		s_Data->QuadIndexBuffer = CreateScope<VulkanBuffer>(indexSpecification, quadIndices.data());
 
-		// The texture array has a fixed size in the shader. Vulkan guarantees only 16 samplers per stage, but every
-		// desktop GPU has far more; say so clearly if this one doesn't.
+		// Vulkan guarantees only 16 samplers per stage: fail clearly if this GPU has fewer than the shader's array.
 		const VkPhysicalDeviceProperties& properties = Renderer::GetVulkanDevice().GetPhysicalDevice().GetProperties();
 		const uint32_t samplerLimit = std::min(properties.limits.maxPerStageDescriptorSamplers,
 			properties.limits.maxPerStageDescriptorSampledImages);
@@ -169,8 +168,7 @@ namespace Hydro
 		view.TextureSets.push_back(std::move(set));
 	}
 
-	// The current draw has used every texture slot: later quads get a new draw call with fresh slots. Their vertices stay
-	// in the same batch and earlier draws are recorded first, so submission order is kept.
+	// Later quads get a new draw call with fresh slots; earlier draws are recorded first, so submission order is kept.
 	static void NextTextureSet(RenderViewData& view)
 	{
 		view.TextureSetIndex++;
@@ -190,7 +188,6 @@ namespace Hydro
 		ViewRenderer::GetFrameStats().TextureFlushes++;
 	}
 
-	// Adds the texture to the current set, or starts a new set (and draw) when it is full.
 	static float GetTextureSlot(RenderViewData& view, const Ref<Texture2D>& texture)
 	{
 		if (texture == nullptr || texture == s_Data->WhiteTexture)
@@ -326,8 +323,7 @@ namespace Hydro
 		const TextureRect& textureRect,
 		const glm::vec4& color, const glm::vec3 (*shadowCorners)[4])
 	{
-		// Screen space (BeginScreenOverlay): each corner back through the scene's view-projection. The corners all sit at
-		// the same depth, so the quad is drawn without perspective, exactly over the screen pixels asked for.
+		// Screen space: each corner back through the view-projection at the same depth, so the quad has no perspective.
 		glm::vec3 screenCorners[4];
 		const glm::vec3 (*drawnCorners)[4] = &corners;
 		if (view.InScreenSpace)
@@ -385,7 +381,6 @@ namespace Hydro
 		}
 	}
 
-	// Points the texture array of `set`'s descriptor set for `frame` at its textures (unused slots: white).
 	static void WriteTextureSet(TextureSet& set, uint32_t frame)
 	{
 		const VulkanImageInfo& white = GetImageInfo(*s_Data->WhiteTexture);
@@ -402,7 +397,6 @@ namespace Hydro
 		set.DescriptorSet->WriteImages(frame, 1, images.data(), MaxTextureSlots, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER);
 	}
 
-	// Binding 4: the view's sun shadow map when it draws one this frame, else the empty one.
 	static void WriteShadowMapBinding(TextureSet& set, const RenderViewData& view, uint32_t frame)
 	{
 		const VulkanRenderTarget& empty = ShadowMapPass::GetEmptyMap();
@@ -482,8 +476,7 @@ namespace Hydro
 			kind = ViewPipelineKind::Decal;
 		}
 
-		// With the entity-ID attachment, pickable draws (an entity's sprites, HUD sprites too) write their IDs and the
-		// rest (particles, lines, outlines) use a variant that leaves them alone. The overlay and debug lines stay unlit.
+		// Pickable draws write entity IDs; the rest (particles, lines, outlines) use a variant that leaves them alone.
 		const bool hasEntityID = view.Target->GetSpecification().EntityID;
 		const bool lit = view.Features.Lighting == LightingMode::Forward && view.LightingSubmitted && overlay == false
 			&& debugLines == false;

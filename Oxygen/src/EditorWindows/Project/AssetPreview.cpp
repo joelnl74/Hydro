@@ -26,7 +26,7 @@ namespace Hydro
 		return ImGui::ColorConvertFloat4ToU32({ r, g, b, a });
 	}
 
-	// Point inside a square tile, in 0..1 tile units.
+	// In 0..1 tile units.
 	static ImVec2 TilePoint(const glm::vec2& min, float size, float u, float v)
 	{
 		return { min.x + u * size, min.y + v * size };
@@ -54,8 +54,7 @@ namespace Hydro
 		drawList->PopClipRect();
 	}
 
-	// The loaded asset for a tile. A full image only loads while `loadsLeft` allows it, so a folder of many prefabs
-	// fills in over a few frames. An asset that failed is never retried.
+	// A full image only loads while `loadsLeft` allows it; an asset that failed is never retried.
 	template<typename T>
 	static Ref<T> FindAsset(AssetHandle handle, int& loadsLeft)
 	{
@@ -78,7 +77,6 @@ namespace Hydro
 		return nullptr;
 	}
 
-	// The first frame of the clip an animator starts with.
 	static bool GetStartFrame(const SpriteAnimationSet& set, const std::string& startClip, Ref<Texture2D>& texture, uint32_t& spriteIndex,
 		bool& flipX)
 	{
@@ -100,8 +98,7 @@ namespace Hydro
 		return true;
 	}
 
-	// What a sprite entity looks like at the start: its animation's first frame, else its own sprite. False when
-	// there is nothing to draw yet.
+	// False when there is nothing to draw yet.
 	static bool ResolveSprite(AssetHandle textureHandle, uint32_t spriteIndex, bool flipX, AssetHandle animations,
 		const std::string& startClip,
 		int& loadsLeft, Ref<Texture2D>& texture, uint32_t& outIndex, bool& outFlipX)
@@ -121,7 +118,6 @@ namespace Hydro
 		return texture != nullptr;
 	}
 
-	// Sprite `spriteIndex` of `texture` fitted into the box, keeping its aspect ratio, tinted.
 	static void DrawTileSprite(ImDrawList* drawList, const Ref<Texture2D>& texture, uint32_t spriteIndex, bool flipX, ImU32 tint,
 		const ImVec2& boxMin, const ImVec2& boxMax)
 	{
@@ -143,7 +139,6 @@ namespace Hydro
 			{ rect.Max.x, rect.Max.y }, tint);
 	}
 
-	// A sheet of paper: for files whose picture isn't ready or can't be made.
 	static void DrawPageIcon(ImDrawList* drawList, const glm::vec2& min, float size)
 	{
 		const ImU32 page = ToColor(0.62f, 0.64f, 0.68f);
@@ -164,7 +159,6 @@ namespace Hydro
 		const ImVec2 tileMax = { min.x + size, min.y + size };
 		const float rounding = 4.0f;
 
-		// Tile background + selection.
 		drawList->AddRectFilled(tileMin, tileMax, hovered ? ToColor(0.24f, 0.24f, 0.27f) : ToColor(0.17f, 0.17f, 0.19f), rounding);
 		if (selected)
 		{
@@ -334,7 +328,6 @@ namespace Hydro
 					{
 						drawList->AddCircleFilled(center, radius, tint, 32);
 					}
-					// A highlight, so it reads as a ball.
 					drawList->AddCircleFilled({ center.x - radius * 0.35f, center.y - radius * 0.35f }, radius * 0.18f,
 						ToColor(1.0f, 1.0f, 1.0f, 0.35f), 16);
 				}
@@ -351,8 +344,7 @@ namespace Hydro
 			}
 			case AssetItemType::RenderProfile:
 			{
-				// A little landscape: the sky ambient over the ground ambient, a fog band at the horizon. The colours are
-				// linear and dim, so they are brightened to read on the tile.
+				// The colours are linear and dim, so they are brightened to read on the tile.
 				const Ref<RenderProfile> profile = FindAsset<RenderProfile>(item.Handle, m_LoadsLeft);
 				const ImVec2 viewMin = TilePoint(min, size, 0.14f, 0.14f);
 				const ImVec2 viewMax = TilePoint(min, size, 0.86f, 0.80f);
@@ -405,7 +397,6 @@ namespace Hydro
 			}
 			case AssetItemType::Font:
 			{
-				// A page with "Aa" on it.
 				DrawPageIcon(drawList, min, size);
 				const char* sample = "Aa";
 				const ImVec2 textSize = ImGui::CalcTextSize(sample);
@@ -435,7 +426,6 @@ namespace Hydro
 			}
 			case AssetItemType::Shader:
 			{
-				// A page: shader source.
 				DrawPageIcon(drawList, min, size);
 				// Violet strip = shader.
 				drawList->AddRectFilled(TilePoint(min, size, 0.0f, 0.94f), tileMax, ToColor(0.60f, 0.40f, 0.85f), rounding,
@@ -444,7 +434,6 @@ namespace Hydro
 			}
 			case AssetItemType::Definition:
 			{
-				// A page: one record.
 				DrawPageIcon(drawList, min, size);
 				// Amber strip = definition.
 				drawList->AddRectFilled(TilePoint(min, size, 0.0f, 0.94f), tileMax, ToColor(0.95f, 0.60f, 0.20f), rounding,
@@ -453,7 +442,6 @@ namespace Hydro
 			}
 			case AssetItemType::DataTable:
 			{
-				// A grid: rows of records.
 				const ImU32 cell = ToColor(0.62f, 0.64f, 0.68f);
 				for (int row = 0; row < 4; row++)
 				{

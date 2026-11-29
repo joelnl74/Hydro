@@ -15,7 +15,7 @@ namespace Hydro
 	static constexpr int s_FrameBudget = 8;
 	static constexpr int s_ReadCost = 1;
 	static constexpr int s_BakeCost = 4;
-	// The image's date is looked at this often (seconds), like the Project window's folder scan.
+	// Seconds.
 	static constexpr double s_CheckInterval = 1.0;
 
 	struct ThumbnailEntry
@@ -51,7 +51,7 @@ namespace Hydro
 		return true;
 	}
 
-	// What identifies the image as it is now: its size and date and its .hymeta's date.
+	// Its size and date and its .hymeta's date.
 	static bool ComputeVersion(const std::filesystem::path& file, uint64_t& version)
 	{
 		std::error_code ec;

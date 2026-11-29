@@ -1,4 +1,3 @@
-// Hydro/Scene/GameSession.h
 #pragma once
 
 #include "Hydro/Core/Assert.h"
@@ -7,14 +6,13 @@
 
 namespace Hydro
 {
-	// The state of one run of the game (party, inventory, quests), made at SceneStack::Start and destroyed at Stop, so
-	// every run starts fresh. The game derives and registers its own type (docs/Scripting.md). Not a service locator.
+	// Made at SceneStack::Start and destroyed at Stop, so every run starts fresh. Not a service locator.
 	class GameSession
 	{
 	public:
 		virtual ~GameSession() = default;
 
-		// The session type the next run makes. Without one, runs get a plain GameSession.
+		// Without one, runs get a plain GameSession.
 		template<typename T>
 		static void Register()
 		{
@@ -22,7 +20,7 @@ namespace Hydro
 			SetFactory([]() -> GameSession* { return new T(); });
 		}
 
-		// The running session as the game's type. Only while a game runs; asserts otherwise.
+		// Only while a game runs; asserts otherwise.
 		template<typename T>
 		static T& Get()
 		{
@@ -32,7 +30,7 @@ namespace Hydro
 			return *session;
 		}
 
-		// The running session; nullptr while no game runs (editing).
+		// nullptr while no game runs (editing).
 		static GameSession* GetActive();
 		static bool IsRunning()
 		{
@@ -40,7 +38,7 @@ namespace Hydro
 		}
 
 	protected:
-		// When the run starts (before the first scene's scripts) and ends (after every scene of the run is gone).
+		// Before the first scene's scripts; after every scene of the run is gone.
 		virtual void OnStart() {}
 		virtual void OnStop() {}
 
@@ -50,7 +48,7 @@ namespace Hydro
 		using Factory = GameSession* (*)();
 		static void SetFactory(Factory factory);
 
-		// SceneStack::Start / Stop. Starting while a session runs ends that one first.
+		// Starting while a session runs ends that one first.
 		static void Start();
 		static void Stop();
 	};

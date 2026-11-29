@@ -24,7 +24,7 @@ namespace Hydro
 
 	static VulkanDescriptorData* s_Descriptors = nullptr;
 
-	// Sets per pool, for any layout the renderer uses (a 32-texture array per set at most); a full pool gets a successor.
+	// A full pool gets a successor.
 	static constexpr uint32_t SetsPerPool = 64;
 
 	static VkDescriptorPool CreatePool(bool freeSets)
@@ -49,7 +49,6 @@ namespace Hydro
 		return pool;
 	}
 
-	// One set from `pool`; false when the pool is full (the caller makes another).
 	static bool TryAllocate(VkDescriptorPool pool, VkDescriptorSetLayout layout, VkDescriptorSet& outSet)
 	{
 		VkDescriptorSetAllocateInfo allocateInfo{};

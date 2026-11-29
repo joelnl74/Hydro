@@ -1,4 +1,3 @@
-// Hydro/Data/DataRecord.h
 #pragma once
 
 #include "Hydro/Data/DataType.h"
@@ -11,14 +10,12 @@
 
 namespace Hydro
 {
-	// What a record's file had that its type couldn't take, kept so that loading and saving loses nothing
-	// (except comments and formatting). Written back by the DataSerializer; reported by validation.
+	// What the file had that the type couldn't take, kept so that loading and saving loses nothing.
 	struct DataKeptValues
 	{
-		// Keys the type has no field for (a field renamed or removed in C++), as a map. Written after the fields.
+		// Keys the type has no field for. Written after the fields.
 		YAML::Node Unknown;
-		// Values that couldn't be read (wrong kind, unknown enum name), by field name. The field holds its
-		// default meanwhile, and the file keeps the old value until the field is edited (Forget).
+		// By field name. The field holds its default; the file keeps the old value until the field is edited (Forget).
 		YAML::Node Unreadable;
 		// The same for nested structs ("Reward") and list entries ("Lines[2]").
 		std::map<std::string, DataKeptValues> Nested;
@@ -31,19 +28,17 @@ namespace Hydro
 		DataKeptValues& operator=(DataKeptValues&& other) = default;
 
 		bool IsEmpty() const;
-		// The field was set by hand (the inspector): its unreadable value and everything kept under it go.
+		// The field was set by hand: its unreadable value and everything kept under it go.
 		void Forget(const std::string& fieldName);
-		// Only the field's unreadable value goes (a list was changed: its entries keep what they kept).
+		// Only the field's unreadable value goes: a changed list's entries keep what they kept.
 		void ForgetUnreadable(const std::string& fieldName);
 	};
 
-	// One value of a data type that owns its memory: a definition's values, or one table row. The type is fixed
-	// at creation. Copies are deep (through the type's Copy function, never bytes).
+	// Copies are deep (through the type's Copy function, never bytes).
 	class DataRecord
 	{
 	public:
 		DataRecord() = default;
-		// A record of `type` holding the type's defaults (its field initialisers).
 		explicit DataRecord(const DataTypeInfo& type);
 		~DataRecord();
 
@@ -58,7 +53,7 @@ namespace Hydro
 		void* Get() { return m_Instance; }
 		const void* Get() const { return m_Instance; }
 
-		// The record as T; nullptr when it isn't one.
+		// nullptr when it isn't a T.
 		template<typename T>
 		T* As()
 		{

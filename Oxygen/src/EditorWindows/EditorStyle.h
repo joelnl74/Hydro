@@ -7,7 +7,7 @@
 
 namespace Hydro
 {
-	// The preset a style starts from. Editing afterwards keeps the theme name; "Reset to theme" goes back to it.
+	// Editing afterwards keeps the theme name; "Reset to theme" goes back to it.
 	enum class EditorTheme : uint8_t
 	{
 		Hydro = 0, // the editor's own theme (default): deep ocean blues, one accent colour
@@ -18,24 +18,21 @@ namespace Hydro
 		Glacier    // Hydro, light: ice-white panels
 	};
 
-	// A named accent colour offered in the Editor Settings window.
 	struct EditorAccentPreset
 	{
 		const char* Name;
 		ImVec4 Color;
 	};
 
-	// How the editor's ImGui UI looks: every colour, size and the font scale. Saved in EditorSettings.yaml;
-	// the Hydro themes are built from one accent colour that recolours every highlight.
 	struct EditorStyle
 	{
 		EditorTheme Theme = EditorTheme::Hydro;
 		ImVec4 Accent = GetDefaultAccent();
 
-		// Indexed by ImGuiCol_; saved by ImGui's colour names (ImGui::GetStyleColorName).
+		// Indexed by ImGuiCol_; saved by ImGui's colour names.
 		std::array<ImVec4, ImGuiCol_COUNT> Colors{};
 
-		// Rounding. Windows stay square while ImGui viewports are enabled (OS windows can't be round).
+		// Windows stay square while ImGui viewports are enabled (OS windows can't be round).
 		float WindowRounding = 0.0f;
 		float ChildRounding = 4.0f;
 		float FrameRounding = 4.0f;
@@ -59,29 +56,29 @@ namespace Hydro
 		float ScrollbarSize = 11.0f;
 		float GrabMinSize = 10.0f;
 
-		// All text, relative to the loaded font (ImGuiIO::FontGlobalScale).
+		// Relative to the loaded font (ImGuiIO::FontGlobalScale).
 		float FontScale = 1.0f;
 
-		// A complete style for a theme. `accent` is used by the Hydro themes.
+		// `accent` is used by the Hydro themes.
 		static EditorStyle FromTheme(EditorTheme theme, const ImVec4& accent = GetDefaultAccent());
 		static const char* GetThemeName(EditorTheme theme);
 		// False (and `out` unchanged) when `name` isn't a theme name.
 		static bool TryParseTheme(const std::string& name, EditorTheme& out);
 		// In the order the Editor Settings window lists them.
 		static const std::array<EditorTheme, 6>& GetThemes();
-		// Hydro, Abyss and Glacier are built from the accent colour; ImGui's presets aren't.
+		// ImGui's presets aren't built from the accent colour.
 		static bool UsesAccent(EditorTheme theme);
 
 		static ImVec4 GetDefaultAccent() { return ImVec4(0.13f, 0.76f, 0.85f, 1.0f); } // Aqua
 		static const std::array<EditorAccentPreset, 6>& GetAccentPresets();
 
-		// The colour the editor's own decorations use: the accent, or the checkmark colour for ImGui's presets.
+		// The accent, or the checkmark colour for ImGui's presets.
 		ImVec4 GetHighlightColor() const;
 
-		// Rebuilds the colours from Theme and Accent, keeping the sizes.
+		// Keeps the sizes.
 		void RecolorFromAccent();
 
-		// Copies this style into ImGui. The ImGui context must exist.
+		// The ImGui context must exist.
 		void Apply() const;
 	};
 }

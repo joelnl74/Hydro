@@ -9,28 +9,22 @@
 
 namespace Hydro
 {
-	// Edits a .hyanim: its sheet, clips (loop mode, flip, frames, events) and default clip, with a live preview.
-	// Save writes the file and asks the editor to reload the animators that use it.
 	class SpriteAnimationWindow
 	{
 	public:
-		// Called after the .hyanim was saved.
 		std::function<void(const std::filesystem::path&)> OnSaved;
 
-		// Shows `path`, asking first when the open one has unsaved changes.
+		// Asks first when the open one has unsaved changes.
 		void Open(const std::filesystem::path& path);
 		void OnImguiRender();
 		bool& IsOpen() { return m_Open; }
 
-		// The .hyanim shown follows a rename or move in the Project window.
 		void OnAssetMoved(const std::filesystem::path& from, const std::filesystem::path& to);
-		// Closes the window when its file was deleted, so Save doesn't write it back.
+		// So Save doesn't write it back.
 		void OnAssetDeleted(const std::filesystem::path& path);
 
-		// One clip per group of sprites named "<group>_<number>" (Farmer_Left_0..5 -> "Farmer_Left"), each frame
-		// lasting 1 / frameRate seconds.
+		// One clip per group of sprites named "<group>_<number>", each frame lasting 1 / frameRate seconds.
 		static std::vector<SpriteAnimationClip> MakeClipsFromSpriteNames(const Texture2D& texture, float frameRate);
-		// The frame shown `time` seconds into the clip, following its loop mode.
 		static uint32_t GetFrameAtTime(const SpriteAnimationClip& clip, float time);
 
 	private:

@@ -12,7 +12,7 @@ namespace Hydro
 		uint32_t Height = 720;
 	};
 
-	// Window subsystem. Create only picks the platform implementation; Init opens it, Shutdown releases it.
+	// Create only picks the platform implementation; Init opens it, Shutdown releases it.
 	class Window
 	{
 	public:
@@ -28,7 +28,6 @@ namespace Hydro
 
 		virtual void* GetNativeWindow() const = 0;
 
-		// Full screen on the window's monitor at its own resolution; false restores the windowed size and position.
 		// Posts a WindowResizeEvent like any resize.
 		virtual void SetFullscreen(bool fullscreen) = 0;
 		virtual bool IsFullscreen() const = 0;

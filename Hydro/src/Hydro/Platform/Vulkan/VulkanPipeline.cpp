@@ -194,8 +194,7 @@ namespace Hydro
 		}
 
 		rasterizer.cullMode = spec.BackfaceCulling ? VK_CULL_MODE_BACK_BIT : VK_CULL_MODE_NONE;
-		// Geometry is counter-clockwise in world space. Camera projections flip Y for Vulkan (Camera.h),
-		// which keeps that winding counter-clockwise on screen.
+		// Counter-clockwise in world space; the projections' Y flip (Camera.h) keeps that winding on screen.
 		rasterizer.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE;
 		rasterizer.depthBiasEnable = (spec.DepthBiasConstant != 0.0f || spec.DepthBiasSlope != 0.0f) ? VK_TRUE : VK_FALSE;
 		rasterizer.depthBiasConstantFactor = spec.DepthBiasConstant;
@@ -250,8 +249,7 @@ namespace Hydro
 		depthStencil.depthBoundsTestEnable = VK_FALSE;
 		depthStencil.stencilTestEnable = VK_FALSE;
 
-		// One blend state per colour attachment: the pipeline's blend mode, except integer attachments
-		// (the entity ID), which can't be blended and are written as they are.
+		// Integer attachments (the entity ID) can't be blended and are written as they are.
 		std::vector<VkPipelineColorBlendAttachmentState> colorBlendAttachments;
 		std::vector<VkFormat> colorFormats;
 		for (ImageFormat format : spec.ColorFormats)

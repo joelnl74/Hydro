@@ -20,8 +20,7 @@ namespace Hydro
 		TriangleMesh // Points and Indices as triangles, hollow: walkable ground (a model's _WALK node)
 	};
 
-	// One collision shape in the entity's own space with its scale applied (the body adds rotation and position).
-	// Both PhysicsWorld3D and the editor's outlines use it, so they always agree.
+	// In the entity's own space with its scale applied. Shared by PhysicsWorld3D and the editor's outlines, so they agree.
 	struct ColliderShape
 	{
 		ColliderShapeType Type = ColliderShapeType::Box;
@@ -36,20 +35,17 @@ namespace Hydro
 		bool IsTrigger = false;
 	};
 
-	// An entity's 3D collider components (and a terrain's collision mesh) as shapes.
 	class ColliderShapes
 	{
 	public:
-		// The smallest half size of a shape, so a flat box still collides.
+		// So a flat box still collides.
 		static constexpr float MinHalfSize = 0.01f;
-		// How thick a Plane's collision slab is (under its surface).
+		// Under its surface.
 		static constexpr float PlaneThickness = 0.1f;
 
-		// True when the entity has any 3D collider component.
 		static bool HasColliders(entt::registry& registry, entt::entity entity);
 
-		// Appends the entity's shapes sized by its world `scale`. False when a mesh collider's model isn't loaded yet
-		// (that shape is missing, ask again later).
+		// False when a mesh collider's model isn't loaded yet (ask again later).
 		static bool Get(entt::registry& registry, entt::entity entity, const glm::vec3& scale, std::vector<ColliderShape>& shapes);
 	};
 }

@@ -28,7 +28,6 @@ namespace Hydro
 		{ "Startup",       "What opens when Oxygen starts, and autosave." },
 	};
 
-	// Label column + a widget, like the inspector rows.
 	static void BeginSettingsRow(const char* label)
 	{
 		ImGui::TableNextRow();
@@ -51,7 +50,6 @@ namespace Hydro
 		return true;
 	}
 
-	// A small bold heading inside a page.
 	static void SectionHeading(const char* text)
 	{
 		ImGui::Spacing();
@@ -78,7 +76,7 @@ namespace Hydro
 		}
 	}
 
-	// Typed number, clamped once the field is left (not while typing).
+	// Clamped once the field is left, not while typing.
 	static bool FloatRow(const char* label, float& value, float min, float max, const char* format = "%.1f")
 	{
 		BeginSettingsRow(label);
@@ -312,7 +310,6 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// Accent: preset swatches, then a free colour.
 		const bool usesAccent = EditorStyle::UsesAccent(style.Theme);
 		ImGui::BeginDisabled(usesAccent == false);
 

@@ -11,13 +11,11 @@
 
 namespace Hydro
 {
-	// What the mesher reads from a terrain's shape, as scripts/terrain/terrain_mesher.py does: ramp runs, wall segments
-	// with their outline distances, where corners and crossings sit. Only GetTopLayerAt reads the painted weights.
+	// Only GetTopLayerAt reads the painted weights.
 	class TerrainAnalysis
 	{
 	public:
-		// A corner or a crossing point on a cell's boundary. Key is global and canonical: the corner (i, j), or the
-		// grid edge (i, j, H) from corner (i, j) to (i + 1, j) or (i, j, V) from (i, j) to (i, j + 1).
+		// Key is global and canonical: the corner (i, j), or the grid edge (i, j, H / V) starting at it.
 		struct BoundaryPoint
 		{
 			uint64_t Key = 0;
@@ -26,7 +24,7 @@ namespace Hydro
 			int32_t Hi = 0;
 		};
 
-		// A wall's piece in one cell: the outline of Region(>= Level) from A to B (the region on the left).
+		// The outline of Region(>= Level) from A to B (the region on the left).
 		struct WallSegment
 		{
 			int32_t Level = 0;
@@ -38,14 +36,14 @@ namespace Hydro
 			float U = 0.0f;     // distance along the outline at A (metres)
 		};
 
-		// A validated ramp cell: the heights (in levels, fractional) of its corners SW, SE, NE, NW.
+		// Heights (in levels, fractional) of its corners SW, SE, NE, NW.
 		struct RampCell
 		{
 			bool Valid = false;
 			float Heights[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 		};
 
-		// Hash tags, as in scripts/terrain/terrain_mesher.py, so the different uses never correlate.
+		// Hash tags, so the different uses never correlate.
 		static constexpr int64_t TagCross = 1;
 		static constexpr int64_t TagWallNoise = 2;
 		static constexpr int64_t TagCap = 3;
@@ -55,7 +53,6 @@ namespace Hydro
 		static constexpr uint32_t EdgeH = 0; // corner (i, j) to (i + 1, j)
 		static constexpr uint32_t EdgeV = 1; // corner (i, j) to (i, j + 1)
 
-		// The kinds of BoundaryPoint::Key, and its parts.
 		static constexpr uint64_t KeyCorner = 0;
 		static constexpr uint64_t KeyEdgeH = 1;
 		static constexpr uint64_t KeyEdgeV = 2;
@@ -71,31 +68,28 @@ namespace Hydro
 	public:
 		explicit TerrainAnalysis(const Terrain& terrain);
 
-		// What was found wrong (an invalid ramp run is drawn as a cliff), for the inspector.
+		// An invalid ramp run is drawn as a cliff.
 		const std::vector<std::string>& GetProblems() const { return m_Problems; }
-		// Whether the chunk has walls (painting there changes its fringe).
+		// Painting there changes its fringe.
 		bool ChunkHasWalls(uint32_t chunkX, uint32_t chunkY) const;
 
-		// Every wall segment, cell by cell; the segments of cell (x, y); where a segment runs at a level (its top is at
-		// segment.Level, its foot at segment.Level - 1).
+		// A segment's top is at segment.Level, its foot at segment.Level - 1.
 		const std::vector<WallSegment>& GetWallSegments() const { return m_Segments; }
 		void GetCellSegments(uint32_t cellX, uint32_t cellY, uint32_t& first, uint32_t& end) const;
 		void GetSegmentLine(const WallSegment& segment, int32_t level, glm::vec3& a, glm::vec3& b) const;
 		const RampCell& GetRamp(uint32_t i, uint32_t j) const { return m_RampCells[(size_t)j * m_CellsX + i]; }
 		bool IsRamp(uint32_t cellX, uint32_t cellY) const { return GetRamp(cellX, cellY).Valid; }
-		// The ground's height at a point (the band or ramp under it; the top of a wall's shelf on the wall line).
+		// On the wall line: the top of the wall's shelf.
 		float GetHeightAt(const glm::vec2& position) const;
 
-		// A corner's level and a level's height (metres).
 		int32_t Level(int64_t i, int64_t j) const;
 		float LevelZ(float level) const;
-		// Cell (i, j)'s boundary points, counter-clockwise from its south-west corner; returns how many (up to 8).
+		// Counter-clockwise from its south-west corner; returns how many (up to 8).
 		uint32_t CellCycle(uint32_t i, uint32_t j, BoundaryPoint* points) const;
-		// An edge's wall Slope, its crossing at `level` (jittered, leaned), and the direction down it (a wall's outward).
 		float EdgeSlope(uint32_t orient, int64_t i, int64_t j) const;
 		glm::vec3 EdgePoint(uint32_t orient, int64_t i, int64_t j, int32_t level) const;
 		glm::vec2 EdgeDownDirection(uint32_t orient, int64_t i, int64_t j) const;
-		// The same for the edge a boundary point lies on; a corner has no Slope.
+		// A corner has no Slope.
 		glm::vec2 EdgeDownDirection(const BoundaryPoint& point) const
 		{
 			return EdgeDownDirection(KeyOrient(point.Key), KeyI(point.Key), KeyJ(point.Key));
@@ -104,19 +98,18 @@ namespace Hydro
 		{
 			return KeyKind(point.Key) == KeyCorner ? 0.0f : EdgeSlope(KeyOrient(point.Key), KeyI(point.Key), KeyJ(point.Key));
 		}
-		// A boundary point at `level`: on the outline, or stepped out by the wall's Slope (walls and their decor).
 		glm::vec3 PointAt(const BoundaryPoint& point, int32_t level) const;
 		glm::vec3 WallPointAt(const BoundaryPoint& point, int32_t level) const;
 
-		// Region(>= level) in a cell: the cycle's points at that level or higher, in order.
+		// The cycle's points at that level or higher, in order.
 		static uint32_t Region(const BoundaryPoint* cycle, uint32_t count, int32_t level, BoundaryPoint* out);
-		// The visible tops of a cell: per level t, Region(>= t) - Region(>= t + 1), as convex caps (terrain_mesher.bands).
+		// Per level t: Region(>= t) - Region(>= t + 1), as convex caps.
 		template<typename Emit>
 		static void ForEachBand(const BoundaryPoint* cycle, uint32_t count, Emit&& emit);
 
-		// The top layer that wins at a point: terrain.frag's pixel splat on the CPU.
+		// terrain.frag's pixel splat on the CPU.
 		static uint32_t GetTopLayerAt(const Terrain& terrain, const glm::vec2& position);
-		// terrain_mesher.hash_u32 (negative values wrap as uint32), and the same as 0..1.
+		// Negative values wrap as uint32.
 		static uint32_t Hash(std::initializer_list<int64_t> values);
 		static float Hash01(std::initializer_list<int64_t> values);
 

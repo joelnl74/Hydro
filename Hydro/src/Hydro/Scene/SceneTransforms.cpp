@@ -9,8 +9,7 @@
 
 namespace Hydro
 {
-	// WorldTransformComponent comes and goes with TransformComponent (registry signals), so Resolve never adds or
-	// removes components.
+	// WorldTransformComponent comes and goes with TransformComponent (registry signals): Resolve never adds or removes components.
 	static void AddWorldTransform(entt::registry& registry, entt::entity entity)
 	{
 		registry.emplace_or_replace<WorldTransformComponent>(entity);
@@ -182,8 +181,7 @@ namespace Hydro
 			return true;
 		}
 
-		// world = parentWorld * translate(local) * rotation * scale: the world position is parentWorld applied to the
-		// local Translation, so only that changes.
+		// The world position is parentWorld applied to the local Translation, so only that changes.
 		const glm::mat4 parentWorld = GetWorld(Entity{ m_Graph.GetList()[(size_t)parent], &m_Scene });
 		if (std::abs(glm::determinant(glm::mat3(parentWorld))) < 1e-12f)
 		{

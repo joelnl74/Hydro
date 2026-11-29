@@ -4,9 +4,7 @@
 
 #include "bloom_common.glsl"
 
-// Bloom, first pass (plan P2): the HDR scene colour -> level 0 (half the size), keeping only what is brighter
-// than the threshold, with a soft knee so the glow fades in instead of switching on (no hard edges, no flicker
-// when a pixel hovers at the threshold). params.z = threshold, params.w = knee (absolute, threshold * BloomKnee).
+// params.z = threshold, params.w = soft knee (absolute).
 
 layout(location = 0) in vec2 fragUV;
 

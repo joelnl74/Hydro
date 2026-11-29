@@ -11,8 +11,7 @@
 
 namespace Hydro
 {
-	// Live textures from files outside the asset folder, so sprites using one file share one texture. Weak, so the
-	// cache never keeps one alive.
+	// Weak, so the cache never keeps a texture alive.
 	static std::unordered_map<std::string, std::weak_ptr<Texture2D>> s_LoadedTextures;
 
 	// The .hymeta's modification time is part of the key, so a re-saved import config re-imports.

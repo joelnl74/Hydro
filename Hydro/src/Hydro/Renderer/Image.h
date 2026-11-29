@@ -20,7 +20,6 @@ namespace Hydro
 		DEPTH32F,
 		DEPTH24STENCIL8,
 
-		// Defaults
 		Depth = DEPTH24STENCIL8
 	};
 
@@ -52,7 +51,7 @@ namespace Hydro
 		TextureCube
 	};
 
-	// How a texture is sampled. Whether it is sRGB is part of the image (ImageSpecification::Format), not of this.
+	// sRGB is part of the image (ImageSpecification::Format), not of this.
 	struct TextureProperties
 	{
 		TextureWrap SamplerWrap = TextureWrap::Repeat;

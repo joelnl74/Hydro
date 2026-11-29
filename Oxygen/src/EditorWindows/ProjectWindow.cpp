@@ -127,8 +127,7 @@ namespace Hydro
 		m_LastScanTime = ImGui::GetTime();
 		m_Items.clear();
 
-		// The folder on disk: its sub-folders are items (folders aren't assets), and its asset files tell whether
-		// anything was added, removed or renamed since the last look.
+		// Sub-folders are items (folders aren't assets); the asset files tell whether anything changed since the last look.
 		std::vector<std::filesystem::path> folders;
 		std::vector<std::filesystem::path> listed;
 		std::error_code ec;
@@ -153,8 +152,7 @@ namespace Hydro
 		}
 		std::sort(listed.begin(), listed.end());
 
-		// Files added, removed or renamed in this folder: rescan the assets so they keep or get their handles. Not
-		// when only the folder changed.
+		// Rescan so files keep or get their handles. Not when only the folder changed.
 		const bool sameFolder = m_ListedDirectory == m_CurrentDirectory;
 		if (sameFolder && listed != m_ListedPaths)
 		{
@@ -172,7 +170,6 @@ namespace Hydro
 			m_Items.push_back(std::move(item));
 		}
 
-		// The files are the registry's assets in this folder (paths relative to the asset folder, forward slashes).
 		// Files that are gone but still registered are left out.
 		std::string folderKey = m_CurrentDirectory.lexically_relative(m_RootDirectory).generic_u8string();
 		if (folderKey == ".")
@@ -215,7 +212,6 @@ namespace Hydro
 
 	void ProjectWindow::DrawToolbar()
 	{
-		// Back
 		const bool atRoot = m_CurrentDirectory == m_RootDirectory;
 		ImGui::BeginDisabled(atRoot);
 		if (ImGui::Button("<"))
@@ -226,7 +222,6 @@ namespace Hydro
 		}
 		ImGui::EndDisabled();
 
-		// Breadcrumbs: Assets / Prefabs / ...
 		ImGui::SameLine();
 		std::filesystem::path crumb = m_RootDirectory;
 		if (ImGui::SmallButton("Assets"))
@@ -256,7 +251,6 @@ namespace Hydro
 			}
 		}
 
-		// Search + thumbnail size, right aligned.
 		const float searchWidth = 160.0f;
 		const float sliderWidth = 90.0f;
 		const float spacing = ImGui::GetStyle().ItemSpacing.x;
@@ -403,8 +397,7 @@ namespace Hydro
 			m_DeferredActions.push_back([this, copy, sceneCopy]() { ActivateItem(copy, sceneCopy); });
 		}
 
-		// Assets are dragged by handle: prefabs and scenes onto the viewport or hierarchy, images, animations and the
-		// rest onto matching inspector fields.
+		// Assets are dragged by handle.
 		const bool isTexture = item.Type == ItemType::Texture;
 		const bool isAnimationSet = item.Type == ItemType::Animation;
 		const bool isMaterial = item.Type == ItemType::Material;
@@ -551,7 +544,6 @@ namespace Hydro
 			case ItemType::RenderProfile:
 			case ItemType::Definition:
 			case ItemType::DataTable:
-				// Edited in the inspector.
 				if (OnAssetSelected)
 				{
 					OnAssetSelected(item.Path);

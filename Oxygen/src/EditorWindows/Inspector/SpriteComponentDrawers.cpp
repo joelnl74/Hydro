@@ -15,7 +15,7 @@
 
 namespace Hydro
 {
-	// A FloatRange as two fields, Min and Max, clamped to [min, max] when left; Max never ends up below Min.
+	// Max never ends up below Min.
 	static void DrawRangeField(const char* id, FloatRange& range, float min, float max, const char* format = "%.2f")
 	{
 		ImGui::PushID(id);
@@ -40,7 +40,6 @@ namespace Hydro
 		ImGui::PopID();
 	}
 
-	// A small heading between groups of rows in a long component section.
 	static void DrawSubheading(const char* text)
 	{
 		ImGui::Spacing();
@@ -48,7 +47,6 @@ namespace Hydro
 		ImGui::Separator();
 	}
 
-	// The animator's .hyanim: pick one of the project's animation sets, or drop one from the Project window; X clears it.
 	static void DrawAnimationSetField(Entity entity, SpriteAnimatorComponent& animator)
 	{
 		const Ref<SpriteAnimationSet> set = AssetManager::GetAsset<SpriteAnimationSet>(animator.Animations);
@@ -70,7 +68,6 @@ namespace Hydro
 		}
 	}
 
-	// The clip played on start: the set's default clip, or one picked by name. True when the choice changed.
 	static bool DrawStartClipField(SpriteAnimatorComponent& animator)
 	{
 		const Ref<SpriteAnimationSet> setRef = AssetManager::GetAsset<SpriteAnimationSet>(animator.Animations);
@@ -109,7 +106,7 @@ namespace Hydro
 		return changed;
 	}
 
-	// Shows the start clip's first frame on the entity's sprite, so the editor shows the pose the game starts with.
+	// So the editor shows the pose the game starts with.
 	static void ShowStartFrame(Entity entity, const SpriteAnimatorComponent& animator)
 	{
 		const Ref<SpriteAnimationSet> setRef = AssetManager::GetAsset<SpriteAnimationSet>(animator.Animations);

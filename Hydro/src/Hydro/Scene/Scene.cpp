@@ -34,8 +34,7 @@ namespace Hydro
 
 	Scene::~Scene()
 	{
-		// Scripts clean up while the registry still exists. The open stage queues (and then drops) whatever their
-		// OnDestroy asks for, so the registry doesn't change under this loop.
+		// The open stage queues (and then drops) what OnDestroy asks for, so the registry doesn't change under this loop.
 		m_StageDepth++;
 
 		auto view = m_Registry.view<NativeScriptComponent>();
@@ -153,7 +152,7 @@ namespace Hydro
 		return copy;
 	}
 
-	// Native scripts: copies the bindings, not the instances (those belong to the source entity).
+	// Copies the bindings, not the instances (those belong to the source entity).
 	static void CopyScriptBindings(entt::registry& registry, entt::entity source, entt::entity destination)
 	{
 		if (registry.has<NativeScriptComponent>(source) == false)
@@ -167,8 +166,8 @@ namespace Hydro
 			NativeScriptComponent::Script binding;
 			binding.Name = script.Name;
 			binding.Instantiate = script.Instantiate;
-			binding.Properties = script.Properties; // HY_PROPERTY values (#141)
-			binding.KeptProperties = script.KeptProperties; // saved values no property reads (#143)
+			binding.Properties = script.Properties; // HY_PROPERTY values
+			binding.KeptProperties = script.KeptProperties; // saved values no property reads
 			bindings.push_back(std::move(binding));
 		}
 		registry.emplace_or_replace<NativeScriptComponent>(destination).Scripts = std::move(bindings);
@@ -254,8 +253,6 @@ namespace Hydro
 
 		return copies.front();
 	}
-
-	// ---- Hierarchy, world transforms and UI layout: SceneGraph, SceneTransforms and SceneUILayout do the work ---
 
 	const std::vector<entt::entity>& Scene::GetEntityOrder()
 	{
@@ -433,8 +430,7 @@ namespace Hydro
 
 		if (m_StageDepth > 0)
 		{
-			// A script may be running on this entity or its children: stop the whole subtree now, remove it later. Each
-			// member gets its own command, so a child moved out of the subtree before the stage ends still goes.
+			// Stop the whole subtree now, remove it later; each member gets its own command, so a child moved out still goes.
 			std::vector<Entity> subtree;
 			GetSubtree(entity, subtree);
 			if (subtree.empty())
@@ -468,8 +464,7 @@ namespace Hydro
 			return;
 		}
 
-		// Children first, taken up front because the hooks that run while an entity goes may change the list; each is
-		// checked again before it goes.
+		// Children first, taken up front: hooks that run while an entity goes may change the list.
 		std::vector<Entity> subtree;
 		GetSubtree(entity, subtree);
 		if (subtree.empty())
@@ -499,8 +494,7 @@ namespace Hydro
 		}
 		if (m_Physics3D != nullptr)
 		{
-			// Triggers a destroyed character was inside get OnTriggerExit now, while it is still valid (#150). What their
-			// scripts do is queued, so the entity can't be destroyed twice.
+			// Triggers a destroyed character was inside get OnTriggerExit now, while it is still valid.
 			const std::vector<entt::entity> triggersLeft = m_Physics3D->OnEntityDestroyed((entt::entity)entity);
 			m_StageDepth++;
 			for (entt::entity trigger : triggersLeft)
@@ -605,8 +599,7 @@ namespace Hydro
 			return;
 		}
 
-		// OnDestroy can call back into the scene (queued, since a stage is open) and can bind scripts,
-		// so no reference into the vector is kept across it: take one flagged script at a time out first.
+		// OnDestroy can call back into the scene and bind scripts, so no reference into the vector is kept across it.
 		for (;;)
 		{
 			auto& scripts = m_Registry.get<NativeScriptComponent>(handle).Scripts;
@@ -644,8 +637,7 @@ namespace Hydro
 
 	void Scene::ApplyDeferred()
 	{
-		// A stage stays open while this runs, so commands queued by OnDestroy callbacks wait in
-		// m_Deferred and are picked up by the next round of the loop.
+		// A stage stays open: commands queued by OnDestroy wait in m_Deferred for the next round of the loop.
 		m_StageDepth++;
 
 		while (m_Deferred.empty() == false)
@@ -669,7 +661,6 @@ namespace Hydro
 		m_StageDepth--;
 	}
 
-	// One context per update, shared by every stage of that frame.
 	static SystemContext MakeSystemContext(float deltaTime, bool isPlaying)
 	{
 		SystemContext context;
@@ -691,7 +682,6 @@ namespace Hydro
 		}
 
 		// A snapshot: a script may add components, which can move the script list while it is walked.
-		// Scripts removed meanwhile stay alive until the stage ends (RemoveScript is deferred).
 		std::vector<ScriptableEntity*> instances;
 		for (auto& script : m_Registry.get<NativeScriptComponent>(self).Scripts)
 		{
@@ -798,8 +788,7 @@ namespace Hydro
 
 	void Scene::OnRuntimeStart()
 	{
-		// The physics worlds are built from world transforms: a parented collider starts where it is drawn. The UI is
-		// laid out too, so the first frame's UI input works on real rects.
+		// The physics worlds are built from world transforms; the UI is laid out so the first frame's input works on real rects.
 		ResolveTransforms();
 		ResolveUILayout();
 		if (m_Physics2D == nullptr)
@@ -843,8 +832,7 @@ namespace Hydro
 			} },
 			// 1. Native scripts. Instances are created lazily on their first update.
 			{ "Scripts", false, &UpdateScripts },
-			// 2. Physics: after the scripts have set velocities, moved kinematic bodies and told characters where to
-			// go, before animation and transforms read the result. 2D (Box2D), then 3D (Jolt); their events together.
+			// Physics after the scripts have set velocities, before animation and transforms read the result.
 			{ "Physics", false, [](Scene& scene, const SystemContext& context)
 			{
 				scene.m_Physics2D->Step(context);
@@ -858,8 +846,7 @@ namespace Hydro
 			{
 				scene.ResolveTransforms();
 			} },
-			// 5. Particles, after transforms so emitters read their final position this frame. Finished
-			// one-shot effects (DestroyWhenFinished) are destroyed here, after the emitter loop.
+			// Particles after transforms, so emitters read their final position this frame.
 			{ "Particles", false, &UpdateParticles },
 			// 6. UI layout: every UI element's rect, after the scripts changed rects and visibility this frame.
 			{ "UI layout", true, [](Scene& scene, const SystemContext&)
@@ -874,8 +861,7 @@ namespace Hydro
 	{
 		const SystemContext context = MakeSystemContext(deltaTime, true);
 
-		// Nobody called OnRuntimeStart: do it before the first stage, so it can't undo what the
-		// scripts start in their first update (it resets the animators).
+		// Before the first stage, so it can't undo what scripts start in their first update (it resets the animators).
 		if (m_Physics2D == nullptr)
 		{
 			OnRuntimeStart();

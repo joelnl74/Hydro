@@ -11,8 +11,6 @@
 
 namespace Hydro
 {
-	// One entity at one moment, for SceneEditCommand: absent, or its name and components (the YAML EntitySerializer
-	// writes, without the parent) with its parent and its place among its siblings.
 	struct EntityState
 	{
 		UUID Id = UUID(0);
@@ -23,7 +21,6 @@ namespace Hydro
 		uint32_t Depth = 0;        // only orders the restore (parents first)
 
 		static EntityState Capture(Scene& scene, UUID id);
-		// The YAML Capture keeps for an entity.
 		static std::string SerializeComponents(Entity entity);
 
 		bool operator==(const EntityState& other) const
@@ -34,8 +31,7 @@ namespace Hydro
 		bool operator!=(const EntityState& other) const { return (*this == other) == false; }
 	};
 
-	// Any change to a set of entities: their states before and after. Undo applies the before states and redo the
-	// after states. This covers edits, create, delete, duplicate, move and reparent alike.
+	// Undo applies the before states, redo the after states: covers edits, create, delete, duplicate, move and reparent.
 	class SceneEditCommand : public EditorCommand
 	{
 	public:
@@ -52,8 +48,6 @@ namespace Hydro
 		bool HasSelection() const override { return true; }
 		UUID GetSelection(bool afterEdit) const override { return afterEdit ? m_SelectionAfter : m_SelectionBefore; }
 
-		// Makes the scene match `states`: what should be absent is destroyed, what is missing is created with its UUID,
-		// components are replaced in place (only where they differ), then parents and places are put back, parents first.
 		static void Apply(Scene& scene, const std::vector<EntityState>& states);
 
 	private:
@@ -68,17 +62,15 @@ namespace Hydro
 		UUID m_SelectionAfter = UUID(0);
 	};
 
-	// One structural edit as a SceneEditCommand: Capture what it will touch, edit, Finish. Entities that appeared since
-	// the scope began count as created. Without a scene (while playing) it records nothing.
+	// Entities that appeared since the scope began count as created. Without a scene (while playing) it records nothing.
 	class SceneEditScope
 	{
 	public:
 		SceneEditScope(const Ref<Scene>& scene, std::string name, UUID selectionBefore);
 
-		// The entity (with `subtree`, its descendants too) as it is now, before the edit.
+		// With `subtree`, its descendants too.
 		void Capture(Entity entity, bool subtree = true);
-		// The step: the captured entities as they are now, and every entity created since the scope began (absent
-		// before). Null when nothing changed.
+		// Null when nothing changed.
 		Scope<SceneEditCommand> Finish(UUID selectionAfter);
 
 	private:

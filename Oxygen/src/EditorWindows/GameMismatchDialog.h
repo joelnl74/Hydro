@@ -6,19 +6,18 @@
 
 namespace Hydro
 {
-	// Opening another game's project: this Oxygen can't read that game's scripts, components and data, and saving would
-	// drop them, so it offers to open it read-only, to start that game's editor, or to cancel. No editable way in.
+	// This Oxygen can't read that game's scripts, components and data, and saving would drop them.
 	class GameMismatchDialog
 	{
 	public:
 		std::function<void(const std::filesystem::path&)> OnOpenReadOnly;
 
 		void Open(const std::filesystem::path& project, const GameInfo& game);
-		// Drawn every frame, before the hub and the dockspace; the recent list knows which Oxygen opened the project.
+		// Before the hub and the dockspace.
 		void OnImguiRender(const RecentProjects& recent);
 
 	private:
-		// The Oxygen that last opened this project, or another project of its game; empty when none is known.
+		// Empty when none is known.
 		std::filesystem::path FindEditor(const RecentProjects& recent) const;
 		void Launch(const std::filesystem::path& editor) const;
 

@@ -17,13 +17,12 @@ namespace Hydro
 		uint32_t size = 0;
 	};
 
-	// Owns a GPU image, its view and a sampler, freed through Renderer::SubmitResourceFree.
 	class VulkanImage
 	{
 	public:
-		// RGBA8 from disk, left in SHADER_READ_ONLY_OPTIMAL.
+		// Left in SHADER_READ_ONLY_OPTIMAL.
 		VulkanImage(const std::string& filePath, ImageSpecification spec, const TextureProperties& properties = {});
-		// From width * height RGBA8 pixels (Format RGBA or SRGB), left in SHADER_READ_ONLY_OPTIMAL.
+		// width * height RGBA8 pixels; left in SHADER_READ_ONLY_OPTIMAL.
 		VulkanImage(const ImageSpecification& spec, const void* pixels, const TextureProperties& properties = {});
 		// Usage::Attachment makes a render target that can also be sampled.
 		explicit VulkanImage(ImageSpecification spec);
@@ -32,7 +31,7 @@ namespace Hydro
 		VulkanImage(const VulkanImage&) = delete;
 		VulkanImage& operator=(const VulkanImage&) = delete;
 
-		// Replaces a rectangle of RGBA8 pixels (rows top to bottom, tightly packed). Waits for the GPU: editor edits only.
+		// Rows top to bottom, tightly packed. Waits for the GPU: editor edits only.
 		void UpdatePixels(uint32_t x, uint32_t y, uint32_t width, uint32_t height, const void* pixels);
 
 		const VulkanImageInfo& GetVulkanImageInfo() const { return m_VulkanImageInfo; }

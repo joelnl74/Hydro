@@ -93,8 +93,7 @@ namespace Hydro
 		{
 			return AssetType::Texture2D;
 		}
-		// The same strings as SceneSerializer::FileExtension and PrefabSerializer::FileExtension; the
-		// asset layer sits below Scene, so it doesn't include those headers.
+		// Same strings as the serializers' FileExtension: the asset layer sits below Scene and can't include them.
 		if (extension == ".hyscene")
 		{
 			return AssetType::Scene;
@@ -107,7 +106,7 @@ namespace Hydro
 		{
 			return AssetType::SpriteAnimation;
 		}
-		if (extension == ".hymat") // MaterialSerializer::FileExtension
+		if (extension == ".hymat")
 		{
 			return AssetType::Material;
 		}
@@ -115,23 +114,23 @@ namespace Hydro
 		{
 			return AssetType::Mesh;
 		}
-		if (extension == ".hyrender") // RenderProfileSerializer::FileExtension
+		if (extension == ".hyrender")
 		{
 			return AssetType::RenderProfile;
 		}
-		if (extension == ".fnt") // a BMFont (text format), Font
+		if (extension == ".fnt") // BMFont, text format
 		{
 			return AssetType::Font;
 		}
-		if (extension == ".hyterrain") // TerrainSerializer::FileExtension
+		if (extension == ".hyterrain")
 		{
 			return AssetType::Terrain;
 		}
-		if (extension == ".hydef") // DefinitionAsset::FileExtension
+		if (extension == ".hydef")
 		{
 			return AssetType::Definition;
 		}
-		if (extension == ".hytable") // DataTableAsset::FileExtension
+		if (extension == ".hytable")
 		{
 			return AssetType::DataTable;
 		}

@@ -10,8 +10,6 @@ namespace Hydro
 {
 	constexpr uint32_t MAX_FRAMES_IN_FLIGHT = 2;
 
-	// What exists once per frame in flight: its command buffer, the fence that says the GPU is done with it, and
-	// the semaphore signalled when a swapchain image is acquired for it.
 	class VulkanFrameContext
 	{
 	public:

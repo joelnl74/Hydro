@@ -156,7 +156,7 @@ namespace Hydro
 		glfwPollEvents();
 	}
 
-	// The monitor that holds most of the window (the primary one when it overlaps none).
+	// The primary one when it overlaps none.
 	static GLFWmonitor* FindMonitorOf(GLFWwindow* window)
 	{
 		int windowX = 0, windowY = 0, windowWidth = 0, windowHeight = 0;

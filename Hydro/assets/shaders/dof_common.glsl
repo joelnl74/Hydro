@@ -1,8 +1,4 @@
-// Shared by the depth of field passes (#135; Renderer2D::RecordDepthOfField), all on composite.vert's fullscreen
-// triangle. Included, not compiled on its own.
-//
-// The circle of confusion (CoC) is signed and in pixels of the full-size view: negative in front of the focus point
-// (towards the camera), positive behind it, 0 inside the sharp band.
+// CoC is signed, in full-size pixels: negative in front of the focus point, positive behind, 0 in the sharp band.
 
 // Must match DepthOfFieldPushConstants in VulkanGPUData.h (std430, 112 bytes).
 layout(push_constant) uniform DepthOfFieldPushConstants {

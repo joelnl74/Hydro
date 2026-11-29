@@ -92,8 +92,6 @@ namespace Hydro
 		// The highest version the engine uses; the GPU must support it too (VulkanPhysicalDevice checks).
 		appInfo.apiVersion = HY_REQUIRED_VULKAN_VERSION;
 
-		// GLFW's surface extensions, plus debug utils whenever the loader has it (validation messages and the pass
-		// labels GPU debuggers show).
 		uint32_t glfwExtensionCount = 0;
 		const char** glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
 		std::vector<const char*> instanceExtensions(glfwExtensions, glfwExtensions + glfwExtensionCount);

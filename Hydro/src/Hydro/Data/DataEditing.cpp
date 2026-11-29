@@ -35,7 +35,7 @@ namespace Hydro
 		return fieldName + "[" + std::to_string(index) + "]";
 	}
 
-	// Renumbers the kept values of `fieldName`'s entries: `map(index)` gives each entry's new index, or false to drop it.
+	// `map(index)` gives each entry's new index, or false to drop it.
 	template<typename MapIndex>
 	static void RenumberEntries(DataKeptValues& kept, const std::string& fieldName, MapIndex map)
 	{

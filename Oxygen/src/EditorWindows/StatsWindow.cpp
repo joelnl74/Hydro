@@ -122,7 +122,7 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// Frame-time graph. Spikes here are stutters.
+		// Spikes here are stutters.
 		char overlay[64];
 		snprintf(overlay, sizeof(overlay), "frame time (last %d frames)", m_HistoryCount);
 		const float scaleMax = std::max(m_MaxMs * 1.2f, 20.0f);
@@ -201,8 +201,7 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// Drivers wait for the display in the acquire or in present, so both count as waiting. With VSync on and a GPU
-		// well under the frame time, the wait is the display's, not the GPU's.
+		// Drivers wait for the display in the acquire or in present, so both count as waiting.
 		ImGui::Spacing();
 		const float waitMs = t.GetPhaseMs(FramePhase::Wait) + t.GetPhaseMs(FramePhase::Present);
 		const char* limitedBy = "CPU (UI, Update and Render take most of the frame)";

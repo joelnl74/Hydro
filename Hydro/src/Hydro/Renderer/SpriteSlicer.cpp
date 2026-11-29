@@ -20,8 +20,7 @@ namespace Hydro
 		uint32_t Offset = 0;
 	};
 
-	// Turns "is anything drawn at this column/row" into a grid along one axis: the runs of occupied
-	// lines, with small gaps (holes inside a sprite) merged, spaced evenly.
+	// Runs of occupied lines, with small gaps (holes inside a sprite) merged, spaced evenly.
 	static SpriteAxisGrid DetectAxis(const std::vector<bool>& occupied)
 	{
 		struct Run

@@ -36,8 +36,7 @@ namespace Hydro
 		bufferInfo.usage = GetVulkanUsage(specification.Usage) | (gpuOnly ? VK_BUFFER_USAGE_TRANSFER_DST_BIT : 0);
 		bufferInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
 
-		// Staging memory only needs CPU visibility; other host-visible buffers are read by the GPU every frame, so VMA
-		// prefers memory the GPU reads quickly. Host-visible buffers stay mapped for their whole life.
+		// Staging only needs CPU visibility; other host-visible buffers are read by the GPU every frame. They stay mapped.
 		VmaMemoryUsage memoryUsage = VMA_MEMORY_USAGE_GPU_ONLY;
 		VmaAllocationCreateFlags flags = 0;
 		if (gpuOnly == false)

@@ -10,7 +10,6 @@
 
 namespace Hydro
 {
-	// A terrain's data at one moment (the start of a stroke), for TerrainStrokeCommand.
 	struct TerrainSnapshot
 	{
 		std::vector<int8_t> Levels;
@@ -21,12 +20,10 @@ namespace Hydro
 		static TerrainSnapshot Take(const Terrain& terrain);
 	};
 
-	// One brush stroke on a terrain: what it changed, before and after, over the changed rectangle only. Refers to the
-	// terrain by handle, so an undo after a save (which reloads it) still edits the drawn terrain.
+	// Over the changed rectangle only. By handle, so an undo after a save still edits the drawn terrain.
 	class TerrainStrokeCommand : public EditorCommand
 	{
 	public:
-		// What changed between `before` and `after` (the terrain now). `name` is what the Edit menu says.
 		TerrainStrokeCommand(AssetHandle terrain, std::string name, const TerrainSnapshot& before, const Terrain& after);
 
 		// Nothing changed: don't push it.
@@ -41,7 +38,6 @@ namespace Hydro
 		}
 
 	private:
-		// The values of `rect` in a row-major array `width` wide, `channels` values per element.
 		template<typename T>
 		static std::vector<T> Cut(const std::vector<T>& values, uint32_t width, const TerrainRect& rect, uint32_t channels);
 		void Apply(bool after) const;

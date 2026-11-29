@@ -6,15 +6,14 @@
 
 namespace Hydro
 {
-	// A long-lived descriptor set and the pool it came from (freeing it needs the pool).
+	// Freeing it needs the pool.
 	struct DescriptorAllocation
 	{
 		VkDescriptorSet Set = VK_NULL_HANDLE;
 		VkDescriptorPool Pool = VK_NULL_HANDLE;
 	};
 
-	// Descriptor set layouts (cached per binding list, so equal bindings are compatible), persistent sets (freed
-	// through the deletion queue) and per-frame sets (reset after the frame's fence: never keep one past the frame).
+	// Per-frame sets are reset after the frame's fence: never keep one past the frame.
 	class VulkanDescriptorAllocator
 	{
 	public:

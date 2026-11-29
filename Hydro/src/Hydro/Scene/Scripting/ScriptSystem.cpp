@@ -37,8 +37,8 @@ namespace Hydro
 
 		scene.BeginStage();
 
-		// All new scripts are made and given their properties, then their OnCreate run, then every OnUpdate. So an
-		// OnCreate can find another entity's script with its properties set, whatever the entity order.
+		// New scripts all get their properties, then their OnCreate, then every OnUpdate: an OnCreate can rely on other scripts'
+		// properties.
 		struct NewScript
 		{
 			entt::entity Handle;

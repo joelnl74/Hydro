@@ -6,8 +6,7 @@
 
 namespace Hydro
 {
-	// A change to a terrain's own settings (layers, walls, edges, decor) in the inspector, by asset handle so an undo
-	// after a save (which reloads it) still edits the drawn terrain.
+	// By asset handle, so an undo after a save (which reloads it) still edits the drawn terrain.
 	class TerrainSettingsCommand : public EditorCommand
 	{
 	public:

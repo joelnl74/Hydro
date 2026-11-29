@@ -12,14 +12,12 @@
 
 namespace Hydro
 {
-	// Core Logging Macros
 	#define HY_CORE_TRACE(...)	Hydro::Log::GetCoreLogger()->trace(__VA_ARGS__)
 	#define HY_CORE_INFO(...)	Hydro::Log::GetCoreLogger()->info(__VA_ARGS__)
 	#define HY_CORE_WARN(...)	Hydro::Log::GetCoreLogger()->warn(__VA_ARGS__)
 	#define HY_CORE_ERROR(...)	Hydro::Log::GetCoreLogger()->error(__VA_ARGS__)
 	#define HY_CORE_FATAL(...)	Hydro::Log::GetCoreLogger()->critical(__VA_ARGS__)
 
-	// Client Logging Macros
 	#define HY_TRACE(...)	Hydro::Log::GetClientLogger()->trace(__VA_ARGS__)
 	#define HY_INFO(...)	Hydro::Log::GetClientLogger()->info(__VA_ARGS__)
 	#define HY_WARN(...)	Hydro::Log::GetClientLogger()->warn(__VA_ARGS__)
@@ -35,10 +33,9 @@ namespace Hydro
 		Fatal
 	};
 
-	// One logged line, kept in memory so it can be shown in the application (the editor's Console).
 	struct LogMessage
 	{
-		uint64_t Sequence = 0;   // 1, 2, 3, ... in logging order, across both loggers
+		uint64_t Sequence = 0;
 		LogLevel Level = LogLevel::Info;
 		std::string Source;      // logger name: "Hydro" (engine) or "APP" (client)
 		std::string Time;        // local time, HH:MM:SS
@@ -53,8 +50,7 @@ namespace Hydro
 		static void Init();
 		static void Shutdown();
 
-		// Appends the messages logged after `afterSequence` (0 = all kept, at most MaxKeptMessages), oldest first;
-		// returns the newest sequence (or `afterSequence`). Thread-safe.
+		// Appends messages logged after `afterSequence` (0 = all kept), oldest first; returns the newest sequence. Thread-safe.
 		static uint64_t GetMessagesSince(uint64_t afterSequence, std::vector<LogMessage>& out);
 		static constexpr size_t MaxKeptMessages = 5000;
 

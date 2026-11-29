@@ -75,7 +75,6 @@ namespace Hydro
 				continue;
 			}
 
-			// 2. Set up the rest.
 			builder.m_CurrentFeature = feature->GetName();
 			feature->Setup(builder);
 			m_Features.push_back(std::move(feature));

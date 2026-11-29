@@ -4,7 +4,7 @@
 
 namespace Hydro
 {
-	// The Vulkan side of a Texture2D, kept behind a pointer so Texture2D.h has no Vulkan types.
+	// Behind a pointer so Texture2D.h has no Vulkan types.
 	struct Texture2DData
 	{
 		Scope<VulkanImage> Image;

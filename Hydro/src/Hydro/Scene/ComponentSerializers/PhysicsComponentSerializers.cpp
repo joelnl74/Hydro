@@ -31,7 +31,6 @@ namespace Hydro
 		return Rigidbody2DType::Dynamic;
 	}
 
-	// The keys every 3D collider has.
 	static void SerializeCollider3D(YAML::Emitter& out, PhysicsLayer layer, bool isTrigger)
 	{
 		out << YAML::Key << "Layer" << YAML::Value << ComponentSerializers::PhysicsLayerToString(layer);

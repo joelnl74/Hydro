@@ -32,8 +32,7 @@ namespace Hydro
 			return nullptr;
 		}
 
-		// The values' own problems are logged too, but not kept: they change as the values are edited
-		// (Data::Validate checks them again).
+		// Logged but not kept: they change as the values are edited (Data::Validate checks them again).
 		DataReport values;
 		DataSerializer::CheckRecord(data.Values, "", false, values);
 		fileReport.Log(source);

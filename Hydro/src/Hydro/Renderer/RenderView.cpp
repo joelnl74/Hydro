@@ -66,8 +66,7 @@ namespace Hydro
 			delete[] base;
 		}
 
-		// The GPU objects free themselves through the deletion queue when m_Data goes. The ImGui texture handles belong to
-		// ImGui's descriptor pool, which the ImGui layer frees.
+		// The ImGui texture handles belong to ImGui's descriptor pool, which the ImGui layer frees.
 	}
 
 	void RenderView::SetSize(uint32_t width, uint32_t height)

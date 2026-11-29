@@ -10,11 +10,9 @@
 
 namespace Hydro
 {
-	// A view's frame as a list of passes at fixed stages, added by render features that are validated once. Small on
-	// purpose: no dependency tracking, automatic barriers or transient resources (see docs/Architecture.md).
+	// Small on purpose: no dependency tracking, automatic barriers or transient resources.
 
-	// Where a pass runs, in this order. Without HDR the stages after BeforeScene share the view's one rendering pass;
-	// with HDR the scene pass ends after AfterLighting, PostProcess runs outside any pass, and the output pass follows.
+	// In this order. With HDR the scene pass ends after AfterLighting and PostProcess runs outside any pass.
 	enum class RenderStage : uint8_t
 	{
 		BeforeScene = 0, // the 2D light buffer, the sun shadow map
@@ -30,22 +28,20 @@ namespace Hydro
 
 	const char* RenderStageToString(RenderStage stage);
 
-	// The command buffer, frame in flight and view a pass records with. Defined by the backend (VulkanRenderViewData.h).
+	// Defined by the backend (VulkanRenderViewData.h).
 	struct RenderPassContext;
 
 	struct RenderPassDeclaration
 	{
 		std::string Name;
 		RenderStage Stage = RenderStage::Translucent;
-		// Resources by name ("SceneColor", "Depth", "LightBuffer", "EntityID"). A read must be of an
-		// imported resource or of one an earlier pass writes (checked when the graph is built).
+		// A read must be of an imported resource or of one an earlier pass writes (checked when the graph is built).
 		std::vector<std::string> Reads;
 		std::vector<std::string> Writes;
-		// Records the pass. It may skip itself on frame data (no lights this frame), never on settings.
+		// May skip itself on frame data (no lights this frame), never on settings.
 		std::function<void(RenderPassContext&)> Execute;
 	};
 
-	// What a feature sees while it is validated and set up.
 	struct RenderGraphContext
 	{
 		RenderFeatureSettings Settings;
@@ -53,17 +49,14 @@ namespace Hydro
 		bool EditorView = false; // the Editor window's view (editor-only features: entity ID, debug lines)
 	};
 
-	// Collects the passes, resources and attachments of the features that passed validation.
 	class RenderGraphBuilder
 	{
 	public:
-		// A resource made outside the graph (the view's target images, asset textures): never "read before written".
+		// Made outside the graph: never "read before written".
 		void ImportResource(const std::string& name);
 		void AddPass(RenderPassDeclaration pass);
-		// Attachments a feature needs on the view's target.
 		void RequireDepthAttachment(ImageFormat format) { m_DepthFormat = format; }
 		void RequireEntityIDAttachment() { m_EntityID = true; }
-		// An HDR scene colour the scene pass draws into instead of the view's own colour.
 		void RequireSceneColor(ImageFormat format) { m_SceneColorFormat = format; }
 		// The depth is sampled between the scene pass and the output pass (depth of field), so it is left readable.
 		void RequireSampledDepth() { m_SampledDepth = true; }
@@ -81,8 +74,7 @@ namespace Hydro
 		friend class RenderGraph;
 	};
 
-	// A piece of the frame, checked and set up when the graph is built, never per frame. One instance per view's
-	// graph, so it may keep per-view state between its passes.
+	// Checked and set up when the graph is built, never per frame.
 	class RenderFeature
 	{
 	public:
@@ -93,7 +85,6 @@ namespace Hydro
 		virtual void Validate([[maybe_unused]] const RenderGraphContext& context,
 			[[maybe_unused]] std::vector<RenderValidationMessage>& out) const {}
 
-		// Declares imported resources and attachments, and adds the feature's passes.
 		virtual void Setup(RenderGraphBuilder& builder) = 0;
 
 	protected:
@@ -103,36 +94,32 @@ namespace Hydro
 		}
 	};
 
-	// The pass list of one view, built from its features. Immutable once built; a settings change builds
-	// a new one (a "pass-list rebuild").
+	// Immutable once built; a settings change builds a new one.
 	class RenderGraph
 	{
 	public:
-		// Sets up the features that validate without errors, then checks the declared reads. Messages are logged once.
+		// Messages are logged once.
 		RenderGraph(std::vector<Scope<RenderFeature>> features, const RenderGraphContext& context, const std::string& viewName);
 
 		RenderGraph(const RenderGraph&) = delete;
 		RenderGraph& operator=(const RenderGraph&) = delete;
 
-		// Runs the passes of one stage, in the order they were added.
+		// In the order they were added.
 		void ExecuteStage(RenderStage stage, RenderPassContext& context) const;
 		bool HasPasses(RenderStage stage) const;
-		// Whether a pass of that name made it into the graph (its feature passed validation).
 		bool HasPass(const std::string& name) const;
-		// Sorted by stage (stable), for backends that wrap each pass (debug labels, timers).
+		// Sorted by stage (stable).
 		const std::vector<RenderPassDeclaration>& GetPasses() const { return m_Passes; }
 
 		const std::vector<RenderValidationMessage>& GetValidationMessages() const { return m_Messages; }
 		const RenderGraphContext& GetContext() const { return m_Context; }
-		// Attachments the view's target needs (target recreation when they change).
 		ImageFormat GetDepthFormat() const { return m_DepthFormat; }
 		bool NeedsEntityID() const { return m_EntityID; }
 		// None: the scene draws into the view's colour (no HDR).
 		ImageFormat GetSceneColorFormat() const { return m_SceneColorFormat; }
-		// The depth attachment is read by a pass at PostProcess (RenderTargetSpecification::SampledDepth).
 		bool NeedsSampledDepth() const { return m_SampledDepth; }
 
-		// Validation only, for settings UI: the messages a graph built from `context` would report.
+		// Validation only, for settings UI.
 		static std::vector<RenderValidationMessage> Validate(const std::vector<Scope<RenderFeature>>& features,
 			const RenderGraphContext& context);
 

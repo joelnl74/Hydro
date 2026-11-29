@@ -8,12 +8,9 @@
 
 #include <cstdint>
 
-// Hydro's PhysicsLayer as Jolt's object and broad-phase layers, and the filters that say which meet.
-
 namespace Hydro
 {
-	// A Jolt object layer is the PhysicsLayer and whether the body moves: layer * 2 + moving. Broad-phase layers
-	// keep what never moves, what does, and triggers (only queries look at those) in separate trees.
+	// Object layer = PhysicsLayer * 2 + moving. Broad-phase trees: never moves, moves, triggers (queries only).
 	class JoltLayers
 	{
 	public:
@@ -27,8 +24,7 @@ namespace Hydro
 		static PhysicsLayer ToPhysicsLayer(JPH::ObjectLayer layer);
 		static bool IsMoving(JPH::ObjectLayer layer);
 
-		// Which object layers meet, during the simulation and for characters. Triggers meet nothing (queries find
-		// them), the world doesn't meet itself (static and game-moved bodies never push each other).
+		// Triggers meet nothing (queries find them); the world doesn't meet itself.
 		static bool Meet(JPH::ObjectLayer a, JPH::ObjectLayer b);
 	};
 
@@ -54,7 +50,7 @@ namespace Hydro
 		bool ShouldCollide(JPH::ObjectLayer layer, JPH::BroadPhaseLayer broadPhaseLayer) const override;
 	};
 
-	// Queries: the object layers whose PhysicsLayer is in a mask (bit 1 << layer).
+	// The mask is bit 1 << PhysicsLayer.
 	class JoltLayerMaskFilter final : public JPH::ObjectLayerFilter
 	{
 	public:

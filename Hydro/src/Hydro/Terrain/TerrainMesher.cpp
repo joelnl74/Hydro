@@ -52,8 +52,7 @@ namespace Hydro
 
 	void TerrainMesher::AddWall(const WallSegment& segment, TerrainMeshBuilder* parts, TerrainCollisionBuilder* collision) const
 	{
-		// Region(>= Level)'s outline extruded down one level, counter-clockwise seen from outside (the lower ground is
-		// right of A -> B). UVs in metres: u along the outline, v = -z (v = 0 at the image's top, as in MeshFactory).
+		// Counter-clockwise seen from outside. UVs in metres: u along the outline, v = -z.
 		const glm::vec3 at = m_Analysis.WallPointAt(segment.A, segment.Level);
 		const glm::vec3 bt = m_Analysis.WallPointAt(segment.B, segment.Level);
 		const glm::vec3 ab = m_Analysis.WallPointAt(segment.A, segment.Level - 1);
@@ -90,8 +89,6 @@ namespace Hydro
 
 	void TerrainMesher::AddWallEdges(const WallSegment& segment, TerrainMeshBuilder& tops, TerrainMeshBuilder& parts) const
 	{
-		// The top of a wall: the lip (the shelf sticks out over the wall, with a short darker face), the fringe hanging
-		// from it where the layer at the edge has one, and coping stones on wall layers that have them.
 		const TerrainSettings& settings = m_Terrain.GetSettings();
 		const uint32_t material = std::min<uint32_t>(segment.Material, MaxTerrainWallLayers - 1);
 		const glm::vec3 at = m_Analysis.WallPointAt(segment.A, segment.Level);
@@ -154,8 +151,7 @@ namespace Hydro
 
 	void TerrainMesher::AddCapStones(const WallSegment& segment, const glm::vec3& at, const glm::vec3& bt, TerrainMeshBuilder& parts) const
 	{
-		// A tight row of flat stones along the wall's top, in slots every CapPitch metres of outline distance (so they
-		// don't depend on the cell or chunk), with small size and position jitter, a little rotation, a few missing.
+		// In slots every CapPitch metres of outline distance, so they don't depend on the cell or chunk.
 		const TerrainSettings& settings = m_Terrain.GetSettings();
 		const glm::vec2 edge(bt.x - at.x, bt.y - at.y);
 		const float length = glm::length(edge);
@@ -241,8 +237,7 @@ namespace Hydro
 			collision->Triangle(points[0], points[2], points[3]);
 		}
 
-		// Side walls: every cell edge whose other side doesn't continue the same slope. A ramp replaces only the wall
-		// across its slope; its sides meet the neighbouring ground through tapering pieces.
+		// A ramp replaces only the wall across its slope; its sides meet the neighbouring ground through tapering pieces.
 		struct Side
 		{
 			int c0;          // corner index (SW, SE, NE, NW) at the edge's first end

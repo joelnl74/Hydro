@@ -16,20 +16,18 @@
 
 namespace Hydro
 {
-	// A view-pixel rect (min..max) as the transform of Renderer2D's unit quad.
 	static glm::mat4 GetPixelQuadTransform(const glm::vec2& min, const glm::vec2& max)
 	{
 		const glm::vec2 centre = (min + max) * 0.5f;
 		return glm::translate(glm::mat4(1.0f), glm::vec3(centre, 0.0f)) * glm::scale(glm::mat4(1.0f), glm::vec3(max - min, 1.0f));
 	}
 
-	// A canvas-pixel point in view pixels, on a whole pixel.
+	// On a whole pixel.
 	static glm::vec2 CanvasToViewPixels(const UICanvasMetrics& metrics, const glm::vec2& point)
 	{
 		return glm::round(metrics.Offset + point * metrics.Scale);
 	}
 
-	// A view-pixel quad cut to clipMin..clipMax (a scroll view's rect), its texture rect cut with it.
 	// The rect's Min is the quad's left and top edge (texture rows run down, view pixels up).
 	static void DrawClippedQuad(const glm::vec2& viewMin, const glm::vec2& viewMax, const Ref<Texture2D>& texture, const TextureRect& rect,
 		const glm::vec4& color, const glm::vec2& clipMin, const glm::vec2& clipMax)
@@ -56,7 +54,7 @@ namespace Hydro
 		Renderer2D::DrawQuad(GetPixelQuadTransform(min, max), texture, cut, color);
 	}
 
-	// A one-pixel outline just inside a view-pixel rect, as four thin quads (lines would go through the scene camera).
+	// Four thin quads: lines would go through the scene camera.
 	static void DrawPixelOutline(const glm::vec2& min, const glm::vec2& max, const glm::vec4& color)
 	{
 		if (max.x - min.x < 1.0f || max.y - min.y < 1.0f)
@@ -77,8 +75,7 @@ namespace Hydro
 			return;
 		}
 
-		// The visible top-level canvases, in SortOrder and then hierarchy order. A canvas inside another isn't drawn
-		// (Scene::ResolveUILayout warns about it).
+		// A canvas inside another isn't drawn (Scene::ResolveUILayout warns about it).
 		m_Canvases.clear();
 		const std::vector<entt::entity>& order = scene.GetEntityOrder();
 		for (uint32_t i = 0; i < (uint32_t)order.size(); i++)

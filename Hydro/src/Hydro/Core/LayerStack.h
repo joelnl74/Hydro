@@ -5,8 +5,7 @@
 
 namespace Hydro
 {
-	// The application's layers, bottom to top: regular layers first, overlays (ImGui) after them.
-	// Updated bottom-up, events delivered top-down. Owns the layers it holds.
+	// Regular layers first, overlays after them. Updated bottom-up, events delivered top-down.
 	class LayerStack
 	{
 	public:
@@ -18,7 +17,7 @@ namespace Hydro
 		void PopLayer(Layer* layer);
 		void PopOverlay(Layer* overlay);
 
-		// Top-most first. Application::Shutdown calls it while the renderer exists; the destructor does not.
+		// Not called by the destructor: Application::Shutdown calls it while the renderer exists.
 		void Clear();
 
 		std::vector<Layer*>::iterator begin() { return m_Layers.begin(); }

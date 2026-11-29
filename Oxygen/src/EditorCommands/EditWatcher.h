@@ -10,22 +10,19 @@ namespace Hydro
 {
 	struct EditorContext;
 
-	// Undo steps for edits no window records itself: the selected entity's components (inspector, gizmo) and the scene's
-	// render settings, compared once the user stops interacting, so a drag, a typed value or a click is one step.
+	// For edits no window records itself (inspector, gizmo, render settings): compared once the user stops interacting.
 	class EditWatcher
 	{
 	public:
-		// Once per frame, after every window drew. Off while playing; picks up again after Stop.
+		// Once per frame, after every window drew. Off while playing.
 		void Update(EditorContext& context);
 
-		// "Edit Transform", "Add Sprite Renderer", "Rename": what changed between two captures of one entity.
 		static std::string DescribeChange(const std::string& before, const std::string& after, const std::string& entityName);
 		// "SpriteRendererComponent" -> "Sprite Renderer".
 		static std::string GetComponentLabel(const std::string& key);
 
 	private:
 		void Resync(EditorContext& context);
-		// Something the user did this frame could have changed a value (or ended an interaction).
 		static bool HadInput();
 
 	private:
@@ -35,7 +32,7 @@ namespace Hydro
 		std::string m_SceneSettings;
 		uint64_t m_ChangeCount = 0;
 		bool m_WasBusy = false;
-		// Frames to keep resyncing after the selection changes (a window may fill in values on its first draw).
+		// A window may fill in values on its first draw.
 		int m_SettleFrames = 0;
 	};
 }

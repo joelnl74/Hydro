@@ -1,5 +1,4 @@
-// A stand-in for Project's write checks in the headless data tests (scripts/test_data.sh): the data writers ask it
-// before and after saving. The real Project.cpp saves through ProjectSerializer, which pulls in the renderer.
+// The data writers ask it before and after saving.
 
 #include "hypch.h"
 

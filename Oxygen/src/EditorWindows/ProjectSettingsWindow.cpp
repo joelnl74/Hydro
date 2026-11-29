@@ -9,7 +9,6 @@
 
 namespace Hydro
 {
-	// One scene setting: the scene's path (or why there is none), "Use current scene" and "Clear".
 	static void DrawSceneSetting(const char* label, const char* tooltip, AssetHandle& scene, AssetHandle currentScene)
 	{
 		ImGui::PushID(label);
@@ -75,7 +74,6 @@ namespace Hydro
 
 		ProjectConfig& config = project->GetConfig();
 
-		// ---- General -----------------------------------------------------------
 		char name[256] = {};
 		strncpy(name, config.Name.c_str(), sizeof(name) - 1);
 		if (ImGui::InputText("Name", name, sizeof(name)))
@@ -92,7 +90,6 @@ namespace Hydro
 		DrawSceneSetting("Start scene", "The scene the game and the editor open first.", config.StartScene, currentScene);
 		DrawSceneSetting("Scene template", "New Scene starts as a copy of this scene (its render settings, look, camera, light and director). New Empty Scene ignores it.", config.SceneTemplate, currentScene);
 
-		// ---- Locations (read-only) ---------------------------------------------
 		ImGui::Spacing();
 		if (StatsUI::BeginStatTable("##project_paths"))
 		{

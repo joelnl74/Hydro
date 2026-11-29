@@ -21,7 +21,7 @@ namespace Hydro
 		return ImGuiLayer::GetFont("Bold");
 	}
 
-	// A water drop: a circle with a point on top. `centre` is the circle's centre.
+	// `centre` is the circle's centre.
 	static void DrawDroplet(ImDrawList* drawList, const ImVec2& centre, float radius, ImU32 color)
 	{
 		const float pi = 3.14159265f;
@@ -33,7 +33,6 @@ namespace Hydro
 		drawList->PathArcTo(centre, radius, -pi * 0.5f + side, pi * 1.5f - side, 24);
 		drawList->PathFillConvex(color);
 
-		// A small highlight, like light on water.
 		drawList->AddCircleFilled(ImVec2(centre.x - radius * 0.35f, centre.y - radius * 0.2f), radius * 0.28f,
 			IM_COL32(255, 255, 255, 90), 12);
 	}

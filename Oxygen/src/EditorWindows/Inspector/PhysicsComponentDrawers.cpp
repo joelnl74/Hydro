@@ -5,7 +5,6 @@
 
 namespace Hydro
 {
-	// The rows both 2D colliders share: how the surface behaves, and whether it is only a trigger.
 	static void DrawColliderRows(PhysicsMaterial2D& material, bool& isSensor)
 	{
 		InspectorUI::Row("Density", [&]() { InspectorUI::InputFloat("##Density", material.Density, "%.2f", 0.0f, 100000.0f); });
@@ -21,7 +20,6 @@ namespace Hydro
 		});
 	}
 
-	// The rows every 3D collider shares: its layer, and whether it only detects characters walking in and out.
 	static void DrawCollider3DRows(Entity entity, PhysicsLayer& layer, bool& isTrigger)
 	{
 		InspectorUI::PhysicsLayerRow(layer);

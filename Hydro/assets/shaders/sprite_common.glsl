@@ -1,14 +1,8 @@
-// The quad shaders' texture array and how they sample it (fragment.frag, sprite_cutout.frag).
-// Included, not compiled on its own.
-
-// Must match Renderer2D's MaxTextureSlots (= VulkanDescriptorBuilder::MaxImageArraySize).
-// Slot 0 is always a 1x1 white texture, so untextured quads are drawn with their colour alone.
+// Must match Renderer2D's MaxTextureSlots. Slot 0 is a 1x1 white texture for untextured quads.
 layout(binding = 1) uniform sampler2D inTextures[32];
 
-// Quads in one draw call use different slots, so the index isn't the same for the whole draw.
-// Indexing a sampler array with such a value needs descriptor indexing (nonuniformEXT), which the
-// device doesn't enable; a switch with constant indices is always valid. Derivatives are taken
-// before the switch (textureGrad), so mip/filter selection stays correct at quad edges.
+// A switch with constant indices: non-uniform sampler indexing needs descriptor indexing, which isn't enabled.
+// Derivatives are taken before the switch (textureGrad) so mip selection stays correct at quad edges.
 vec4 SampleTexture(int index, vec2 uv)
 {
 	vec2 dx = dFdx(uv);
@@ -53,7 +47,6 @@ vec4 SampleTexture(int index, vec2 uv)
 	return textureGrad(inTextures[0], uv, dx, dy);
 }
 
-// The texture's size in texels (level 0), for the texel snap of the lit sprite shaders (TexelCentreOffset, #136).
 vec2 TextureSize(int index)
 {
 	switch (index)

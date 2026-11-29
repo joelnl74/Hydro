@@ -14,7 +14,7 @@
 
 namespace Hydro
 {
-	// The canvas a resolved element is drawn on (0 = none).
+	// 0 = none.
 	static uint64_t GetCanvasID(Entity element)
 	{
 		return element.HasComponent<UIResolvedRectComponent>() ? (uint64_t)element.GetComponent<UIResolvedRectComponent>().Canvas : 0;
@@ -26,7 +26,6 @@ namespace Hydro
 		return (rect.Min + rect.Max) * 0.5f;
 	}
 
-	// A button that can take the focus and be pressed: interactable and drawn.
 	static bool IsUsable(Entity button)
 	{
 		return button.IsValid() && button.HasComponent<UIButtonComponent>() && button.HasComponent<UIResolvedRectComponent>()
@@ -82,8 +81,7 @@ namespace Hydro
 
 	Entity UIInteraction::HitTest(Scene& scene, const glm::vec2& viewPosition) const
 	{
-		// The canvases that take the pointer, topmost first: the capturing one alone while shown (modal), else every
-		// visible top-level canvas shown since the last update.
+		// Topmost first: the capturing one alone while shown (modal), else every visible top-level canvas.
 		struct Candidate
 		{
 			int32_t SortOrder = 0;
@@ -246,8 +244,7 @@ namespace Hydro
 			return IsUsable(next) && next.GetComponent<UIButtonComponent>().Interactable ? next : Entity{};
 		}
 
-		// Auto: the nearest interactable button on the same canvas whose centre lies that way; buttons in line count as
-		// nearer than ones off to the side.
+		// Auto: the nearest button on the same canvas whose centre lies that way; buttons in line count as nearer.
 		static const glm::vec2 s_Directions[4] = { { 0.0f, 1.0f }, { 0.0f, -1.0f }, { -1.0f, 0.0f }, { 1.0f, 0.0f } };
 		const glm::vec2 direction = s_Directions[(uint32_t)action];
 		const glm::vec2 origin = GetCentre(from);
@@ -379,8 +376,7 @@ namespace Hydro
 		const bool pointerHeld = UpdatePointer(scene, events);
 		focused = GetFocused(scene);
 
-		// UI keys only while something is focused on a recently shown canvas, or a capturing canvas is shown. The top
-		// capturing canvas is modal: a focus on another canvas behind it takes no keys.
+		// The top capturing canvas is modal: a focus on another canvas behind it takes no keys.
 		const Entity capturing = FindTopCapturingCanvas(scene);
 		bool focusUsable = (bool)focused && m_ShownCanvases.count(GetCanvasID(focused)) != 0;
 		if (focusUsable && (bool)capturing && GetCanvasID(focused) != (uint64_t)capturing.GetUUID())

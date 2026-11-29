@@ -9,10 +9,9 @@
 #include <unordered_map>
 #include <vector>
 
-// Internal to the terrain's meshing (TerrainMesher, TerrainDecor): how triangles are collected.
 namespace Hydro
 {
-	// Triangles per sub-mesh slot, flat shaded, joined into one MeshData at the end with the slots in order.
+	// Flat shaded; joined into one MeshData at the end with the slots in order.
 	struct TerrainMeshBuilder
 	{
 		std::map<uint32_t, std::vector<MeshVertex>> Slots;
@@ -51,7 +50,7 @@ namespace Hydro
 			Triangle(slot, p0, p2, p3, uv0, uv2, uv3, shading);
 		}
 
-		// A box standing on `base` (sunk 1 cm), its length along `axis` turned by `yaw`; UVs in metres (x + z, -(y + z)).
+		// Sunk 1 cm; UVs in metres (x + z, -(y + z)).
 		void Box(uint32_t slot, const glm::vec3& base, const glm::vec2& axis, float yaw, float width, float depth, float height)
 		{
 			const float c = std::cos(yaw);
@@ -107,7 +106,7 @@ namespace Hydro
 		}
 	};
 
-	// Positions only, welded, for the collision mesh: shared edges share vertices so characters don't catch on them.
+	// Welded: shared edges share vertices so characters don't catch on them.
 	struct TerrainCollisionBuilder
 	{
 		std::vector<glm::vec3>& Positions;

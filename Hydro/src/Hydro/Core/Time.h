@@ -7,9 +7,9 @@ namespace Hydro
 	// The CPU phases of one frame, in the order Application::Run executes them.
 	enum class FramePhase : uint8_t
 	{
-		Events = 0,      // window/OS event polling
-		ImGui,           // building the UI (layers' OnImGuiRender)
-		Update,          // game/scene logic (layers' OnUpdate)
+		Events = 0,
+		ImGui,
+		Update,
 		Wait,            // frame fence wait + swapchain acquire: waiting for the GPU or the display (reported by the Renderer)
 		Render,          // the renderer's own CPU work: recording the frame, freeing finished resources (reported by the Renderer)
 		Present,         // queue submit + present; some drivers wait for vsync here (reported by the Renderer)
@@ -17,21 +17,19 @@ namespace Hydro
 		Count
 	};
 
-	// CPU time spent in each phase of a frame, in milliseconds.
+	// Milliseconds.
 	struct FrameTimings
 	{
 		std::array<float, (size_t)FramePhase::Count> PhaseMs{};
 
 		float FrameMs = 0.0f;       // whole loop iteration (BeginFrame -> EndFrame)
 		float DeltaMs = 0.0f;       // start of the previous frame -> start of this one, unclamped
-		uint64_t FrameCount = 0;    // frames completed since Time::Init
-		double UptimeSeconds = 0.0; // since Time::Init
+		uint64_t FrameCount = 0;
+		double UptimeSeconds = 0.0;
 
 		float GetPhaseMs(FramePhase phase) const { return PhaseMs[(size_t)phase]; }
 	};
 
-	// Time subsystem: the frame clock (delta time, frame count, uptime) and per-phase CPU timings. Application
-	// drives BeginFrame / EndFrame once per loop iteration.
 	class Time
 	{
 	public:
@@ -41,11 +39,9 @@ namespace Hydro
 		static void Init();
 		static void Shutdown();
 
-		// Application::Run only.
 		static void BeginFrame();
 		static void EndFrame();
 
-		// Everything between BeginPhase and EndPhase is charged to that phase of the current frame.
 		static void BeginPhase(FramePhase phase);
 		static void EndPhase(FramePhase phase);
 		// For phases measured elsewhere (the Renderer times its own recording and present).

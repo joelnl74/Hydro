@@ -8,8 +8,7 @@
 
 namespace Hydro
 {
-	// The "Editor Settings" window: how the editor looks and behaves. Changes apply at once; Save and Revert go
-	// through OnSave and OnRevert, so the window never touches files itself.
+	// Save and Revert go through OnSave and OnRevert, so the window never touches files itself.
 	class EditorSettingsWindow
 	{
 	public:

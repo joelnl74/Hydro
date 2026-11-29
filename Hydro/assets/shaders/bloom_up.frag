@@ -4,8 +4,7 @@
 
 #include "bloom_common.glsl"
 
-// Bloom, up the chain (plan P2): a smaller level, read with a 3 x 3 tent filter (params.z = its radius in that
-// level's texels: larger spreads the glow further), added onto the level above it (the pipeline blends additively).
+// params.z = tent radius in the smaller level's texels; the pipeline blends additively.
 
 layout(location = 0) in vec2 fragUV;
 

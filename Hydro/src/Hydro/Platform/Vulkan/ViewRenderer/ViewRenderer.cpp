@@ -25,7 +25,7 @@ namespace Hydro
 
 	struct ViewRendererData
 	{
-		std::vector<RenderViewData*> Views;       // every RenderView that exists
+		std::vector<RenderViewData*> Views;
 		std::vector<RenderViewData*> QueuedViews; // begun this frame, in BeginScene order
 
 		Statistics Stats;
@@ -34,8 +34,7 @@ namespace Hydro
 
 	static ViewRendererData* s_Data = nullptr;
 
-	// The Editor view's entity-ID attachment (R32_SINT, cleared to -1): an entity's sprites and meshes write their ID
-	// wherever they draw a pixel, for click-to-select.
+	// R32_SINT, cleared to -1.
 	class EntityIDFeature : public RenderFeature
 	{
 	public:
@@ -56,8 +55,7 @@ namespace Hydro
 		}
 	};
 
-	// One DEPTH32F attachment, cleared when the view's pass begins and kept through every later stage, so meshes,
-	// cut-out sprites, decals and translucent quads test against each other.
+	// Cleared when the view's pass begins and kept through every later stage.
 	class SharedDepthFeature : public RenderFeature
 	{
 	public:
@@ -78,8 +76,7 @@ namespace Hydro
 		}
 	};
 
-	// No passes of its own: the view's set 0 carries its lights every frame and the sprite and mesh passes use their
-	// lit shaders.
+	// No passes of its own: set 0 carries the lights and the sprite and mesh passes use their lit shaders.
 	class ForwardLightingFeature : public RenderFeature
 	{
 	public:
@@ -97,7 +94,7 @@ namespace Hydro
 		void Setup(RenderGraphBuilder&) override {}
 	};
 
-	// In the order their passes run within a stage. `editorView`: the Editor window's view.
+	// In the order their passes run within a stage.
 	static std::vector<Scope<RenderFeature>> CreateRenderFeatures(const RenderFeatureSettings& settings, bool editorView)
 	{
 		std::vector<Scope<RenderFeature>> features;
@@ -173,8 +170,7 @@ namespace Hydro
 		HY_CORE_ASSERT(s_Data == nullptr, "ViewRenderer::Init called twice");
 		s_Data = new ViewRendererData();
 
-		// In dependency order: view descriptor sets need the white texture and the empty shadow map, the light pipelines
-		// the cache's set 0 layout.
+		// Dependency order: view descriptor sets need the white texture and the empty shadow map, the light pipelines the cache's layout.
 		QuadBatcher::Init();
 		ShadowMapPass::Init();
 		ViewPipelineCache::Init();
@@ -238,8 +234,7 @@ namespace Hydro
 	{
 		ViewPipelineCache::ApplySettings();
 
-		// Renderer::RenderFrame waited on this frame's fence: the GPU is done with every view's buffers, descriptor sets,
-		// copies and timestamps for `frame`, so they can be read and overwritten.
+		// The frame's fence has signalled: everything this frame index used can be read and overwritten.
 		const uint32_t frame = Renderer::GetRenderFrame();
 		UpdateImGuiTextures(frame);
 		ViewCapture::Resolve(s_Data->Views, frame);
@@ -317,8 +312,7 @@ namespace Hydro
 		const RenderTargetBeginInfo clear = RenderTargetBeginInfo::Clear(Renderer::GetSettings().ClearColor);
 		if (view.SceneColor != nullptr && view.Graph->HasPass(TonemapPass::PassName))
 		{
-			// HDR: the scene pass draws into the scene colour with the view's depth and IDs, PostProcess runs outside any
-			// pass, then the output pass loads depth and IDs again for the tonemap, the overlay and the debug lines.
+			// HDR: PostProcess runs outside any pass, then the output pass loads depth and IDs again for the tonemap and overlays.
 			view.PassColorTarget = view.SceneColor.get();
 			view.Target->Begin(commandBuffer, frame, clear, view.SceneColor.get());
 			for (uint8_t stage = (uint8_t)RenderStage::Opaque; stage <= (uint8_t)RenderStage::AfterLighting; stage++)
@@ -343,8 +337,7 @@ namespace Hydro
 		}
 		else
 		{
-			// One rendering pass, so the target is cleared exactly once. End moves the image to SHADER_READ_ONLY_OPTIMAL
-			// for ImGui, which samples it later in this command buffer.
+			// One rendering pass, so the target is cleared exactly once. End leaves the image readable for ImGui.
 			view.Target->Begin(commandBuffer, frame, clear);
 			for (uint8_t stage = (uint8_t)RenderStage::Opaque; stage < (uint8_t)RenderStage::Count; stage++)
 			{
@@ -406,12 +399,11 @@ namespace Hydro
 		context.EditorView = view.EditorView;
 		view.Graph = CreateScope<RenderGraph>(CreateRenderFeatures(view.Features, view.EditorView), context, view.DebugName);
 
-		// The scene colour is made or dropped with the HDR feature (old images through the deletion queue).
 		const ImageFormat sceneColorFormat = view.Graph->GetSceneColorFormat();
 		if (sceneColorFormat == ImageFormat::None)
 		{
 			view.SceneColor.reset();
-			view.BloomLevels.clear(); // no HDR, no bloom: free the chain too (#157)
+			view.BloomLevels.clear(); // no HDR, no bloom: free the chain too
 		}
 		if (view.Graph->HasPass(DepthOfFieldPass::PassName) == false)
 		{
@@ -463,8 +455,7 @@ namespace Hydro
 		// A click made on the old size points at another pixel now.
 		view.PickGeneration++;
 
-		// Each frame index's ImGui handle still points at that index's old image, which the frame in flight may be drawing
-		// with: it is rewritten when that index is recorded next (this frame's now), so no sets leak from ImGui's pool.
+		// A frame in flight may still draw with the old image: each index's ImGui handle is rewritten when that index is recorded next.
 		for (uint32_t i = 0; i < MAX_FRAMES_IN_FLIGHT; i++)
 		{
 			view.ImGuiTexturesOutdated[i] = true;

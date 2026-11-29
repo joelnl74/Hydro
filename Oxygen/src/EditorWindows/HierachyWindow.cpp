@@ -11,7 +11,6 @@
 
 namespace Hydro
 {
-	// Drag-and-drop payload of a hierarchy row: the dragged entt::entity.
 	static const char* s_EntityPayloadType = "HYDRO_HIERARCHY_ENTITY";
 
 	HierachyWindow::HierachyWindow()
@@ -125,8 +124,7 @@ namespace Hydro
 					}
 				}
 
-				// Drag a row onto the upper half of another row to put it before that row, onto the
-				// lower half to put it after.
+				// Upper half of a row: before it; lower half: after it.
 				if (ImGui::BeginDragDropSource())
 				{
 					ImGui::SetDragDropPayload(s_EntityPayloadType, &entityHandle, sizeof(entt::entity));

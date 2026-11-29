@@ -9,24 +9,22 @@
 
 namespace Hydro
 {
-	// A .hyprefab file in memory, ready to instantiate without touching the disk; the AssetManager shares it and
-	// reloads it when its file changes. Immutable after loading.
+	// Immutable after loading; instantiating never touches the disk.
 	class Prefab : public Asset
 	{
 	public:
 		Prefab(const Prefab&) = delete;
 		Prefab& operator=(const Prefab&) = delete;
 
-		// Reads a .hyprefab into a new, unshared Prefab; null (logged) on failure. The asset loader uses it.
+		// Null (logged) on failure.
 		static Ref<Prefab> LoadUncached(const std::filesystem::path& path);
 
 		static AssetType GetStaticType() { return AssetType::Prefab; }
 		AssetType GetType() const override { return GetStaticType(); }
 
-		// The name it was saved with (the root entity's tag).
+		// The root entity's tag.
 		const std::string& GetName() const { return m_Name; }
-		// The saved entities as EntitySerializer::Serialize wrote them, root first, depth-first. One entry for a prefab
-		// without children.
+		// As EntitySerializer::Serialize wrote them, root first, depth-first.
 		const std::vector<YAML::Node>& GetEntityNodes() const { return m_Entities; }
 
 	private:

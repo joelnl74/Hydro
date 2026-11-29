@@ -20,7 +20,7 @@
 
 namespace Hydro
 {
-	// The registered scene that comes first by path, or 0 when the project has none (or only missing ones).
+	// 0 when the project has none (or only missing ones).
 	static AssetHandle FindFirstScene()
 	{
 		AssetHandle first = 0;
@@ -124,8 +124,7 @@ namespace Hydro
 		m_Launch.OnOpenScene = [this](const std::filesystem::path& path) { OpenScene(path); };
 		m_Launch.OnPlay = [this]() { PlayScene(); };
 
-		// The ImGui layer is attached before the client's layers, so its context exists and the editor's style
-		// replaces the engine's default.
+		// The ImGui layer is attached before the client's layers, so the editor's style replaces the engine's default.
 		LoadEditorSettings();
 		RestoreOpenWindows();
 		m_EditorViewport.GetCamera().SetProjectionType(m_Context.Settings.CameraStartsIn2D ? ProjectionType::Orthographic
@@ -381,8 +380,7 @@ namespace Hydro
 		m_SceneRenderer->SetScene(m_Context.ActiveScene);
 		m_EditorViewport.OnSceneChanged(); // a click on the old scene picks nothing in this one
 
-		// Back to the editor scene's entity with the same UUID; cleared if it only existed while playing
-		// (made or destroyed by a script).
+		// Cleared if it only existed while playing.
 		SelectSameEntity(selectedBefore, *m_Context.ActiveScene);
 
 		// Destroying the copy runs its scripts' OnDestroy; scenes pushed on top of it go with it, the top one first.
@@ -526,8 +524,7 @@ namespace Hydro
 			return;
 		}
 
-		// The start scene was deleted (#160): open the project's first scene instead of keeping the previous project's.
-		// The project file is left as it is.
+		// The start scene was deleted: open the project's first scene instead; the project file is left as it is.
 		const AssetHandle fallback = FindFirstScene();
 		if ((uint64_t)fallback == 0)
 		{
@@ -579,8 +576,6 @@ namespace Hydro
 		}
 	}
 
-	// The AssetManager reloads the texture into the same handle, the animation sets built on it are read again,
-	// and sprites keep showing the same sprite by name.
 	void EditorLayer::OnTextureReimported(const std::filesystem::path& imagePath)
 	{
 		const AssetHandle handle = AssetManager::FindHandle(imagePath);
@@ -635,7 +630,6 @@ namespace Hydro
 		}
 	}
 
-	// Every animator on the set keeps its clip when it still exists (by name), and starts over otherwise.
 	void EditorLayer::OnAnimationSetSaved(const std::filesystem::path& path)
 	{
 		const AssetHandle handle = AssetManager::FindHandle(path);
@@ -944,8 +938,7 @@ namespace Hydro
 
 	void EditorLayer::SaveScene()
 	{
-		// A new scene's first save goes to Assets/Scenes/<SceneName>.hyscene, numbered ("Untitled 2") so it never
-		// overwrites another scene.
+		// Numbered ("Untitled 2") so it never overwrites another scene.
 		if (m_Context.EditorScenePath.empty())
 		{
 			const std::filesystem::path directory = EditorPaths::GetScenesDirectory();
@@ -1009,8 +1002,7 @@ namespace Hydro
 
 	void EditorLayer::OnPathRenamed(const std::filesystem::path& from, const std::filesystem::path& to)
 	{
-		// The open and last scenes are remembered by path, so they follow a rename here. Assets referenced by handle
-		// follow on their own.
+		// Remembered by path, so they follow a rename here. Assets referenced by handle follow on their own.
 		if (PathFollower::Follow(m_Context.EditorScenePath, from, to))
 		{
 			m_Context.EditorScene->SetName(m_Context.EditorScenePath.stem().string());

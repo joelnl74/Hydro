@@ -15,8 +15,7 @@
 
 namespace Hydro
 {
-	// The canvas the entity is drawn on: the nearest ancestor with a UICanvasComponent, the entity included.
-	// `nested` is set when that canvas is inside another one, which isn't supported.
+	// `nested`: that canvas is inside another one, which isn't supported.
 	static Entity FindUICanvas(Entity entity, bool& nested)
 	{
 		nested = false;
@@ -37,7 +36,6 @@ namespace Hydro
 		return canvas;
 	}
 
-	// One axis of the anchor presets: Unity's left / centre / right / stretch (min, max).
 	struct UIAnchorPreset
 	{
 		const char* Name;
@@ -50,7 +48,7 @@ namespace Hydro
 	static const UIAnchorPreset s_VerticalAnchors[4] = { { "Top", 1.0f, 1.0f }, { "Middle", 0.5f, 0.5f }, { "Bottom", 0.0f, 0.0f },
 		{ "Stretch", 0.0f, 1.0f } };
 
-	// The preset an axis matches, or -1 (custom anchors).
+	// -1: custom anchors.
 	static int FindAnchorPreset(const UIAnchorPreset (&presets)[4], float min, float max)
 	{
 		for (int i = 0; i < 4; i++)
@@ -63,8 +61,7 @@ namespace Hydro
 		return -1;
 	}
 
-	// One axis of a preset onto the rect. A stretched axis fills the parent. With `setPivot` (Alt) the pivot goes to
-	// the anchors too and the element moves onto them.
+	// With `setPivot` (Alt) the pivot goes to the anchors too and the element moves onto them.
 	static void ApplyAnchorPreset(UIRectComponent& rect, int axis, const UIAnchorPreset& preset, bool setPivot)
 	{
 		rect.AnchorMin[axis] = preset.Min;
@@ -82,7 +79,6 @@ namespace Hydro
 		}
 	}
 
-	// A button showing the rect's anchors that opens the 4 x 4 grid of presets. Hold Alt to set the pivot as well.
 	static void DrawAnchorPresets(UIRectComponent& rect)
 	{
 		const int horizontal = FindAnchorPreset(s_HorizontalAnchors, rect.AnchorMin.x, rect.AnchorMax.x);
@@ -143,7 +139,6 @@ namespace Hydro
 		}
 	}
 
-	// A button's explicit neighbour: one of the other buttons on the same canvas, by name; (none) clears it.
 	static void DrawButtonReferenceField(const char* id, Entity entity, UUID& reference)
 	{
 		Scene& scene = *entity.GetScene();

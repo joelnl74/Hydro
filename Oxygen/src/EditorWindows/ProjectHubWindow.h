@@ -8,16 +8,12 @@
 
 namespace Hydro
 {
-	// The project hub: recent projects grouped by whether this Oxygen's game can edit them, New Project and Open. Fills
-	// the window when no project is open (File > Project Hub over one); EditorLayer creates and opens through the callbacks.
 	class ProjectHubWindow
 	{
 	public:
 		std::function<void(const std::filesystem::path&)> OnOpenProject;
-		// Name and the folder the project's own folder is made in.
 		std::function<void(const std::string&, const std::filesystem::path&)> OnNewProject;
 		std::function<void()> OnBrowseProject;
-		// A recent entry was removed or relocated: the list is to be saved.
 		std::function<void()> OnRecentChanged;
 
 		// projectOpen: there is a project to go back to (the hub can be closed).

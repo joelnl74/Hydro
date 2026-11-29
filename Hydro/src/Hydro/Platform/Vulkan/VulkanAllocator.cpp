@@ -131,8 +131,7 @@ namespace Hydro {
 		s_Data = new VulkanAllocatorData();
 
 		VmaAllocatorCreateInfo allocatorInfo = {};
-		// Stays 1.2 on the 1.3 device: the vendored VMA asserts on anything above 1.2, and it only picks which memory
-		// functions VMA loads (the same ones).
+		// Stays 1.2 on the 1.3 device: the vendored VMA asserts above 1.2, and it only picks which memory functions VMA loads.
 		allocatorInfo.vulkanApiVersion = VK_API_VERSION_1_2;
 		allocatorInfo.physicalDevice = device.GetPhysicalDevice().GetVulkanPhysicalDevice();
 		allocatorInfo.device = device.GetDevice();

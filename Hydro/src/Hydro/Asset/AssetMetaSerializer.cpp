@@ -11,7 +11,7 @@
 
 namespace Hydro
 {
-	// True for lines that come before a YAML file's first key: blank lines, comments, "---" and "%" directives.
+	// Blank lines, comments, "---" and "%" directives.
 	static bool IsPreambleLine(const std::string& line)
 	{
 		size_t first = line.find_first_not_of(" \t\r");
@@ -23,7 +23,6 @@ namespace Hydro
 		return line[first] == '#' || line[first] == '%' || line.compare(0, 3, "---") == 0;
 	}
 
-	// "Handle: 123" -> 123; 0 when `line` is not a handle line.
 	static AssetHandle ParseHandleLine(const std::string& line)
 	{
 		const std::string prefix = std::string(AssetMetaSerializer::HandleKey) + ":";
@@ -148,7 +147,6 @@ namespace Hydro
 			const std::string newline = contents.find("\r\n") != std::string::npos ? "\r\n" : "\n";
 			const std::string handleLine = std::string(HandleKey) + ": " + std::to_string((uint64_t)handle);
 
-			// Find the first key line: replace it if it is the handle, otherwise put the handle above it.
 			size_t position = 0;
 			while (position < contents.size())
 			{

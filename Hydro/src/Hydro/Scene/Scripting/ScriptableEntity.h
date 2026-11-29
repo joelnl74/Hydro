@@ -28,8 +28,7 @@ namespace Hydro
 
 		virtual ~ScriptableEntity() = default;
 
-		// This entity's components and scripts (a script type finds its running script of that class). For another
-		// entity, call `other.GetComponent<T>()`.
+		// For another entity, call `other.GetComponent<T>()`.
 		template<typename T>
 		T& GetComponent()
 		{
@@ -53,14 +52,13 @@ namespace Hydro
 			return m_Entity;
 		}
 
-		// The world position, whatever the parents (TransformComponent::Translation is relative to the parent). For
-		// another entity: Scene::GetWorldPosition / SetWorldPosition.
+		// Whatever the parents (TransformComponent::Translation is relative to the parent).
 		glm::vec3 GetWorldPosition()
 		{
 			return m_Entity.GetScene()->GetWorldPosition(m_Entity);
 		}
 
-		// Only the local Translation changes. False, moving nothing, without a TransformComponent.
+		// Only the local Translation changes. False without a TransformComponent.
 		bool SetWorldPosition(const glm::vec3& position)
 		{
 			return m_Entity.GetScene()->SetWorldPosition(m_Entity, position);
@@ -76,12 +74,10 @@ namespace Hydro
 		virtual void OnTriggerEnter([[maybe_unused]] Entity other) {}
 		virtual void OnTriggerExit([[maybe_unused]] Entity other) {}
 
-		// A UI event (Submit, Cancel, FocusEnter, FocusExit) for this entity or a UI element below it. Return true to stop
-		// it here, false to pass it to the parent's scripts. Runs at stage 0, before OnUpdate.
+		// Return true to stop it here, false to pass it to the parent's scripts. Runs at stage 0, before OnUpdate.
 		virtual bool OnUIEvent([[maybe_unused]] const UIEvent& event) { return false; }
 
-		// Editor-view lines and text, also outside Play (Gizmos.h). Outside Play it runs on a fresh instance with saved
-		// properties and no OnCreate, so draw from properties and the scene. The generator registers overriders.
+		// Outside Play it runs on a fresh instance with saved properties and no OnCreate: draw from properties and the scene.
 		virtual void OnDrawGizmos([[maybe_unused]] Gizmos& gizmos) {}
 
 	private:
@@ -102,11 +98,10 @@ namespace Hydro
 
 			std::unique_ptr<ScriptableEntity> Instance;
 
-			// This binding's property values (MoveSpeed = 8, Health = 250); they exist even when Instance is null.
+			// They exist even when Instance is null.
 			ScriptPropertyMap Properties;
 
-			// Saved values no property reads (unregistered script, renamed or removed property), as YAML text by key. Kept
-			// so saving doesn't lose them (#143); ScriptSerializer fills them.
+			// Saved values no property reads, as YAML text by key; kept so saving doesn't lose them.
 			std::map<std::string, std::string> KeptProperties;
 
 			bool PendingRemove = false;
@@ -114,8 +109,7 @@ namespace Hydro
 
 		std::vector<Script> Scripts;
 
-		// Binds a script. An entity holds one script per class (different classes sharing a base are fine); binding a
-		// class it already has is refused with a warning.
+		// One script per class per entity; binding a class it already has is refused with a warning.
 		template<typename T>
 		NativeScriptComponent& Bind()
 		{
@@ -193,7 +187,6 @@ namespace Hydro
 			return *this;
 		}
 
-		// A binding of the script registered (or saved) under this current name, not being removed.
 		bool Has(const std::string& name) const
 		{
 			for (const Script& script : Scripts)
@@ -207,8 +200,6 @@ namespace Hydro
 			return false;
 		}
 	};
-
-	// ---- ScriptLookup (declared in Entity.h) -------------------------------------------------------------------
 
 	template<typename T>
 	std::vector<T*> ScriptLookup::FindAll(const Entity& entity)

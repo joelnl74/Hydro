@@ -19,7 +19,6 @@
 
 namespace Hydro
 {
-	// The cache's key: the attachment layout (colour formats in order, depth format) plus what the pipeline does with it.
 	struct ViewPipelineKey
 	{
 		ViewPipelineKind Kind = ViewPipelineKind::Sprite;
@@ -37,7 +36,7 @@ namespace Hydro
 
 	struct ViewPipelineCacheData
 	{
-		// Alpha-blended quads into the plain view layout (one sRGB colour attachment); every quad kind starts from it.
+		// Every quad kind starts from it.
 		Scope<VulkanPipeline> QuadPipeline;
 		// A null entry failed to build (logged once) and is retried after the next shader change.
 		std::map<ViewPipelineKey, Scope<VulkanPipeline>> Pipelines;
@@ -86,8 +85,7 @@ namespace Hydro
 		}
 	}
 
-	// Starts from the pipeline built at Init for that kind of draw, so shaders, vertex layout, descriptor sets and the
-	// wireframe setting carry over. Throws when a shader doesn't compile.
+	// Starts from the Init pipeline for that kind, so shaders, layouts and wireframe carry over. Throws on a shader error.
 	static Scope<VulkanPipeline> Build(const ViewPipelineKey& key)
 	{
 		const bool hasDepth = key.DepthFormat != ImageFormat::None;
@@ -245,8 +243,6 @@ namespace Hydro
 		// Required: throws when it doesn't compile. Every other shader is optional.
 		VulkanShaderLibrary::Load(SpriteShaderName, "shaders/vertex.vert", "shaders/fragment.frag");
 
-		// The tonemap's five inputs (scene colour, bloom, the depth of field's circle of confusion, blur and half-size
-		// colour), a bloom step's source and a depth of field step's two sources.
 		std::vector<VkDescriptorSetLayoutBinding> bindings(5);
 		for (uint32_t i = 0; i < 5; i++)
 		{

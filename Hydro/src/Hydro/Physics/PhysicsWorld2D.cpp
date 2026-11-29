@@ -33,8 +33,7 @@ namespace Hydro
 		return radians;
 	}
 
-	// An entity's 2D world pose now: a root's TransformComponent, a child's Scene::GetWorldTransform (the
-	// WorldTransformComponent is from the last transforms stage, after physics).
+	// A child's pose comes from Scene::GetWorldTransform: its WorldTransformComponent is from before physics.
 	struct Pose2D
 	{
 		glm::vec2 Position{ 0.0f };
@@ -93,7 +92,7 @@ namespace Hydro
 		worldDef.gravity = { 0.0f, Gravity };
 		m_Data->World = b2CreateWorld(&worldDef);
 
-		// The entities that exist when the game starts, in scene order. Later ones get bodies in Step.
+		// Entities created later get bodies in Step.
 		for (entt::entity handle : scene.GetEntityOrder())
 		{
 			CreateBody(handle);
@@ -141,7 +140,6 @@ namespace Hydro
 		}
 		bodyDef.position = { pose.Position.x, pose.Position.y };
 		bodyDef.rotation = b2MakeRot(pose.Angle);
-		// For the collision callbacks: the entity this body belongs to.
 		bodyDef.userData = reinterpret_cast<void*>(static_cast<std::uintptr_t>(static_cast<uint32_t>(handle)));
 
 		const b2BodyId body = b2CreateBody(m_Data->World, &bodyDef);
@@ -158,7 +156,6 @@ namespace Hydro
 
 	void PhysicsWorld2D::CreateNewBodies()
 	{
-		// Entities that got a Rigidbody2D or a collider after the world was built.
 		entt::registry& registry = m_Scene->m_Registry;
 		for (entt::entity handle : registry.view<Rigidbody2DComponent>())
 		{
@@ -196,7 +193,6 @@ namespace Hydro
 
 		m_Events.clear();
 
-		// Bodies for entities that appeared since the last update.
 		CreateNewBodies();
 
 		const float fixed = context.FixedDeltaTime;
@@ -221,7 +217,7 @@ namespace Hydro
 		entt::registry& registry = m_Scene->m_Registry;
 		const float span = fixed * static_cast<float>(steps);
 
-		// Kinematic bodies: carry them to where the game put their transform during these steps.
+		// Kinematic bodies follow their entity's transform.
 		for (const Data::Body& body : m_Data->Bodies)
 		{
 			if (body.Type != b2_kinematicBody || registry.valid(body.Handle) == false
@@ -245,7 +241,7 @@ namespace Hydro
 			CollectEvents();
 		}
 
-		// Dynamic bodies: the simulation's result becomes the entity's transform (a sleeping body hasn't moved).
+		// Dynamic bodies write the simulation's result to the transform (a sleeping body hasn't moved).
 		for (const Data::Body& body : m_Data->Bodies)
 		{
 			if (body.Type != b2_dynamicBody || registry.valid(body.Handle) == false
@@ -269,8 +265,7 @@ namespace Hydro
 				continue;
 			}
 
-			// A child: turn its world transform about Z to the body's angle and move it to the body's position
-			// (keeping its height and its scale); the local transform that gives that is written back.
+			// A child: the local transform that puts it at the body's pose, keeping its height and scale.
 			const Entity entity{ body.Handle, m_Scene };
 			glm::mat4 world = m_Scene->GetWorldTransform(entity);
 			glm::vec3 translation;
@@ -287,7 +282,6 @@ namespace Hydro
 		}
 	}
 
-	// The entity a shape belongs to (its body's user data, set when the body was made).
 	static bool GetShapeEntity(b2ShapeId shape, entt::entity& handle)
 	{
 		// An end event can refer to a shape that was destroyed since.

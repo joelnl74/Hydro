@@ -16,7 +16,6 @@ namespace Hydro
 	template<typename>
 	inline constexpr bool ScriptAlwaysFalse = false;
 
-	// The ScriptPropertyType of a C++ field type, checked at compile time.
 	template<typename Field>
 	constexpr ScriptPropertyType GetScriptPropertyType()
 	{
@@ -75,7 +74,6 @@ namespace Hydro
 		}
 	}
 
-	// The UUID an EntityRef or ComponentRef<T> field refers to.
 	template<typename Field>
 	UUID ReferenceIdOf(const Field& field)
 	{
@@ -89,8 +87,7 @@ namespace Hydro
 		}
 	}
 
-	// What ScriptRegistry::Register<T> returns. Each .Property(...) adds a field; the modifiers after it (.Range,
-	// .Tooltip, .Color, ...) change the property added last.
+	// The modifiers after .Property(...) change the property added last.
 	template<typename T>
 	class ScriptRegistration
 	{
@@ -113,7 +110,6 @@ namespace Hydro
 				member);
 		}
 
-		// Generated reflection (and manual registration with a label).
 		template<typename Field>
 		ScriptRegistration& Property(
 			const std::string& name,
@@ -170,7 +166,7 @@ namespace Hydro
 			}
 			else if constexpr (GetScriptPropertyType<Field>() == ScriptPropertyType::Data)
 			{
-				// Lists, enums and structs: an owned copy of the C++ value; EntityRefs inside get the script's scene when applied.
+				// An owned copy of the C++ value; EntityRefs inside get the script's scene when applied.
 				property.DefaultValue = ScriptDataValue::Make(m_DefaultInstance.*member);
 
 				property.Apply =
@@ -240,7 +236,7 @@ namespace Hydro
 			return *this;
 		}
 
-		// Int, Float and vector components are clamped to [min, max] when the field is left.
+		// Clamped to [min, max] when the field is left.
 		ScriptRegistration& Range(float min, float max)
 		{
 			ScriptProperty& property = Last();
@@ -267,7 +263,6 @@ namespace Hydro
 			return *this;
 		}
 
-		// A Vec3 / Vec4 edited with a colour picker.
 		ScriptRegistration& Color()
 		{
 			ScriptProperty& property = Last();
@@ -278,7 +273,6 @@ namespace Hydro
 			return *this;
 		}
 
-		// Which assets an AssetHandle property's picker lists.
 		ScriptRegistration& AssetFilter(AssetType type)
 		{
 			ScriptProperty& property = Last();
@@ -288,8 +282,6 @@ namespace Hydro
 			return *this;
 		}
 
-		// The HY_DATA type a definition / table property holds (with AssetFilter(Definition / DataTable)), or a
-		// DataRowRef property's row type.
 		ScriptRegistration& DataTypeFilter(const std::string& typeName)
 		{
 			ScriptProperty& property = Last();
@@ -312,7 +304,6 @@ namespace Hydro
 			return *this;
 		}
 
-		// An Asset, DataRowRef or reference property that must be set (HY_PROPERTY(Required)).
 		ScriptRegistration& Required()
 		{
 			ScriptProperty& property = Last();
@@ -323,7 +314,6 @@ namespace Hydro
 			return *this;
 		}
 
-		// A ComponentRef<T> property's T, by name, for the inspector (the generator passes the type as written).
 		ScriptRegistration& TargetType(const std::string& typeName)
 		{
 			ScriptProperty& property = Last();
@@ -332,14 +322,13 @@ namespace Hydro
 			return *this;
 		}
 
-		// The class overrides ScriptableEntity::OnDrawGizmos, so the Editor view collects what it draws.
 		ScriptRegistration& DrawsGizmos()
 		{
 			m_TypeInfo.DrawsGizmos = true;
 			return *this;
 		}
 
-		// A key scenes may still have saved this property under (HY_PROPERTY(FormerName("..."))). Call once per name.
+		// Call once per name.
 		ScriptRegistration& FormerName(const std::string& name)
 		{
 			Last().FormerNames.push_back(name);
@@ -355,7 +344,7 @@ namespace Hydro
 
 		ScriptTypeInfo& m_TypeInfo;
 
-		// Where the defaults come from: the field initialisers of a default-constructed script.
+		// The defaults come from the field initialisers of a default-constructed script.
 		T m_DefaultInstance{};
 	};
 }

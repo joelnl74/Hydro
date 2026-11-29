@@ -6,7 +6,7 @@
 
 namespace Hydro
 {
-	// UUID -> index in `nodes`. The first entry keeps a UUID if two share one (a scene never lets that happen).
+	// The first entry keeps a UUID if two share one.
 	static std::unordered_map<UUID, size_t> MakeIndexMap(const std::vector<SceneHierarchy::Node>& nodes)
 	{
 		std::unordered_map<UUID, size_t> indices;
@@ -162,8 +162,7 @@ namespace Hydro
 			}
 		}
 
-		// 2. Cycles: walk up from every entry; returning to an entry of the same walk is a cycle, whose first-listed
-		// member becomes a root. Entries known to reach a root aren't walked twice.
+		// Cycles: walking up from an entry and returning to one of the same walk; its first-listed member becomes a root.
 		std::vector<uint8_t> reachesRoot(count, 0);
 		std::vector<uint8_t> onPath(count, 0);
 		std::vector<size_t> path;

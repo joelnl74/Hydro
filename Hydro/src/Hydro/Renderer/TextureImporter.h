@@ -8,7 +8,6 @@
 
 namespace Hydro
 {
-	// An image file decoded and ready to upload: what Texture2D::Create needs. Plain data, no GPU.
 	struct ImportedTexture
 	{
 		ImageSpecification Specification;   // Width, Height, Format, Usage = Texture
@@ -16,14 +15,14 @@ namespace Hydro
 		TextureImportConfig Config;         // what the file's .hymeta (or the fallback) asked for, sliced when needed
 	};
 
-	// Decodes an image file into RGBA8 as its .hymeta says (colour key, slicing). No Vulkan, so it can run anywhere.
+	// No Vulkan, so it can run anywhere.
 	class TextureImporter
 	{
 	public:
-		// `fallback` is used when the file has no .hymeta. False (logged) when the image can't be read or decoded.
+		// `fallback` is used when the file has no .hymeta.
 		static bool Import(const std::filesystem::path& absolutePath, const TextureImportConfig& fallback, ImportedTexture& imported);
 
-		// The .hymeta's modification time (0 without one): part of a texture's version, so new settings reload it.
+		// 0 without one. Part of a texture's version, so new settings reload it.
 		static int64_t GetImportConfigVersion(const std::filesystem::path& absolutePath);
 	};
 }

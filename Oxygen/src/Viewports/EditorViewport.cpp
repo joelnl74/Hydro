@@ -348,8 +348,7 @@ namespace Hydro
 		m_Camera.Frame(glm::vec3(world[3]), extent);
 	}
 
-	// Each angle moved by whole turns to the one nearest `previous` (radians), so a rotation handed back as -90
-	// degrees stays 270 when it was 265.
+	// Whole turns nearest `previous` (radians), so a rotation handed back as -90 degrees stays 270 when it was 265.
 	static glm::vec3 NearestAngles(glm::vec3 angles, const glm::vec3& previous)
 	{
 		const float turn = glm::two_pi<float>();
@@ -402,8 +401,7 @@ namespace Hydro
 		const float snap[3] = { snapStep, snapStep, snapStep };
 		const bool snapping = ImGui::GetIO().KeyCtrl;
 
-		// The gizmo sits on the entity's world transform; the result goes back into the parent's space so the write-back
-		// below works on the local transform.
+		// The gizmo sits on the world transform; the result goes back into the parent's space for the local write-back.
 		Scene& scene = *selected.GetScene();
 		const glm::mat4 parentWorld = scene.GetWorldTransform(scene.GetParent(selected));
 		TransformComponent& transform = selected.GetComponent<TransformComponent>();
@@ -423,8 +421,7 @@ namespace Hydro
 		}
 		matrix = glm::inverse(parentWorld) * matrix;
 
-		// Only the dragged part is written back, so the others keep their exact values. Column i of the matrix is the
-		// rotation's axis i times Scale[i], signs included (a mirrored sprite stays mirrored).
+		// Only the dragged part is written back, so the others keep their exact values.
 		switch (m_GizmoOperation)
 		{
 		case GizmoOperation::Translate:

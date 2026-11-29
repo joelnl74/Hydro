@@ -101,7 +101,6 @@ namespace Hydro
 
 		Renderer2D::BeginScene(view, Camera(sceneCamera.GetProjection(m_Scene->GetViewportAspectRatio())), cameraTransform);
 		Renderer2D::SetPostProcess(m_Scene->GetActivePostProcess());
-		// The depth of field focuses at SceneCamera::FocusDistance when set, else on the ground focus.
 		// The fog keeps measuring from the ground (FogOrigin).
 		const glm::vec3 focus = sceneCamera.FocusDistance > 0.0f ? m_Camera.Position + m_Camera.Forward * sceneCamera.FocusDistance
 			: m_Camera.GetGroundFocus();
@@ -128,7 +127,6 @@ namespace Hydro
 		const glm::vec3 forward = -glm::normalize(glm::vec3(cameraTransform[2]));
 		const glm::vec3 position = glm::vec3(cameraTransform[3]);
 
-		// One screen pixel in metres where the camera looks (at its focus point for a perspective camera).
 		// Nearer and farther things still slide by fractions of a pixel (parallax).
 		float pixel = 0.0f;
 		if (camera.Projection == ProjectionType::Orthographic)
@@ -153,8 +151,7 @@ namespace Hydro
 			return;
 		}
 
-		// Round across and up the screen to whole pixels; along the view it is kept, so the camera doesn't zoom.
-		// The image then moves by whole pixels and every texel keeps its shape.
+		// Rounded across and up the screen only; along the view it is kept, so the camera doesn't zoom.
 		const float across = glm::dot(position, right);
 		const float upward = glm::dot(position, up);
 		const float snappedAcross = std::round(across / pixel) * pixel;
@@ -163,7 +160,6 @@ namespace Hydro
 		cameraTransform[3] = glm::vec4(snapped, 1.0f);
 	}
 
-	// A mesh slot's material asset when it is loaded, else its inline settings.
 	static MaterialData ResolveMaterial(const MeshMaterialSlot& slot)
 	{
 		if ((uint64_t)slot.Material != 0)
@@ -177,7 +173,7 @@ namespace Hydro
 		return slot.Inline;
 	}
 
-	// A slot the component doesn't have: a model's own material for it (the asset its import made), else white.
+	// A slot the component doesn't have: the model's own material for it, else white.
 	static MaterialData ResolveModelMaterial(const Mesh& mesh, uint32_t slot)
 	{
 		if (slot < mesh.GetMaterials().size())
@@ -271,8 +267,6 @@ namespace Hydro
 			material.EdgePixelNoise = settings.EdgePixelNoise;
 			material.Seed = settings.Seed;
 
-			// The parts' materials (TerrainMesher::GetPartKind): walls and their lip faces (20 % darker), fringes,
-			// cap stones, decor sprites (cut out).
 			auto loadedMaterial = [](AssetHandle handle)
 			{
 				const Ref<MaterialAsset> asset = (uint64_t)handle != 0 ? AssetManager::GetLoadedAsset<MaterialAsset>(handle) : nullptr;
@@ -379,7 +373,6 @@ namespace Hydro
 		SceneLighting lighting;
 		lighting.CameraPosition = m_Camera.Position;
 		// Measured from where the view meets the ground, so a top-down editor camera high above isn't fogged out.
-		// The depth of field measures from the same point (SetViewFocus).
 		lighting.FogOrigin = m_Camera.GetGroundFocus();
 
 		Entity sun = m_Scene->GetMainLight();
@@ -451,8 +444,7 @@ namespace Hydro
 		const bool forward = features.Lighting == LightingMode::Forward;
 		if (forward)
 		{
-			// Forward lighting has no light buffer to darken: blob shadows are soft dark decals on the ground
-			// under their owners (depth tested, drawn before the cut-out sprites).
+			// Forward lighting has no light buffer to darken: blob shadows are dark decals under their owners.
 			Renderer2D::SetSpriteDrawMode(SpriteDrawMode::Decal);
 		}
 

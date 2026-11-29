@@ -7,7 +7,6 @@
 
 namespace Hydro
 {
-	// Helpers shared by the stats panels so every tab looks the same.
 	class StatsUI
 	{
 	public:
@@ -25,7 +24,7 @@ namespace Hydro
 			return buffer;
 		}
 
-		// Two-column "label | value" table. Call ImGui::EndTable() when it returns true.
+		// Call ImGui::EndTable() when it returns true.
 		static bool BeginStatTable(const char* id)
 		{
 			if (ImGui::BeginTable(id, 2, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV) == false)
@@ -50,7 +49,7 @@ namespace Hydro
 			va_end(args);
 		}
 
-		// Row whose value is a progress bar (fraction 0..1) with text on it.
+		// `fraction` 0..1.
 		static void BarRow(const char* label, float fraction, const char* overlay)
 		{
 			ImGui::TableNextRow();

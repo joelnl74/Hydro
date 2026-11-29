@@ -16,7 +16,7 @@ namespace Hydro
 	static constexpr int64_t TagDecor = 7; // after terrain_mesher's tags 1..6
 	static constexpr uint32_t MaxDecorPerCell = 16;
 
-	// A sprite's size in metres at 32 pixels per metre (0 when it isn't loaded).
+	// At 32 pixels per metre (0 when it isn't loaded).
 	static glm::vec2 GetSpriteSize(AssetHandle sprite)
 	{
 		if ((uint64_t)sprite == 0)
@@ -46,8 +46,6 @@ namespace Hydro
 		return true;
 	}
 
-	// One instance of rule `ruleIndex` at `position` (z = the ground): sprite picked by `pick`, scaled by `size01`
-	// within the rule's range, mirrored or turned by `turn`.
 	static void AddInstance(const TerrainDecorRule& rule, uint32_t ruleIndex, const glm::vec3& position, float pick, float size01,
 		float turn, TerrainMeshBuilder& parts)
 	{
@@ -107,7 +105,6 @@ namespace Hydro
 		}
 	}
 
-	// Whether the top layer at `position` is `layer` and, for a border, another layer wins close by.
 	static bool LayerMatches(const Terrain& terrain, const TerrainDecorRule& rule, const glm::vec2& position)
 	{
 		if (TerrainAnalysis::GetTopLayerAt(terrain, position) != rule.Layer)

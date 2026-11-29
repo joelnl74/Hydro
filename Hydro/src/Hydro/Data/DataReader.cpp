@@ -13,8 +13,6 @@
 
 namespace Hydro
 {
-	// ---- Values ----------------------------------------------------------------------------------------
-
 	template<typename T>
 	static bool ReadScalar(const YAML::Node& node, T& result)
 	{
@@ -202,8 +200,7 @@ namespace Hydro
 				const DataListOps& list = *valueType.List;
 				list.Resize(value, node.size());
 
-				// An entry that can't be read makes the whole list unreadable (an entry can't be left out without
-				// shifting the rest); struct entries keep their own unreadable fields instead.
+				// One unreadable entry makes the whole list unreadable: it can't be left out without shifting the rest.
 				bool readable = true;
 				for (size_t i = 0; i < node.size(); i++)
 				{
@@ -284,8 +281,7 @@ namespace Hydro
 			const DataField* field = type.FindField(key);
 			if (field == nullptr)
 			{
-				// A former name: its value is the field's unless the record also has one under the field's name (or another
-				// former name), which then wins; this one is kept as an unknown key.
+				// A former name loses to a value under the field's current name; it is then kept as an unknown key.
 				field = type.FindFieldByFormerName(key);
 				if (field != nullptr && node[field->Name].IsDefined() == false && read.count(field) == 0)
 				{
@@ -328,8 +324,6 @@ namespace Hydro
 		}
 	}
 
-	// ---- The file around the records ------------------------------------------------------------------
-
 	static bool LoadRoot(const std::string& text, YAML::Node& root, DataReport& report)
 	{
 		try
@@ -360,7 +354,7 @@ namespace Hydro
 		return AssetHandle(value);
 	}
 
-	// Keys the format doesn't know, at the top of the file or in its section: reported, not kept.
+	// Reported, not kept.
 	static void ReportUnknownKeys(const YAML::Node& map, const std::vector<std::string>& known, const std::string& where,
 		DataReport& report)
 	{
@@ -400,7 +394,6 @@ namespace Hydro
 		}
 	}
 
-	// The data type a section names; nullptr (reported) when it is missing or unknown.
 	static const DataTypeInfo* ReadType(const YAML::Node& section, DataReport& report)
 	{
 		const YAML::Node node = section["Type"];
@@ -598,7 +591,7 @@ namespace Hydro
 	bool DataSerializer::ReadValue(const YAML::Node& node, const DataValueType& type, void* value, DataReport& report,
 		const std::string& path)
 	{
-		// A value outside a record: what can't be read is reported, not kept, and so are a struct's unknown keys.
+		// Outside a record, what can't be read is reported, not kept.
 		DataKeptValues kept;
 		DataReadContext context;
 		context.Report = &report;

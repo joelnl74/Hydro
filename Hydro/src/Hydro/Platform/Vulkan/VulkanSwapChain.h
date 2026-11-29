@@ -16,17 +16,15 @@ namespace Hydro
 		std::vector<VkPresentModeKHR> presentModes;
 	};
 
-	// Presentation only: the swapchain images, views and framebuffers, their render pass, acquire and present.
-	// Per-frame command buffers live in VulkanFrameContext, the surface in VulkanRendererContext.
 	class VulkanSwapChain
 	{
 	public:
 		// `device` must outlive the swapchain.
 		VulkanSwapChain(VulkanDevice& device, VkSurfaceKHR surface);
 
-		// Returns false when the surface is currently 0x0 (minimised); call Recreate later.
+		// False when the surface is 0x0 (minimised); call Recreate later.
 		bool Create(uint32_t width, uint32_t height, bool vsync);
-		// Rebuilds only what depends on the swapchain images. The caller must make sure the GPU is idle.
+		// The caller must make sure the GPU is idle.
 		bool Recreate(uint32_t width, uint32_t height);
 		void Shutdown();
 

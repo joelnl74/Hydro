@@ -10,20 +10,17 @@
 
 namespace Hydro
 {
-	// A GPU buffer on VMA. HostVisible buffers stay mapped (SetData writes through the mapping); GpuOnly buffers get
-	// their contents once, at creation, through a staging buffer. Freed through Renderer::SubmitResourceFree.
 	class VulkanBuffer
 	{
 	public:
-		// HostVisible: optional `data` is written at once. GpuOnly: `data` is required and the upload waits for the GPU,
-		// so create these at load time.
+		// GpuOnly: `data` is required and the upload waits for the GPU, so create these at load time.
 		explicit VulkanBuffer(const BufferSpecification& specification, const void* data = nullptr);
 		~VulkanBuffer();
 
 		VulkanBuffer(const VulkanBuffer&) = delete;
 		VulkanBuffer& operator=(const VulkanBuffer&) = delete;
 
-		// HostVisible only: copies and flushes. Write only data the GPU isn't reading (one buffer per frame in flight).
+		// HostVisible only. Write only data the GPU isn't reading (one buffer per frame in flight).
 		void SetData(const void* data, size_t size, size_t offset = 0);
 		// HostVisible only. Call Flush after writing through it.
 		void* GetMappedData() const { return m_Mapped; }

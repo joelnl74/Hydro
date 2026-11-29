@@ -9,7 +9,7 @@
 
 namespace Hydro
 {
-	// Box2D reports a broken precondition here. Returning 1 breaks into the debugger (0 would skip it).
+	// Returning 1 breaks into the debugger.
 	static int OnBox2DAssert(const char* condition, const char* fileName, int lineNumber)
 	{
 		HY_CORE_ERROR("Box2D assertion failed: {0} ({1}:{2})", condition, fileName, lineNumber);
@@ -42,14 +42,12 @@ namespace Hydro
 
 		const b2ShapeDef shapeDef = b2DefaultShapeDef();
 
-		// A static floor whose top is at y = 0.
 		b2BodyDef floorDef = b2DefaultBodyDef();
 		floorDef.position = { 0.0f, -0.5f };
 		const b2BodyId floorBody = b2CreateBody(world, &floorDef);
 		const b2Polygon floorShape = b2MakeBox(20.0f, 0.5f);
 		b2CreatePolygonShape(floorBody, &shapeDef, &floorShape);
 
-		// A 1 x 1 box dropped from y = 3.
 		b2BodyDef boxDef = b2DefaultBodyDef();
 		boxDef.type = b2_dynamicBody;
 		boxDef.position = { 0.0f, 3.0f };

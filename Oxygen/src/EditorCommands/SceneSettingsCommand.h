@@ -7,14 +7,11 @@
 
 namespace Hydro
 {
-	// A change to the scene's render settings, Look, environment or post-processing (the Render Settings window): the
-	// YAML SceneSerializer::SerializeSettings writes, before and after.
 	class SceneSettingsCommand : public EditorCommand
 	{
 	public:
 		SceneSettingsCommand(const Ref<Scene>& scene, std::string before, std::string after);
 
-		// The scene's settings as SceneSerializer saves them.
 		static std::string Capture(const Scene& scene);
 
 		void Undo() override { Apply(m_Before); }

@@ -1,6 +1,6 @@
 #version 450
 
-// TEMPORARY(S1, removed in M4): the spike box, unlit: its face shade times its colour.
+// TEMPORARY: the spike box.
 
 layout(location = 0) in vec4 fragColor;
 

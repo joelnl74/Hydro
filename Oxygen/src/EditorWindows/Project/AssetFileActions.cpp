@@ -137,8 +137,7 @@ namespace Hydro
 			ImGui::BeginDisabled(canDelete == false);
 			if (ImGui::Button("Delete", { 120.0f, 0.0f }))
 			{
-				// The manager deletes the file and its .hymeta, keeps the handle marked missing (so scenes that use it
-				// report it) and logs why when it can't.
+				// The handle stays marked missing, so scenes that use it report it.
 				if (AssetManager::DeleteAsset(m_PendingDeletePath))
 				{
 					HY_INFO("Deleted {}", m_PendingDeletePath.u8string());
@@ -220,8 +219,7 @@ namespace Hydro
 				const std::filesystem::path target = parent / std::filesystem::u8path(name + m_RenameExtension);
 				if (renaming)
 				{
-					// The manager moves the file with its .hymeta and keeps the handle, so references follow; it logs why
-					// when it can't.
+					// The handle is kept, so references follow.
 					if (AssetManager::MoveAsset(m_RenamePath, target) && OnRenamed)
 					{
 						OnRenamed(m_RenamePath, target);

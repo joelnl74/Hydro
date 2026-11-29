@@ -5,11 +5,10 @@
 #include <cstddef>
 #include <cstdint>
 
-// Structs the shaders read, mirrored in C++: std140 uniforms, std430 storage and push constants, vec4-sized fields,
-// static_asserts on sizes and offsets. Set 0 = the view, set 1 = the material; per-object data in push constants.
+// Mirrors of what the shaders read: std140 uniforms, std430 storage and push constants; sizes are static_asserted.
 namespace Hydro
 {
-	// std140; `UniformBufferObject` in vertex.vert, spike_box.vert (binding 0 of set 0).
+	// std140; `UniformBufferObject` in vertex.vert (binding 0 of set 0).
 	struct UniformBufferObject
 	{
 		alignas(16) glm::mat4 mvp;
@@ -17,8 +16,7 @@ namespace Hydro
 	static_assert(sizeof(UniformBufferObject) == 64, "UniformBufferObject: must match the std140 block in vertex.vert");
 	static_assert(offsetof(UniformBufferObject, mvp) == 0, "UniformBufferObject: must match the std140 block in vertex.vert");
 
-	// std140; `FrameLighting` in frame_lighting.glsl (binding 2 of set 0): the view's forward lighting and sun shadow
-	// map. Counts.y = 0: not forward lit (shaders draw unlit); Counts.z = 1: binding 4 holds the sun shadow map.
+	// std140; `FrameLighting` in frame_lighting.glsl (binding 2 of set 0).
 	struct FrameLightingUniform
 	{
 		glm::vec4 CameraPosition{ 0.0f };   // xyz
@@ -41,7 +39,7 @@ namespace Hydro
 		&& offsetof(FrameLightingUniform, ShadowParams) == 208,
 		"FrameLightingUniform: must match the std140 block in frame_lighting.glsl");
 
-	// std430; one element of `Lights` in lighting.glsl (binding 3 of set 0, fragment): a point or spot light.
+	// std430; one element of `Lights` in lighting.glsl (binding 3 of set 0).
 	struct GPULight
 	{
 		glm::vec4 PositionRange{ 0.0f };     // xyz position, w range
@@ -52,15 +50,13 @@ namespace Hydro
 	static_assert(sizeof(GPULight) == 64, "GPULight: must match the std430 struct in lighting.glsl");
 	static_assert(offsetof(GPULight, Params) == 48, "GPULight: must match the std430 struct in lighting.glsl");
 
-	// Point and spot lights per view (LIGHT_CAPACITY in lighting.glsl). Beyond it, those reaching least near the
-	// camera's focus are dropped.
+	// Must match LIGHT_CAPACITY in lighting.glsl. Beyond it, the lights reaching least near the camera's focus are dropped.
 	static constexpr uint32_t MaxForwardLights = MaxForwardLightsPerView;
 
-	// Push constants (std430) of the Tonemap pass (tonemap.frag, with vignette and grading #137).
+	// std430; tonemap.frag.
 	struct TonemapPushConstants
 	{
-		// x: 2^Exposure; y: bloom intensity (0 = binding 1 unread); z: 1 = mix in the depth of field (bindings 2 to 4);
-		// w: 1 = grade.
+		// x: 2^Exposure; y: bloom intensity (0 = binding 1 unread); z: 1 = mix in the depth of field; w: 1 = grade.
 		glm::vec4 Params{ 1.0f, 0.0f, 0.0f, 0.0f };
 		glm::vec4 Vignette{ 0.0f, 0.55f, 0.5f, 0.0f };    // x: intensity (0 = no vignette), y: radius, z: softness
 		glm::vec4 WhiteBalance{ 1.0f, 1.0f, 1.0f, 1.0f }; // rgb: white balance multiplier, w: contrast
@@ -70,15 +66,14 @@ namespace Hydro
 	};
 	static_assert(sizeof(TonemapPushConstants) == 96, "TonemapPushConstants: must match the push_constant block in tonemap.frag");
 
-	// Push constants (std430) of the bloom passes: xy = one source texel in UV, zw per pass (prefilter: threshold,
-	// knee; up: radius).
+	// std430. xy = one source texel in UV, zw per pass (prefilter: threshold, knee; up: radius).
 	struct BloomPushConstants
 	{
 		glm::vec4 Params{ 0.0f };
 	};
 	static_assert(sizeof(BloomPushConstants) == 16, "BloomPushConstants: must match the push_constant blocks of the bloom shaders");
 
-	// Push constants (std430) of the depth of field passes (dof_common.glsl; #135). 112 bytes, within the 128 allowed.
+	// std430; dof_common.glsl. 112 bytes, within the 128 allowed.
 	struct DepthOfFieldPushConstants
 	{
 		glm::mat4 InverseViewProjection{ 1.0f }; // clip space -> world, for the circle of confusion from depth
@@ -89,8 +84,7 @@ namespace Hydro
 	static_assert(sizeof(DepthOfFieldPushConstants) == 112,
 		"DepthOfFieldPushConstants: must match the push_constant block in dof_common.glsl");
 
-	// Push constants (std430) of a drawn object: transform, entity ID (-1 = none), material index and opacity (below 1
-	// mesh.frag dithers it away). 80 bytes.
+	// std430, 80 bytes. Entity ID -1 = none.
 	struct ObjectPushConstants
 	{
 		glm::mat4 Transform{ 1.0f };

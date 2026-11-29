@@ -79,7 +79,6 @@ namespace Hydro
 		}
 	}
 
-	// The header of a data asset: its file, what it holds and its validation line; a read-only file says why.
 	static void DrawDataHeader(const std::filesystem::path& path, const char* kind, const DataTypeInfo* type, bool readOnly,
 		const DataReport& report)
 	{
@@ -147,7 +146,6 @@ namespace Hydro
 			m_SelectedRow = data.Rows.empty() ? std::string() : data.Rows.begin()->first; // removed outside the editor
 		}
 
-		// The row actions.
 		ImGui::BeginDisabled(readOnly);
 		if (ImGui::Button("Add"))
 		{

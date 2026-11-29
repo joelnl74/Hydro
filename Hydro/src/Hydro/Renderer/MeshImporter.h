@@ -13,26 +13,22 @@
 
 namespace Hydro
 {
-	// A model's import settings, kept in its .hymeta (MeshImport section) next to its handle.
 	struct MeshImportConfig
 	{
-		// Multiplies every position after the axis conversion (glTF is in metres: 1 keeps the size).
+		// Applied after the axis conversion (glTF is in metres: 1 keeps the size).
 		float Scale = 1.0f;
-		// glTF is Y-up; the engine is Z-up. Rotates +90 degrees about X, so the model's front faces -Y (the camera).
+		// Rotates +90 degrees about X, so the model's front faces -Y (the camera).
 		bool ConvertYUpToZUp = true;
 		// Flat normals for primitives that have none.
 		bool GenerateNormals = true;
 	};
 
-	// What a model's first import made, kept so a re-import keeps the same assets: glTF image index -> texture
-	// handle, glTF material index -> material (.hymat) handle.
+	// Kept so a re-import keeps the same assets: glTF image / material index -> handle.
 	struct MeshImportMapping
 	{
 		std::map<uint32_t, AssetHandle> Images;
 		std::map<uint32_t, AssetHandle> Materials;
 	};
-
-	// --- The model as read from the file (no GPU, no assets) ---------------------------------------------
 
 	struct ImportedNode
 	{
@@ -59,8 +55,6 @@ namespace Hydro
 		std::vector<ImportedPrimitive> Primitives;
 	};
 
-	// One glTF image: an external file, or bytes embedded in the model (GLB buffer view, data URI) in their
-	// own format (MimeType).
 	struct ImportedImage
 	{
 		std::string Name;
@@ -69,7 +63,6 @@ namespace Hydro
 		std::string MimeType;             // "image/png", "image/jpeg", ...; may be empty for files
 	};
 
-	// The Standard material's view of a glTF material.
 	struct ImportedMaterial
 	{
 		std::string Name;
@@ -94,30 +87,26 @@ namespace Hydro
 		std::vector<ImportedImage> Images;
 	};
 
-	// Imports glTF 2.0 models (.gltf or .glb) through cgltf; editor-only. A model is one Mesh: its nodes are flattened
-	// into sub-meshes with a slot per material. Nodes ending in _COL or _WALK are collision proxies, never drawn.
+	// Editor-only. Nodes are flattened into sub-meshes; nodes ending in _COL or _WALK are collision proxies, never drawn.
 	class MeshImporter
 	{
 	public:
-		// Reads the file, logging what it ignores (skins, animations, morph targets, other scenes, unsupported images).
-		// False (logged) when it can't be read.
+		// Logs what it ignores (skins, animations, morph targets, other scenes). False (logged) when it can't be read.
 		static bool Import(const std::filesystem::path& path, ImportedModel& model);
 
-		// One MeshData: sub-meshes in node order, in metres, Z-up, counter-clockwise, normals generated when missing.
+		// Sub-meshes in node order, in metres, Z-up, counter-clockwise.
 		static MeshData Flatten(const ImportedModel& model, const MeshImportConfig& config);
 
-		// Whether a node is a collision proxy and which kind (any case): a name ending in "_COL" or "_WALK" (Blender's
-		// ".001" allowed), or starting with "COL_" (walk when "_WALK" is in it). See docs/ResourceCreation.md.
+		// A name ending in "_COL" or "_WALK" (Blender's ".001" allowed) or starting with "COL_"; any case.
 		static bool GetCollisionKind(const std::string& nodeName, MeshCollisionKind& kind);
 
-		// The engine's axis and unit conversion for `config` (applied once, after the node transforms).
+		// Applied once, after the node transforms.
 		static glm::mat4 GetImportTransform(const MeshImportConfig& config);
 
-		// The extension an embedded image is written with (".png", ".jpg"); empty for formats the engine can't decode.
+		// Empty for formats the engine can't decode.
 		static std::string GetImageExtension(const std::string& mimeType);
 
-		// The AssetManager's loader: imports the file, writes embedded images and a .hymat per material the first time
-		// (never overwriting a material), records the mapping and uploads the Mesh. nullptr (logged) on failure.
+		// Writes embedded images and a .hymat per material the first time (never overwriting a material).
 		static Ref<Mesh> ImportAsset(const std::filesystem::path& path);
 	};
 }

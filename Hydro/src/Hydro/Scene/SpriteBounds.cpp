@@ -17,8 +17,7 @@ namespace Hydro
 			return transform;
 		}
 
-		// The quad is centred on the entity; move it so the sprite's pivot is there instead
-		// (a feet pivot keeps a character standing on its position while frames change).
+		// A feet pivot keeps a character standing on its position while frames change.
 		const glm::vec2 pivot = texture->GetSprite(spriteIndex).Pivot;
 		if (pivot == glm::vec2(0.5f))
 		{

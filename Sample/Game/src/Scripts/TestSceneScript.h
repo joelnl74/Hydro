@@ -6,8 +6,7 @@
 
 namespace Hydro
 {
-	// On one entity of every feature test scene: Esc goes back to the test bed menu. Pushed from the menu it pops back;
-	// played on its own (nothing below it) it opens MenuScene instead.
+	// Pushed from the menu it pops back; played on its own it opens MenuScene instead.
 	HY_SCRIPT()
 	class TestSceneScript : public ScriptableEntity
 	{

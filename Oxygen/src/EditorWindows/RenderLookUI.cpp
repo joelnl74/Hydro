@@ -8,8 +8,7 @@
 
 namespace Hydro
 {
-	// The profile changed in memory and not written yet (0: none). Shared because Render Settings and the inspector
-	// may both edit profiles.
+	// 0: none. Shared because Render Settings and the inspector may both edit profiles.
 	static AssetHandle s_UnsavedProfile = 0;
 
 	static void HelpMarker(const char* text)

@@ -1,10 +1,4 @@
-// How a light fades with distance, shared by the 2D light buffer (light.frag) and forward lighting
-// (lighting.glsl), so a lantern reaches as far in both. Included, not compiled on its own.
-//
-//   d      distance from the light divided by its radius: 0 at the light, 1 at the edge
-//   bands  0 = a smooth fade, 2 or more = that many visible steps (RendererSettings::LightFalloff, LightBands)
-//
-// Bright near the light and exactly 0 at the radius, so there is no hard edge.
+// d: distance / radius (0 at the light, 1 at the edge). bands: 0 = smooth, 2+ = visible steps. Exactly 0 at the radius.
 float LightFalloff(float d, float bands)
 {
 	if (d >= 1.0)

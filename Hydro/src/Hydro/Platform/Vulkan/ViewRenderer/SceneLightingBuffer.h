@@ -5,8 +5,6 @@ namespace Hydro
 {
 	struct RenderViewData;
 
-	// Uploads what a view is lit with for one frame: the sun, ambient, fog and shadow settings (FrameLightingUniform,
-	// set 0 binding 2) and the point and spot lights reaching nearest to what the camera looks at (binding 3).
 	class SceneLightingBuffer
 	{
 	public:

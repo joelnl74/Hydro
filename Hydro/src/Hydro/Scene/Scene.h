@@ -30,7 +30,6 @@ namespace Hydro
 	class ScriptableEntity;
 	class Gizmos;
 
-	// A world of entities and their components, with the update stages that run it (editing or playing).
 	class Scene
 	{
 	public:
@@ -39,12 +38,10 @@ namespace Hydro
 
 		void Init();
 
-		// A play-mode copy of `source`: every CreateEntity entity with the same UUIDs, its registered components and
-		// script bindings (instances are created fresh), plus the name and viewport size.
+		// Same UUIDs, registered components and script bindings (instances are created fresh).
 		static Ref<Scene> Copy(const Ref<Scene>& source);
 
-		// Creates / destroys the physics worlds and the ParticleSimulation2D and resets animator playback. OnUpdateRuntime
-		// starts it if needed and the destructor stops it; the editor calls both around Play and Stop.
+		// OnUpdateRuntime starts it if needed and the destructor stops it; the editor calls both around Play and Stop.
 		void OnRuntimeStart();
 		void OnRuntimeStop();
 		// Null while editing or before OnRuntimeStart, like the three below.
@@ -53,16 +50,14 @@ namespace Hydro
 		ParticleSimulation2D* GetParticleSimulation2D() { return m_Particles.get(); }
 		UIInteraction* GetUIInteraction() { return m_UI.get(); }
 
-		// Runs every stage in order: UI input, scripts, physics, sprite animation, transforms, particles, UI layout.
 		void OnUpdateRuntime(float deltaTime);
-		// Runs only the stages that keep the scene consistent while editing (transforms, UI layout).
+		// Only the stages that keep the scene consistent while editing (transforms, UI layout).
 		void OnUpdateEditor(float deltaTime);
-		// The update's stages, in the order they run (docs/SceneAndECS.md#frame-order). A new engine system is a stage here.
+		// In the order they run. A new engine system is a stage here.
 		static const std::vector<SceneStage>& GetStages();
 		void OnRender();
 
-		// The pointer over the Game view for the runtime UI: view pixels from the bottom-left (Y up), over or not,
-		// primary button. The layer sets it every frame before OnUpdateRuntime; UIInteraction reads it at stage 0.
+		// View pixels from the bottom-left (Y up). The layer sets it every frame before OnUpdateRuntime.
 		struct UIPointer
 		{
 			glm::vec2 Position{ 0.0f, 0.0f };
@@ -81,113 +76,93 @@ namespace Hydro
 		Entity GetPrimaryCameraEntity();
 
 		Entity CreateEntity(const std::string& name = std::string());
-		// A UUID already in use is logged and replaced by a fresh one, so a bad file can't make two entities share one.
+		// A UUID already in use is logged and replaced by a fresh one.
 		Entity CreateEntityWithUUID(UUID uuid, const std::string& name = std::string());
 
-		// An empty Entity when none (destroyed). Keep UUIDs rather than Entities across frames and scenes (Play copies
-		// keep UUIDs). Entities pending destruction are still found: check Entity::IsValid.
+		// Empty when none. Keep UUIDs rather than Entities across frames. Pending ones are still found: check Entity::IsValid.
 		Entity GetEntityByUUID(UUID uuid);
-		// The first entity in list order with this tag. Tags aren't unique: prefer an EntityRef property or
-		// Entity::FindChild. Walks the whole list, so look it up once (OnCreate), not every frame.
+		// Tags aren't unique and this walks the whole list: look it up once (OnCreate), or prefer an EntityRef property.
 		Entity FindEntityByTag(const std::string& tag);
-		// Destroys the entity and its subtree (children first). During a stage it is removed when the stage ends.
+		// Children first. During a stage it is removed when the stage ends.
 		void DestroyEntity(Entity entity);
 
-		// The hierarchy in depth-first order (each parent directly followed by its subtree; new entities go last as
-		// roots). Invalidated by creating, destroying, moving or reparenting entities.
+		// Depth-first (each parent directly followed by its subtree). Invalidated by creating, destroying, moving or reparenting.
 		const std::vector<entt::entity>& GetEntityOrder();
 
-		// Moves `entity` and its subtree directly before `target` (or after target's subtree) as its sibling, keeping its
-		// world placement. Ignored (logged) when target is inside entity's subtree. Not while iterating GetEntityOrder().
+		// Keeps its world placement. Ignored (logged) when target is inside entity's subtree. Not while iterating GetEntityOrder().
 		void MoveEntity(Entity entity, Entity target, bool placeAfter);
 
-		// Copies the entity and its subtree (new UUIDs) right after the original, with the same parent; references
-		// inside the copied set point to the copies. Empty when `entity` isn't in this scene. Not while iterating.
+		// New UUIDs, right after the original; references inside the copied set point to the copies. Not while iterating.
 		Entity DuplicateEntity(Entity entity);
 
-		// After copying a set of entities (`remap`: old UUID -> new UUID), makes references inside the set follow the
-		// copies, in every component field and script property holding an entity UUID.
+		// `remap`: old UUID -> new UUID.
 		void RemapEntityReferences(const std::vector<Entity>& entities, const std::unordered_map<UUID, UUID>& remap);
 
-		// ---- Hierarchy (docs/SceneAndECS.md#hierarchy) --------------------------------------------
-		// Parents are RelationshipComponents; the entity list stays depth-first, so reparent only through these.
+		// The entity list stays depth-first, so reparent only through these.
 
-		// Makes `child` the last child of `parent` (empty = a root), with its subtree. keepWorldTransform rewrites the
-		// local transform so it stays put. False (logged) for a cycle or a foreign entity. Not while iterating.
+		// Empty parent = a root. keepWorldTransform rewrites the local transform. False (logged) for a cycle. Not while iterating.
 		bool SetParent(Entity child, Entity parent, bool keepWorldTransform = true);
-		// Empty for a root or an entity that isn't in the list.
+		// Empty for a root.
 		Entity GetParent(Entity entity);
-		// Direct children in list order; clears `children` first.
+		// Clears `children` first.
 		void GetChildren(Entity entity, std::vector<Entity>& children);
 		bool HasChildren(Entity entity);
-		// The entity first, then every descendant in list order; clears `subtree` first.
+		// The entity first; clears `subtree` first.
 		void GetSubtree(Entity entity, std::vector<Entity>& subtree);
 		// False when they are the same entity.
 		bool IsAncestorOf(Entity ancestor, Entity entity);
 		uint32_t GetDepth(Entity entity);
 
-		// Makes the list depth-first again after loading entities with parents already set: missing parents, self
-		// parents and one entity per cycle become roots (logged); the existing order is kept where possible.
+		// After loading: missing parents, self parents and one entity per cycle become roots (logged).
 		void RepairHierarchy();
-		// Logs every entity that breaks the hierarchy rule. Debug builds run it after every hierarchy edit.
+		// Debug builds run it after every hierarchy edit.
 		bool ValidateHierarchy();
 
-		// ---- World transforms ---------------------------------------------------------------------
 		// TransformComponent is local; an entity without one passes its parent's world on to its children.
 
-		// Writes every WorldTransformComponent, parents first, in one pass. Runs as stage 4, at game start and at the
-		// start of rendering.
+		// Parents first, in one pass. Stage 4, at game start and at the start of rendering.
 		void ResolveTransforms();
-		// Computed now from the parent chain, unlike WorldTransformComponent. Identity for an empty entity.
+		// Computed now from the parent chain, unlike WorldTransformComponent.
 		glm::mat4 GetWorldTransform(Entity entity);
-		// Writes the TransformComponent so the world transform becomes `world`. False when that needs shear (the closest
-		// fit is written, warned once) or there is no TransformComponent or a zero-scale parent (nothing written).
+		// False when that needs shear (the closest fit is written, warned once) or nothing could be written.
 		bool SetWorldTransform(Entity entity, const glm::mat4& world);
 		glm::vec3 GetWorldPosition(Entity entity);
-		// Changes only the local Translation (rotation and scale untouched, so no shear). False, writing nothing,
-		// without a TransformComponent or under a zero-scale parent. Physics writes positions back through it.
+		// Changes only the local Translation, so no shear. Physics writes positions back through it.
 		bool SetWorldPosition(Entity entity, const glm::vec3& position);
 
-		// ---- Runtime UI (#164, docs/SceneAndECS.md#runtime-ui) ------------------------------------
-		// Lays out every UIResolvedRectComponent in canvas pixels, parents first. Stage 6, after ResolveTransforms.
+		// Stage 6, after ResolveTransforms.
 		void ResolveUILayout();
-		// Where the last layout put a top-level canvas in the view. False for one it didn't place (hidden, nested, a
-		// World canvas off screen or without a camera).
+		// False for a canvas the last layout didn't place (hidden, nested, off screen or without a camera).
 		bool GetUICanvasMetrics(UUID canvas, UICanvasMetrics& metrics) const;
 
-		// Removes one native script (or the whole component), calling OnDestroy on running scripts.
+		// Calls OnDestroy on running scripts.
 		void RemoveScript(Entity entity, size_t index);
 		void RemoveScripts(Entity entity);
 
-		// Safe from script callbacks: during a stage, destroying entities and removing scripts is deferred to the stage's
-		// end (they stop running at once). True from such a DestroyEntity until the stage ends.
+		// During a stage, destroying entities and removing scripts is deferred to the stage's end (they stop running at once).
 		bool IsPendingDestroy(Entity entity) const;
 
 		const std::string& GetName() const { return m_Name; }
 		void SetName(const std::string& name) { m_Name = name; }
 
-		// The project's render features or the scene's own (saved, copied on Play).
 		const SceneRenderSettings& GetRenderSettings() const { return m_RenderSettings; }
 		void SetRenderSettings(const SceneRenderSettings& settings) { m_RenderSettings = settings; }
-		// The scene's own ambient and fog for forward lighting. What is drawn is GetActiveEnvironment.
+		// The scene's own; what is drawn is GetActiveEnvironment.
 		const SceneEnvironment& GetEnvironment() const { return m_Environment; }
 		void SetEnvironment(const SceneEnvironment& environment) { m_Environment = environment; }
-		// The scene's own exposure and bloom for HDR views. What is drawn is GetActivePostProcess.
+		// The scene's own; what is drawn is GetActivePostProcess.
 		const ScenePostProcess& GetPostProcess() const { return m_PostProcess; }
 		void SetPostProcess(const ScenePostProcess& postProcess) { m_PostProcess = postProcess; }
-		// Its render profile and which sections come from it (saved as "Look").
 		const SceneLook& GetLook() const { return m_Look; }
 		void SetLook(const SceneLook& look) { m_Look = look; }
-		// Switches the profile (0 = none), as a script does for day and night. Load it first
-		// (AssetManager::GetAsset<RenderProfile>): the scene never loads.
+		// 0 = none. Load it first (AssetManager::GetAsset<RenderProfile>): the scene never loads.
 		void SetRenderProfile(AssetHandle profile) { m_Look.Profile = profile; }
 		// Null when none, missing or not loaded yet.
 		Ref<RenderProfile> GetRenderProfile() const;
-		// The profile's section when the look takes it from a loaded profile, else the scene's own values. Copies,
-		// because the profile can reload while the caller holds them.
+		// Copies, because the profile can reload while the caller holds them.
 		SceneEnvironment GetActiveEnvironment() const;
 		ScenePostProcess GetActivePostProcess() const;
-		// The DirectionalLightComponent marked IsMainLight, else the first; invalid when none. Warns once about several.
+		// The one marked IsMainLight, else the first; invalid when none. Warns once about several.
 		Entity GetMainLight();
 
 	public:
@@ -195,19 +170,15 @@ namespace Hydro
 		entt::registry m_Registry;
 
 	private:
-		// Delivers the physics steps' collision and trigger events to the entities' scripts (inside a stage).
 		void DispatchPhysicsEvents();
-		// Delivers UI events to each target's scripts, then its ancestors', until one handles it; clears `events`.
+		// To each target's scripts, then its ancestors', until one handles it; clears `events`.
 		void DispatchUIEvents(std::vector<UIEvent>& events);
-		// Calls one ScriptableEntity hook on every running script of `self`, with `other` as the argument.
 		void NotifyScripts(entt::entity self, entt::entity other, void (ScriptableEntity::*hook)(Entity));
 
-		// Stages that run user code bracket it with these: structural changes are queued while a stage is open and
-		// applied when the outermost one ends.
+		// Structural changes are queued while a stage is open and applied when the outermost one ends.
 		void BeginStage();
 		void EndStage();
 		void ApplyDeferred();
-		// The immediate versions behind DestroyEntity and RemoveScript(s).
 		void DestroyEntityNow(Entity entity);
 		void RemoveFlaggedScriptsNow(entt::entity handle);
 
@@ -218,14 +189,12 @@ namespace Hydro
 			entt::entity Handle{ entt::null };
 		};
 
-		// Drops entries for entities destroyed behind the scene's back and adds IDComponents made without CreateEntity.
 		void RebuildEntityMap();
 
-		// Destroys one entity at once, not its children.
+		// Not its children.
 		void DestroySingleEntityNow(Entity entity);
 
 		std::unordered_map<UUID, entt::entity> m_EntityMap;
-		// The entity list as a hierarchy, and the world transforms and UI rects resolved from it.
 		SceneGraph m_Graph{ *this };
 		SceneTransforms m_Transforms{ *this, m_Graph };
 		SceneUILayout m_UILayout{ *this, m_Graph, m_Transforms };

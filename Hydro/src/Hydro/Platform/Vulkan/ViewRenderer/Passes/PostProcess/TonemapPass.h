@@ -3,8 +3,6 @@
 
 namespace Hydro
 {
-	// The HDR feature: the scene renders into an RGBA16F scene colour, and this pass (first in the output pass) writes
-	// the view's sRGB colour from it with the bloom, depth of field, exposure, PBR Neutral, grading and vignette.
 	class TonemapPass : public RenderPass
 	{
 	public:

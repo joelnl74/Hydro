@@ -13,7 +13,6 @@ namespace Hydro
 		std::map<std::string, DataEnumInfo> Enums;
 		std::unordered_map<std::type_index, std::string> TypeNames;
 		std::unordered_map<std::type_index, std::string> EnumNames;
-		// A former type name -> the type's current name.
 		std::unordered_map<std::string, std::string> FormerNames;
 	};
 

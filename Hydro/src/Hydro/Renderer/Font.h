@@ -16,7 +16,7 @@ namespace Hydro
 {
 	class Texture2D;
 
-	// One character of a bitmap font, in the font's pixels (BMFont's "char" line).
+	// In the font's pixels.
 	struct FontGlyph
 	{
 		glm::vec2 SourcePosition{ 0.0f, 0.0f }; // top-left in its page, Y down
@@ -26,7 +26,6 @@ namespace Hydro
 		uint32_t Page = 0;
 	};
 
-	// Everything a BMFont file says, without its textures: what TextLayout works from.
 	struct FontData
 	{
 		std::string Face;
@@ -52,8 +51,7 @@ namespace Hydro
 		}
 	};
 
-	// A bitmap font asset: an AngelCode BMFont text file (.fnt) and its page textures. Pixel fonts want nearest-filtered
-	// pages, smooth ones linear; a mismatch is warned about once.
+	// Pixel fonts want nearest-filtered pages, smooth ones linear; a mismatch is warned about once.
 	class Font : public Asset
 	{
 	public:
@@ -63,9 +61,9 @@ namespace Hydro
 		Font(const Font&) = delete;
 		Font& operator=(const Font&) = delete;
 
-		// Reads a .fnt and loads its pages, unshared (the AssetManager's loader). nullptr (logged) on failure.
+		// nullptr (logged) on failure.
 		static Ref<Font> LoadUncached(const std::filesystem::path& path);
-		// Parses a BMFont text file. False (with `error`) without a "common" line, pages or characters; unknown keys are ignored.
+		// False (with `error`) without a "common" line, pages or characters.
 		static bool Parse(const std::string& text, FontData& data, std::string& error);
 
 		static AssetType GetStaticType() { return AssetType::Font; }
@@ -73,10 +71,10 @@ namespace Hydro
 
 		const FontData& GetData() const { return m_Data; }
 		uint32_t GetPageCount() const { return (uint32_t)m_Pages.size(); }
-		// The page's texture; null for an index out of range.
+		// Null for an index out of range.
 		const Ref<Texture2D>& GetPage(uint32_t index) const;
 
-		// True the first time it is called for `codepoint`, so a missing character is logged once per font.
+		// True only the first time for `codepoint`, so a missing character is logged once per font.
 		bool ShouldReportMissing(uint32_t codepoint) const;
 
 	private:

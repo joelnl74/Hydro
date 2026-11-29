@@ -1,4 +1,3 @@
-// Hydro/Data/DataText.h
 #pragma once
 
 #include "Hydro/Data/DataType.h"
@@ -11,7 +10,6 @@
 
 namespace Hydro
 {
-	// Paths and text for the data files and their messages; private to DataReader, DataWriter and DataChecks.
 	class DataText
 	{
 	public:
@@ -29,7 +27,6 @@ namespace Hydro
 			return key + "[" + std::to_string(index) + "]";
 		}
 
-		// What a node looks like, for messages: the scalar itself, or "a list" / "a map".
 		static std::string Describe(const YAML::Node& node)
 		{
 			if (node.IsScalar())

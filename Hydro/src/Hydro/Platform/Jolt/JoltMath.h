@@ -5,8 +5,6 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/quaternion.hpp>
 
-// glm values to Jolt's and back.
-
 namespace Hydro
 {
 	class JoltMath

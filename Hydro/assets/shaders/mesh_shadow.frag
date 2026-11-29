@@ -1,12 +1,9 @@
 #version 450
 
-// Mesh shadow casters (R14): only depth is written; pixels the Standard material cuts out (mesh.frag's
-// alphaCutoff) cast nothing. Uses mesh_shadow.vert.
-
 layout(location = 0) in vec2 fragUV;
 layout(location = 1) in vec4 fragColor;
 
-// Must match MaterialUniform in Renderer3D.cpp (std140, 48 bytes), as in mesh.frag.
+// Must match MaterialUniform in Renderer3D.cpp (std140, 48 bytes).
 layout(set = 1, binding = 0) uniform Material {
     vec4 tint;
     vec4 emission;

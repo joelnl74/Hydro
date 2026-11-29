@@ -12,7 +12,7 @@
 
 namespace Hydro
 {
-	// The gather blur takes at most this many samples (MaxSamples in dof_blur.frag).
+	// Must match MaxSamples in dof_blur.frag.
 	static constexpr uint32_t DepthOfFieldMaxSamples = 128;
 
 	// The view's depth is read through it: a depth format need not support linear filtering.
@@ -49,14 +49,12 @@ namespace Hydro
 		view.DofBlur.reset();
 	}
 
-	// An image as a fragment shader samples it (left in SHADER_READ_ONLY_OPTIMAL by its target's End).
 	static VkDescriptorImageInfo GetSampledImage(const VulkanImage& image)
 	{
 		const VulkanImageInfo& info = image.GetVulkanImageInfo();
 		return { info.Sampler, info.ImageView, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL };
 	}
 
-	// Made again (old images through the deletion queue) when missing or its size changed.
 	static void PrepareTarget(Scope<VulkanRenderTarget>& target, uint32_t width, uint32_t height, ImageFormat format,
 		const std::string& debugName)
 	{
@@ -72,8 +70,7 @@ namespace Hydro
 		target = CreateScope<VulkanRenderTarget>(specification);
 	}
 
-	// One fullscreen step: `sources` (sampled) into `target`, every pixel written. Leaves `target` readable. False when it
-	// couldn't be recorded (no pipeline after a failed hot reload, or no descriptor set).
+	// Leaves `target` readable. False when it couldn't be recorded (no pipeline after a failed hot reload).
 	static bool RecordStep(VkCommandBuffer commandBuffer, uint32_t frame, ViewPipelineKind kind, const VkDescriptorImageInfo (&sources)[2],
 		VulkanRenderTarget& target, const DepthOfFieldPushConstants& constants)
 	{
@@ -146,7 +143,7 @@ namespace Hydro
 			return; // nothing to measure from this frame (no camera): drawn sharp
 		}
 
-		// The largest radius in the view's pixels, from the scene's percent of its height. Under a pixel: nothing to blur.
+		// Under a pixel: nothing to blur.
 		const uint32_t width = view.SceneColor->GetWidth();
 		const uint32_t height = view.SceneColor->GetHeight();
 		const float maxRadius = std::clamp(settings.DofMaxRadius, 0.0f, 5.0f) * 0.01f * (float)height;
@@ -161,19 +158,17 @@ namespace Hydro
 		PrepareTarget(view.DofHalf, halfWidth, halfHeight, SceneColorFormat, view.DebugName + " depth of field half");
 		PrepareTarget(view.DofBlur, halfWidth, halfHeight, SceneColorFormat, view.DebugName + " depth of field blur");
 
-		// Measured along the view direction from the focus point (Renderer2D::SetViewFocus), in front and behind.
 		DepthOfFieldPushConstants constants;
 		constants.InverseViewProjection = glm::inverse(view.ViewProjection);
 		constants.Focus = glm::vec4(view.FocusForward, glm::dot(view.FocusPoint, view.FocusForward));
 		constants.Band = glm::vec4(std::max(settings.DofNearStart, 0.0f), std::max(settings.DofFarStart, 0.0f),
 			1.0f / std::max(settings.DofRange, 0.01f), maxRadius);
 
-		// As for the bloom, the chain stops at the first step that can't be recorded, and the tonemap only mixes the blur
-		// in when every step ran (#156).
+		// As for bloom: stops at the first step that fails; the tonemap mixes the blur in only when every step ran.
 		VkCommandBuffer commandBuffer = context.CommandBuffer;
 		const uint32_t frame = context.Frame;
 
-		// 1. The circle of confusion from the depth, through the nearest sampler (binding 1 repeats it, unread).
+		// Binding 1 repeats the depth, unread.
 		const VkDescriptorImageInfo depthInfo{ s_NearestSampler, depth->GetVulkanImageInfo().ImageView,
 			VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL };
 		const VkDescriptorImageInfo cocSources[2] = { depthInfo, depthInfo };
@@ -183,7 +178,6 @@ namespace Hydro
 			return;
 		}
 
-		// 2. The scene colour and its circle of confusion at half size.
 		const VkDescriptorImageInfo prepareSources[2] = { GetSampledImage(view.SceneColor->GetImage(frame)),
 			GetSampledImage(view.DofCoc->GetImage(frame)) };
 		if (RecordStep(commandBuffer, frame, ViewPipelineKind::DofPrepare, prepareSources, *view.DofHalf, constants) == false)
@@ -191,8 +185,7 @@ namespace Hydro
 			return;
 		}
 
-		// 3. The gather blur. Its spiral takes about radius^2 / (2 step) samples to reach the radius: the step grows with
-		//    the radius so it stays under DepthOfFieldMaxSamples (with a margin), and is never under half a pixel.
+		// The spiral takes about radius^2 / (2 step) samples: the step grows with the radius to stay under the maximum.
 		const float halfRadius = maxRadius * 0.5f;
 		const float step = std::max(0.5f, halfRadius * halfRadius / (2.0f * 0.9f * (float)DepthOfFieldMaxSamples));
 		constants.Texel = glm::vec4(1.0f / (float)halfWidth, 1.0f / (float)halfHeight, halfRadius, step);

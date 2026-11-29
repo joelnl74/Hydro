@@ -5,8 +5,7 @@
 
 namespace Hydro
 {
-	// A reference to a component or script on another entity: an EntityRef whose target must have a T. Get() looks it
-	// up each call: null when empty, gone, or without a T (a script only while playing).
+	// Get() looks it up each call: null when empty, gone, or without a T (a script only while playing).
 	template<typename T>
 	class ComponentRef
 	{
@@ -19,7 +18,6 @@ namespace Hydro
 		{
 		}
 
-		// The target's T, or nullptr.
 		T* Get() const
 		{
 			Entity entity = m_Entity.Get();
@@ -37,7 +35,7 @@ namespace Hydro
 			return target;
 		}
 
-		// The target entity (whether or not it has a T now), or an empty Entity.
+		// Whether or not it has a T now.
 		Entity GetEntity() const { return m_Entity.Get(); }
 
 		const EntityRef& GetEntityRef() const { return m_Entity; }

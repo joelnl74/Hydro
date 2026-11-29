@@ -5,14 +5,13 @@
 
 namespace Hydro
 {
-	// Watches a few files by comparing last-write times on Poll (shader hot reload), not whole directories.
+	// Compares last-write times on Poll; watches files, not directories.
 	class FileWatcher
 	{
 	public:
 		FileWatcher() = default;
 		explicit FileWatcher(const std::vector<std::filesystem::path>& files);
 
-		// True when a watched file was modified, created or deleted since the previous call. Never throws.
 		bool Poll();
 
 		const std::vector<std::filesystem::path>& GetFiles() const { return m_Paths; }

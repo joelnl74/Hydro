@@ -8,8 +8,7 @@
 
 namespace Hydro
 {
-	// A flat quad, counter-clockwise seen from where `normal` points. UVs come from the face's two other axes, in
-	// world units.
+	// Counter-clockwise seen from where `normal` points. UVs come from the face's two other axes, in world units.
 	static void AddQuad(MeshData& mesh, const glm::vec3& a, const glm::vec3& b, const glm::vec3& c, const glm::vec3& d,
 		const glm::vec3& normal)
 	{
@@ -47,7 +46,6 @@ namespace Hydro
 		}
 	}
 
-	// A triangle, counter-clockwise seen from where `normal` points.
 	static void AddTriangle(MeshData& mesh, const glm::vec3& a, const glm::vec3& b, const glm::vec3& c, const glm::vec3& normal)
 	{
 		const uint32_t first = (uint32_t)mesh.Vertices.size();
@@ -66,7 +64,6 @@ namespace Hydro
 		mesh.Indices.push_back(first + 2);
 	}
 
-	// An axis-aligned block from min to max: six faces.
 	static void AddBlock(MeshData& mesh, const glm::vec3& min, const glm::vec3& max, bool bottom)
 	{
 		const float x0 = min.x, y0 = min.y, z0 = min.z;
@@ -181,7 +178,6 @@ namespace Hydro
 				mesh.Indices.push_back(first + index);
 			}
 
-			// Caps: a fan around the centre.
 			AddTriangle(mesh, { 0.0f, 0.0f, h }, p0 + glm::vec3(0.0f, 0.0f, h), p1 + glm::vec3(0.0f, 0.0f, h), { 0.0f, 0.0f, 1.0f });
 			AddTriangle(mesh, { 0.0f, 0.0f, 0.0f }, p1, p0, { 0.0f, 0.0f, -1.0f });
 		}

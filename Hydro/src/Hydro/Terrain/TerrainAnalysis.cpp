@@ -8,8 +8,6 @@
 
 namespace Hydro
 {
-	// ---- Hashes and noise -----------------------------------------------------------------------------------
-
 	uint32_t TerrainAnalysis::Hash(std::initializer_list<int64_t> values)
 	{
 		uint32_t h = 0x811C9DC5u;
@@ -36,7 +34,7 @@ namespace Hydro
 		return (double)TerrainAnalysis::Hash(values) / 4294967296.0;
 	}
 
-	// terrain_mesher.smooth_noise: value noise 0..1 over metres, a lattice every `scale` metres, smoothstep between.
+	// Value noise 0..1 over metres, a lattice every `scale` metres, smoothstep between.
 	static double SmoothNoise(uint32_t seed, double x, double y, double scale, int64_t tag)
 	{
 		const double gx = x / scale;
@@ -65,7 +63,6 @@ namespace Hydro
 			return 0;
 		}
 
-		// 1. The art pixel and its centre.
 		const int64_t px = (int64_t)std::floor((double)position.x * TerrainArtPixelsPerMetre);
 		const int64_t py = (int64_t)std::floor((double)position.y * TerrainArtPixelsPerMetre);
 		const double cx = ((double)px + 0.5) / TerrainArtPixelsPerMetre;
@@ -124,8 +121,6 @@ namespace Hydro
 		return best;
 	}
 
-	// ---- Ramp runs and walls -------------------------------------------------------------------------------------------
-
 	TerrainAnalysis::TerrainAnalysis(const Terrain& terrain)
 		: m_Terrain(terrain), m_CellsX(terrain.GetCellCountX()), m_CellsY(terrain.GetCellCountY())
 	{
@@ -147,8 +142,7 @@ namespace Hydro
 
 	uint32_t TerrainAnalysis::CellCycle(uint32_t i, uint32_t j, BoundaryPoint* points) const
 	{
-		// The cell's boundary counter-clockwise from its south-west corner. A crossing point is only there when its
-		// edge's corners differ.
+		// Counter-clockwise from the south-west corner. A crossing point is only there when its edge's corners differ.
 		const struct { uint64_t Kind; int64_t I; int64_t J; } items[8] = {
 			{ KeyCorner, i, j }, { KeyEdgeH, i, j },
 			{ KeyCorner, i + 1, j }, { KeyEdgeV, i + 1, j },
@@ -230,8 +224,7 @@ namespace Hydro
 
 	float TerrainAnalysis::CrossingParam(uint32_t orient, int64_t i, int64_t j) const
 	{
-		// Keyed by the canonical edge ID only: a smooth field sampled at the edge's midpoint (outlines wander instead of
-		// zigzagging) plus a little per-edge noise.
+		// Keyed by the canonical edge ID: a smooth field at the edge's midpoint (outlines wander, not zigzag) plus per-edge noise.
 		const TerrainSettings& settings = m_Terrain.GetSettings();
 		const double jitter = std::min(std::max((double)settings.Jitter * (double)EdgeVariation(orient, i, j), 0.0), 0.45);
 		const double mx = ((double)i + (orient == EdgeH ? 0.5 : 0.0)) * (double)settings.CellSize;
@@ -244,8 +237,7 @@ namespace Hydro
 
 	glm::vec3 TerrainAnalysis::EdgePoint(uint32_t orient, int64_t i, int64_t j, int32_t level) const
 	{
-		// The crossing at `level`, moved along the edge towards its lower corner by the wall's lean and noise below
-		// the edge's top. Each course steps out by the lean plus a random 0..noise: the wall never undercuts.
+		// Each course steps out by the lean plus a random 0..noise: the wall never undercuts.
 		const TerrainSettings& settings = m_Terrain.GetSettings();
 		const int64_t ib = orient == EdgeH ? i + 1 : i;
 		const int64_t jb = orient == EdgeH ? j : j + 1;
@@ -325,7 +317,7 @@ namespace Hydro
 		return n;
 	}
 
-	// The wall chords of Region(>= level): consecutive region points not on the same side of the cell.
+	// Consecutive region points not on the same side of the cell.
 	static void Chords(const TerrainAnalysis::BoundaryPoint* cycle, uint32_t count, int32_t level,
 		std::vector<std::pair<TerrainAnalysis::BoundaryPoint, TerrainAnalysis::BoundaryPoint>>& out)
 	{
@@ -349,7 +341,6 @@ namespace Hydro
 
 	glm::vec3 TerrainAnalysis::WallPointAt(const BoundaryPoint& point, int32_t level) const
 	{
-		// A wall's vertex: the outline point stepped out by the layer's Slope times the height below the edge's top.
 		// Only walls and their decor use it; the tops keep the outline, so a sloped wall covers the ground at its foot.
 		glm::vec3 p = PointAt(point, level);
 		if (KeyKind(point.Key) == KeyCorner)
@@ -378,8 +369,7 @@ namespace Hydro
 
 	void TerrainAnalysis::FindRampRuns()
 	{
-		// A run is consecutive cells with the same direction, rising linearly from its low edge to its high edge.
-		// Only the run's two ends shape it: the levels on a ramp's side corners belong to the neighbouring ground.
+		// Only a run's two ends shape it: the levels on a ramp's side corners belong to the neighbouring ground.
 		m_RampCells.assign((size_t)m_CellsX * m_CellsY, RampCell{});
 		std::vector<uint8_t> seen((size_t)m_CellsX * m_CellsY, 0);
 		const int64_t nx = (int64_t)m_CellsX;
@@ -546,8 +536,7 @@ namespace Hydro
 
 	void TerrainAnalysis::ComputeOutlineDistances()
 	{
-		// Distance along the outline at each crossing point (metres), so wall textures run on without jumps. Chains
-		// are walked per level, highest first; a point keeps the first value it gets (terrain_mesher.wall_u_table).
+		// Distance along the outline (metres), so wall textures run on without jumps. A point keeps the first value it gets.
 		std::unordered_map<uint64_t, float> u;
 		std::map<int32_t, std::vector<uint32_t>, std::greater<int32_t>> byLevel;
 		for (uint32_t s = 0; s < (uint32_t)m_Segments.size(); s++)

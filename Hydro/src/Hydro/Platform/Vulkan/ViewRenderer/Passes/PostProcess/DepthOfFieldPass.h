@@ -5,8 +5,7 @@ namespace Hydro
 {
 	struct RenderViewData;
 
-	// The tilt-shift depth of field at PostProcess, read by the tonemap: the signed circle of confusion from the shared
-	// depth, the scene colour at half size, then a gather blur. Needs HDR and shared depth.
+	// Needs HDR and shared depth.
 	class DepthOfFieldPass : public RenderPass
 	{
 	public:
@@ -16,7 +15,6 @@ namespace Hydro
 
 		static void Init();
 		static void Shutdown();
-		// Drops the view's images (through the deletion queue): the feature or the scene's switch is off.
 		static void Release(RenderViewData& view);
 
 		const char* GetName() const override { return "DepthOfField"; }

@@ -16,8 +16,6 @@
 
 namespace Hydro
 {
-	// Content browser for <project>/Assets: the registered assets plus the folders on disk, with thumbnails.
-	// Double-click opens a folder or scene and instantiates a prefab; dragging onto the viewport does the same.
 	class ProjectWindow
 	{
 	public:
@@ -25,20 +23,17 @@ namespace Hydro
 
 		// Called after the window has finished drawing.
 		std::function<void(const std::filesystem::path&)> OnOpenScene;
-		// A prefab to instantiate in the scene (double-click, Instantiate): the editor layer does it as an undo step.
+		// The editor layer does it as an undo step.
 		std::function<void(const std::filesystem::path&)> OnInstantiatePrefab;
-		// A folder or asset was renamed (from, to); the editor layer moves the paths it holds that point into it.
+		// (from, to); the editor layer moves the paths it holds that point into it.
 		std::function<void(const std::filesystem::path&, const std::filesystem::path&)> OnPathRenamed;
-		// A file was deleted; windows editing it let go of it.
 		std::function<void(const std::filesystem::path&)> OnPathDeleted;
-		// A file was clicked (the inspector shows it), or opened (images in the Sprite Editor, .hyanim files in the
-		// Animation window).
 		std::function<void(const std::filesystem::path&)> OnAssetSelected;
 		std::function<void(const std::filesystem::path&)> OnOpenAsset;
 
 		void OnImguiRender(const Ref<Scene>& scene);
 
-		// Rescans the folder on the next frame.
+		// On the next frame.
 		void Refresh() { m_NeedsRescan = true; }
 
 	private:
@@ -52,9 +47,8 @@ namespace Hydro
 
 		void ActivateItem(const AssetItem& item, const Ref<Scene>& scene);
 		void InstantiatePrefab(const std::filesystem::path& path, const Ref<Scene>& scene);
-		// Where New Material and the other new assets go: the current folder.
 		std::filesystem::path GetNewAssetFolder() const;
-		// Selects a file just created and shows it in the inspector, or opens it (`open`). Nothing when `path` is empty.
+		// Nothing when `path` is empty.
 		void ShowCreated(const std::filesystem::path& path, bool open);
 		void CreateDataAsset(const DataTypeInfo& type, bool table);
 		// False for asset types the window doesn't show.
@@ -66,7 +60,6 @@ namespace Hydro
 		std::filesystem::path m_SelectedPath;
 
 		std::vector<AssetItem> m_Items;
-		// What the last scan of m_ListedDirectory found, to notice files added, removed or renamed.
 		std::filesystem::path m_ListedDirectory;
 		std::vector<std::filesystem::path> m_ListedPaths;
 

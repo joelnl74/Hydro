@@ -11,8 +11,7 @@
 
 namespace Hydro
 {
-	// The test bed's menu, on its canvas: a button per feature test scene (TestScenes, opened over this scene) and per
-	// action below. F1 shows or hides it, Esc hides it. A new feature test is a scene plus a line in TestScenes.
+	// F1 shows or hides it, Esc hides it. A new feature test is a scene named in TestScenes.
 	HY_SCRIPT()
 	class TestBedMenuScript : public ScriptableEntity
 	{
@@ -88,7 +87,7 @@ namespace Hydro
 			const char* Label;
 		};
 
-		// The actions of the test bed scene itself; scene buttons come first, from TestScenes.
+		// Scene buttons come first, from TestScenes.
 		static constexpr Action s_Actions[] = {
 			{ "Spawn", "Spawn sprites" },
 			{ "Clear", "Clear sprites" },

@@ -1,7 +1,6 @@
 #version 450
 
-// A triangle that covers the whole view, made from the vertex index (no vertex buffer):
-// draw it with vkCmdDraw(3). fragUV is 0..1 across the view.
+// Fullscreen triangle from the vertex index (no vertex buffer): vkCmdDraw(3).
 
 layout(location = 0) out vec2 fragUV;
 

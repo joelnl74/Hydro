@@ -190,8 +190,7 @@ namespace Hydro
 			Entity camera = m_Scene.GetPrimaryCameraEntity();
 			if ((bool)camera && camera.HasComponent<CameraComponent>())
 			{
-				// As SceneRenderer::RenderRuntime looks: the camera's position and rotation, its projection at the view's
-				// aspect; then back from clip space to view pixels through the screen overlay's own projection.
+				// As SceneRenderer::RenderRuntime looks, then from clip space to view pixels through the screen overlay's projection.
 				glm::mat4 cameraTransform(1.0f);
 				if (camera.HasComponent<WorldTransformComponent>())
 				{

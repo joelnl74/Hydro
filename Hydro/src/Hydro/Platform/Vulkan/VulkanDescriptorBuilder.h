@@ -9,8 +9,7 @@
 
 namespace Hydro
 {
-	// One persistent descriptor set per frame in flight, described with Begin, Bind... and Build. The layout comes
-	// from VulkanDescriptorAllocator's cache, so builders with the same bindings are compatible.
+	// The layout comes from VulkanDescriptorAllocator's cache, so builders with the same bindings are compatible.
 	class VulkanDescriptorBuilder
 	{
 	public:
@@ -27,14 +26,12 @@ namespace Hydro
 		// Each frame's set points at that frame's buffer, which must outlive the sets' use.
 		void BindBuffer(uint32_t binding, const PerFrameBuffers& buffers, uint32_t size, VkDescriptorType type,
 			VkShaderStageFlags stageFlags);
-		// An array of `count` images (1 for a single sampler), every slot written with the given image so any index is
-		// valid.
+		// Every slot is written with the given image, so any index is valid.
 		void BindImage(uint32_t binding, VkImageView imageView, VkSampler sampler, VkDescriptorType type, VkShaderStageFlags stageFlags,
 			uint32_t count = MaxImageArraySize);
 		bool Build();
 
-		// After Build: rewrites elements 0..count-1 of the image array at `binding` in frame `frameIndex`'s set. Only
-		// after that frame's fence and before the set is bound this frame.
+		// Only after that frame's fence and before the set is bound this frame.
 		void WriteImages(uint32_t frameIndex, uint32_t binding, const VkDescriptorImageInfo* images, uint32_t count,
 			VkDescriptorType type);
 

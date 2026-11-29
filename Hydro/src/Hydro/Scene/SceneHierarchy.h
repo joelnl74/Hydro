@@ -8,8 +8,7 @@
 
 namespace Hydro
 {
-	// The parent / child layout of a scene's entity list, from (UUID, parent UUID) pairs in list order; never touches
-	// the registry. The list must be the tree in depth-first pre-order (docs/SceneAndECS.md#hierarchy).
+	// Never touches the registry. The list must be the tree in depth-first pre-order.
 	class SceneHierarchy
 	{
 	public:
@@ -34,7 +33,6 @@ namespace Hydro
 			Problem Kind = Problem::MissingParent;
 		};
 
-		// ---- Layout of one list ---------------------------------------------------------------------
 		// Entries whose parent is missing, itself or listed after it count as roots, so any list can be laid out.
 		void Build(const std::vector<Node>& nodes);
 
@@ -43,31 +41,28 @@ namespace Hydro
 		int32_t GetParentIndex(size_t index) const { return m_ParentIndex[index]; }
 		// 0 for a root.
 		uint32_t GetDepth(size_t index) const { return m_Depth[index]; }
-		// One past the entry's last descendant (index + 1 without children): its subtree is [index, end).
+		// One past the entry's last descendant: its subtree is [index, end).
 		size_t GetSubtreeEnd(size_t index) const { return m_SubtreeEnd[index]; }
 		bool HasChildren(size_t index) const { return m_SubtreeEnd[index] > index + 1; }
 		// False when they are the same entry.
 		bool IsAncestor(size_t ancestor, size_t index) const { return index > ancestor && index < m_SubtreeEnd[ancestor]; }
-		// Direct children in list order; clears `children` first.
+		// Clears `children` first.
 		void GetChildIndices(size_t index, std::vector<size_t>& children) const;
 
-		// Where a moved subtree goes, as an index from before the move (MoveRange): the last child of `parent`
-		// (-1: the last root) ...
+		// An index from before the move: the last child of `parent` (-1: the last root).
 		size_t GetLastChildInsertIndex(int32_t parent) const;
-		// ... or directly before `target`, or after target's subtree.
+		// Directly before `target`, or after target's subtree.
 		size_t GetSiblingInsertIndex(size_t target, bool placeAfter) const;
 
-		// ---- Rules ----------------------------------------------------------------------------------
-		// False with every offending entry in `issues` (when given). A cycle shows up as ParentAfterChild here.
+		// A cycle shows up as ParentAfterChild.
 		static bool Validate(const std::vector<Node>& nodes, std::vector<Issue>* issues = nullptr);
 
-		// Missing parents, self parents and the first entity of each cycle become roots (reported in `fixed`). Returns
-		// a depth-first order as indices into `nodes`, keeping the listed order where possible; `nodes` isn't reordered.
+		// Returns a depth-first order as indices into `nodes` (not reordered), keeping the listed order where possible.
 		static std::vector<size_t> Repair(std::vector<Node>& nodes, std::vector<Issue>& fixed);
 
 		static const char* ProblemToString(Problem problem);
 
-		// Moves list[begin, end) to where index `insertAt` (from before the move) was; inside [begin, end] does nothing.
+		// `insertAt` is from before the move; inside [begin, end] does nothing.
 		template<typename T>
 		static void MoveRange(std::vector<T>& list, size_t begin, size_t end, size_t insertAt)
 		{

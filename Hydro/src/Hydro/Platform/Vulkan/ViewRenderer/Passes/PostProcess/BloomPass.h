@@ -3,8 +3,7 @@
 
 namespace Hydro
 {
-	// Bloom at PostProcess, read by the tonemap: the scene colour's bright parts at half resolution, down a chain of
-	// smaller levels and back up, so level 0 ends up holding the glow. Needs HDR; without it, only reports that.
+	// Needs HDR; without it, only reports that.
 	class BloomPass : public RenderPass
 	{
 	public:

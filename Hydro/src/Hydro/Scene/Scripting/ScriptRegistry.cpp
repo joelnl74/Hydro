@@ -9,7 +9,6 @@ namespace Hydro
 	{
 		std::map<std::string, ScriptTypeInfo> Types;
 		std::unordered_map<std::type_index, std::string> Names;
-		// A former name -> the script's current name.
 		std::unordered_map<std::string, std::string> FormerNames;
 	};
 

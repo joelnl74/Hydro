@@ -14,8 +14,7 @@ namespace Hydro
 		FocusExit   // the target lost it
 	};
 
-	// What the runtime UI tells scripts (ScriptableEntity::OnUIEvent). Delivered to the scripts on Target first,
-	// then on each of its ancestors, until one returns true: a menu script on the panel or canvas hears every row.
+	// Delivered to the scripts on Target first, then on each ancestor, until one returns true.
 	struct UIEvent
 	{
 		UIEventType Type = UIEventType::Submit;

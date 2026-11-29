@@ -28,8 +28,7 @@ namespace Hydro
 			std::max(settings.VignetteSoftness, 0.01f), 0.0f);
 		if (settings.Grading)
 		{
-			// White balance: temperature moves red against blue, tint green against magenta, then scaled back to the same
-			// brightness (Rec. 709 luma), so only the hue moves.
+			// Scaled back to the same brightness (Rec. 709 luma), so only the hue moves.
 			const float temperature = std::clamp(settings.Temperature, -1.0f, 1.0f);
 			const float tint = std::clamp(settings.Tint, -1.0f, 1.0f);
 			glm::vec3 balance(1.0f + 0.2f * temperature + 0.1f * tint, 1.0f - 0.2f * tint, 1.0f - 0.2f * temperature + 0.1f * tint);
@@ -73,8 +72,7 @@ namespace Hydro
 			return;
 		}
 
-		// The half-size images (bloom level 0, the blur, the half colour whose alpha feeds the depth-aware upsample) are
-		// filtered. What wasn't drawn this frame repeats the scene colour, unread.
+		// What wasn't drawn this frame repeats the scene colour, unread.
 		const VulkanImage& image = view.SceneColor->GetImage(context.Frame);
 		const VulkanImage& bloom = view.BloomDrawn ? view.BloomLevels[0]->GetImage(context.Frame) : image;
 		const VulkanImage& circleOfConfusion = view.DofDrawn ? view.DofCoc->GetImage(context.Frame) : image;

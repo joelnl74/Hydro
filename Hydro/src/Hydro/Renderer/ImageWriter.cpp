@@ -1,8 +1,7 @@
 #include "hypch.h"
 #include "ImageWriter.h"
 
-// stb_image_write's implementation, compiled once for the engine (its warnings are not ours). STBIW_WINDOWS_UTF8
-// makes it open UTF-8 paths on Windows.
+// STBIW_WINDOWS_UTF8 makes it open UTF-8 paths on Windows. Vendored code: its warnings are not ours.
 #if defined(_MSC_VER)
 	#pragma warning(push, 0)
 #endif

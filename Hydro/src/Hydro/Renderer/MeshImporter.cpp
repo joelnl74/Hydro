@@ -40,15 +40,14 @@ namespace Hydro
 		}
 	}
 
-	// Index of `item` in `base`, or -1 for nullptr.
+	// -1 for nullptr.
 	template<typename T>
 	static int32_t IndexOf(const T* item, const T* base)
 	{
 		return item == nullptr ? -1 : (int32_t)(item - base);
 	}
 
-	// The image a texture view shows, or -1. Formats stb_image can't decode (KTX2, WebP) leave it without one,
-	// reported once per texture.
+	// -1 for formats stb_image can't decode (KTX2, WebP), reported once per texture.
 	static int32_t ReadTextureImage(const cgltf_texture_view& view, const cgltf_data* data, const std::filesystem::path& path,
 		std::set<const cgltf_texture*>& reported)
 	{
@@ -101,7 +100,6 @@ namespace Hydro
 				data->animations_count);
 		}
 
-		// Images.
 		model.Images.resize(data->images_count);
 		for (cgltf_size i = 0; i < data->images_count; i++)
 		{
@@ -160,7 +158,6 @@ namespace Hydro
 			}
 		}
 
-		// Materials.
 		std::set<const cgltf_texture*> reportedTextures;
 		bool reportedBlend = false;
 		bool reportedIgnoredMaps = false;
@@ -227,7 +224,6 @@ namespace Hydro
 			}
 		}
 
-		// Meshes.
 		bool reportedMorphs = false;
 		model.Meshes.resize(data->meshes_count);
 		for (cgltf_size m = 0; m < data->meshes_count; m++)
@@ -336,7 +332,6 @@ namespace Hydro
 			}
 		}
 
-		// Nodes.
 		model.Nodes.resize(data->nodes_count);
 		for (cgltf_size n = 0; n < data->nodes_count; n++)
 		{

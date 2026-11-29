@@ -17,7 +17,6 @@ namespace Hydro
 		Statistics stats = Renderer2D::GetStats();
 		char a[32], b[32];
 
-		// ---- Geometry ----------------------------------------------------------
 		if (ImGui::CollapsingHeader("Geometry", ImGuiTreeNodeFlags_DefaultOpen)
 			&& StatsUI::BeginStatTable("##geometry"))
 		{
@@ -29,7 +28,6 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// ---- Meshes ------------------------------------------------------------
 		const Renderer3DStatistics meshStats = Renderer3D::GetStats();
 		if (ImGui::CollapsingHeader("Meshes", ImGuiTreeNodeFlags_DefaultOpen) && StatsUI::BeginStatTable("##meshes"))
 		{
@@ -43,15 +41,13 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// ---- Batching ----------------------------------------------------------
 		if (ImGui::CollapsingHeader("Batching", ImGuiTreeNodeFlags_DefaultOpen)
 			&& StatsUI::BeginStatTable("##batching"))
 		{
 			StatsUI::Row("Batches used", "%u / %u allocated", stats.BatchCount, stats.BatchesAllocated);
 			StatsUI::Row("Quads per batch", "%u max", stats.MaxQuadsPerBatch);
 
-			// How close the fullest batch is to needing another batch and draw call. Every view has its own batches,
-			// so this can't be worked out from the totals.
+			// Every view has its own batches, so this can't be worked out from the totals.
 			const uint32_t fullest = stats.FullestBatchQuads;
 			const float fill = stats.MaxQuadsPerBatch ? (float)fullest / stats.MaxQuadsPerBatch : 0.0f;
 
@@ -63,7 +59,6 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// ---- Textures ----------------------------------------------------------
 		if (ImGui::CollapsingHeader("Textures", ImGuiTreeNodeFlags_DefaultOpen)
 			&& StatsUI::BeginStatTable("##textures"))
 		{
@@ -73,7 +68,6 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// ---- Forward lighting and debug lines ----------------------------------
 		if (ImGui::CollapsingHeader("Lighting", ImGuiTreeNodeFlags_DefaultOpen)
 			&& StatsUI::BeginStatTable("##lighting"))
 		{
@@ -92,7 +86,6 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// ---- Passes: GPU time per render-graph pass, summed over views, a couple of frames old ----
 		const std::vector<PassTiming>& passes = Renderer2D::GetPassTimings();
 		if (ImGui::CollapsingHeader("Passes", ImGuiTreeNodeFlags_DefaultOpen) && StatsUI::BeginStatTable("##passes"))
 		{
@@ -107,7 +100,6 @@ namespace Hydro
 			ImGui::EndTable();
 		}
 
-		// ---- GPU ---------------------------------------------------------------
 		if (ImGui::CollapsingHeader("GPU", ImGuiTreeNodeFlags_DefaultOpen) && StatsUI::BeginStatTable("##gpu"))
 		{
 			StatsUI::Row("Device", "%s", stats.GPUName);

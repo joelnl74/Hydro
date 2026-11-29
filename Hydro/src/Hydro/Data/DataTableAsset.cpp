@@ -32,8 +32,7 @@ namespace Hydro
 			return nullptr;
 		}
 
-		// The rows' own problems are logged too, but not kept: they change as the rows are edited
-		// (Data::Validate checks them again).
+		// Logged but not kept: they change as the rows are edited (Data::Validate checks them again).
 		DataReport rows;
 		for (const auto& [id, record] : data.Rows)
 		{

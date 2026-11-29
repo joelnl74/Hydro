@@ -26,8 +26,7 @@ namespace Hydro
 		const glm::vec3 forward = -glm::normalize(rotation[2]);
 		basis.Forward = forward;
 
-		// "Into the screen" along the ground. Up's ground part still exists when the camera looks straight down
-		// (forward has none then); a camera looking along the ground has no up on the ground.
+		// Up's ground part still exists when the camera looks straight down (forward has none then).
 		glm::vec2 ground{ up.x, up.y };
 		const float upOnGround = glm::length(ground);
 		if (upOnGround < 1.0e-4f)
@@ -37,8 +36,7 @@ namespace Hydro
 		const float groundLength = glm::length(ground);
 		basis.GroundForward = groundLength < 1.0e-4f ? glm::vec2(0.0f, 1.0f) : ground / groundLength;
 
-		// An Upright quad turns about Z to face the camera (yaw), then leans up about its bottom edge (0 flat, 90 standing).
-		// LeanToCamera leans to the camera's up; Vertical stands straight once the camera tilts 30 degrees.
+		// Upright: yaw about Z to face the camera, then lean about the bottom edge (0 flat, 90 standing).
 		const float yaw = std::atan2(-basis.GroundForward.x, basis.GroundForward.y);
 		const float cameraLean = std::atan2(up.z, upOnGround);
 		const float standsUpAt = glm::radians(30.0f);
@@ -66,8 +64,7 @@ namespace Hydro
 		const bool viewDepthSorting = features.SpriteSorting == SpriteSortMode::ViewDepth;
 		const bool cutoutByDefault = features.DefaultSpriteAlpha == SpriteAlphaDefault::Cutout;
 
-		// SortOrder sorting (the 2D preset): SortOrder; then flat before standing; flat by Z, standing from far to near
-		// along the camera's ground direction; then storage order.
+		// SortOrder; then flat before standing; flat by Z, standing far to near; then storage order.
 		const auto drawsBefore = [](const SpriteDrawItem& a, const SpriteDrawItem& b)
 		{
 			if (a.SortOrder != b.SortOrder)
@@ -92,8 +89,7 @@ namespace Hydro
 			return a.Index < b.Index;
 		};
 
-		// View-depth sorting (3D): flat decals first, then everything standing back to front along the view direction.
-		// SortOrder only breaks ties, so a high number can't pull an effect over a nearer sprite.
+		// Flat decals first, then standing back to front. SortOrder only breaks ties, so it can't pull an effect over a nearer sprite.
 		const auto drawsBeforeByViewDepth = [](const SpriteDrawItem& a, const SpriteDrawItem& b)
 		{
 			if (a.Standing != b.Standing)
@@ -208,8 +204,7 @@ namespace Hydro
 			std::sort(m_SpriteQueue.begin(), m_SpriteQueue.end(), isBefore);
 		}
 
-		// Shared depth: cut-outs go to the cut-out list, flat sprites before the first standing item are decals, and the
-		// rest is translucent, drawn after the cut-outs in this order. Without shared depth only Additive is kept.
+		// Cut-outs go to the cut-out list, flat sprites before the first standing item are decals, the rest is translucent.
 		bool reachedStanding = false;
 
 		for (const SpriteDrawItem& item : m_SpriteQueue)
@@ -291,8 +286,7 @@ namespace Hydro
 		m_SunShadows.Sprites = true;
 		m_SunShadows.Mode = features.SpriteShadows;
 
-		// FaceSun: the caster stands up, turned about Z so the light hits it face on, the way round closest to how
-		// the camera sees the sprite (so its left side casts on the left).
+		// FaceSun: turned about Z so the light hits it face on, the way round closest to how the camera sees the sprite.
 		const glm::vec3 travel = sun.GetComponent<WorldTransformComponent>().Rotation * glm::vec3(0.0f, 0.0f, -1.0f);
 		glm::vec2 ground{ travel.x, travel.y };
 		const float groundLength = glm::length(ground);
@@ -375,8 +369,7 @@ namespace Hydro
 	void SceneSpriteRenderer::SubmitParticles(const ParticleEmitter2DComponent& emitter,
 		const ParticleSimulation2D::EmitterRuntime& runtime, const glm::vec3& origin, const SceneCameraBasis& camera)
 	{
-		// The emitter's texture when it is loaded, else the soft dot. Lit additive emitters draw additive (SubmitSprites);
-		// unlit ones go through the overlay, which has no additive pipeline: TODO they still draw alpha.
+		// Unlit additive emitters go through the overlay, which has no additive pipeline. TODO: they still draw alpha.
 		const Ref<Texture2D> loaded = AssetManager::GetLoadedAsset<Texture2D>(emitter.Texture);
 		const Ref<Texture2D>& texture = loaded != nullptr ? loaded : Renderer2D::GetSoftDotTexture();
 		TextureRect rect;
@@ -390,8 +383,7 @@ namespace Hydro
 
 		const ParticleSimulation2D::ParticleBuffer& buffer = runtime.Particles;
 		const float z = origin.z;
-		// View space: a particle's offset from the emitter goes along the camera's right and up, so a burst
-		// sprays in the plane facing the camera (ParticleSpace).
+		// View space: offsets go along the camera's right and up, so a burst sprays in the plane facing the camera.
 		const bool viewSpace = emitter.Space == ParticleSpace::View && camera.IsTopDown() == false;
 		for (uint32_t i = 0; i < buffer.Count; i++)
 		{
@@ -450,8 +442,7 @@ namespace Hydro
 		const glm::mat4 drawn = ApplyFacing(quad, sprite.Facing, camera);
 		// Emission travels in the vertices; the casters queued below are drawn later, after it is reset.
 		Renderer2D::SetEmission(sprite.EmissionColor * std::max(sprite.EmissionIntensity, 0.0f));
-		// Opacity in the alpha: blended for translucent sprites, the fade amount for faded cut-outs.
-		// Shadow casters keep the sprite's own colour, so the shadow stays.
+		// Shadow casters keep the sprite's own colour, so the shadow stays while the sprite fades.
 		glm::vec4 color = sprite.Color;
 		color.a *= std::clamp(sprite.Opacity, 0.0f, 1.0f);
 		if (shadowCaster == false || m_SunShadows.Sprites == false)
@@ -467,8 +458,7 @@ namespace Hydro
 			return;
 		}
 
-		// FaceSun: the caster stands on the sprite's feet (the middle of its bottom edge; a Billboard's centre)
-		// turned to the sun, and the drawn sprite looks its pixels up on it, so it isn't shadowed by itself.
+		// FaceSun: the caster stands on the sprite's feet turned to the sun; the sprite looks its pixels up on it.
 		const bool upright = sprite.Facing == SpriteFacing::Upright;
 		const glm::vec3 pivot = glm::vec3(quad * (upright ? glm::vec4(0.0f, -0.5f, 0.0f, 1.0f) : glm::vec4(0.0f, 0.0f, 0.0f, 1.0f)));
 		const glm::mat4 caster = glm::translate(glm::mat4(1.0f), pivot) * glm::mat4(m_SunShadows.SunUpright) * glm::translate(glm::mat4(1.0f), -pivot) * quad;
@@ -483,8 +473,7 @@ namespace Hydro
 			return quad;
 		}
 
-		// Turn the flat quad about the point it stands on: the middle of its bottom edge (Upright) or its
-		// centre (Billboard). Both leave a top-down view unchanged.
+		// About the middle of its bottom edge (Upright) or its centre (Billboard): both leave a top-down view unchanged.
 		const bool upright = facing == SpriteFacing::Upright;
 		const glm::vec3 pivot = glm::vec3(quad * (upright ? glm::vec4(0.0f, -0.5f, 0.0f, 1.0f) : glm::vec4(0.0f, 0.0f, 0.0f, 1.0f)));
 		const glm::mat3& rotation = upright ? camera.Upright : camera.Rotation;

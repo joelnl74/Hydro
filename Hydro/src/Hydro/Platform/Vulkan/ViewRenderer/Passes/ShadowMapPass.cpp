@@ -16,8 +16,7 @@
 
 namespace Hydro
 {
-	// How far beyond the shadowed area (towards the sun) the shadow camera starts, so casters outside it (a tall tree
-	// or a cliff up the hill) still throw their shadows into it. Metres.
+	// So casters outside the shadowed area (a tall tree up the hill) still throw shadows into it. Metres.
 	static constexpr float ShadowCasterReach = 60.0f;
 
 	struct ShadowMapPassData
@@ -119,8 +118,7 @@ namespace Hydro
 			view.ShadowTarget->Resize(size, size);
 		}
 
-		// Looks along the sunlight at what the view's camera looks at (FogOrigin), covering ShadowDistance metres each
-		// way, starting ShadowCasterReach metres further towards the sun.
+		// Looks along the sunlight at FogOrigin, covering ShadowDistance metres each way.
 		const float distance = std::max(lighting.ShadowDistance, 1.0f);
 		const glm::vec3 travel = glm::normalize(lighting.SunDirection);
 		const glm::vec3 up = std::abs(travel.z) > 0.99f ? glm::vec3(0.0f, 1.0f, 0.0f) : glm::vec3(0.0f, 0.0f, 1.0f);
@@ -129,8 +127,7 @@ namespace Hydro
 		const glm::mat4 lightView = glm::lookAt(centre - travel * back, centre, up);
 		glm::mat4 projection = Camera::Orthographic(-distance, distance, -distance, distance, 0.0f, back + distance);
 
-		// Texel snapping: the world's origin lands on a texel corner, so the map slides over the world in whole texels as
-		// the camera moves and shadow edges stay put instead of crawling.
+		// Texel snapping: the map slides over the world in whole texels, so shadow edges don't crawl as the camera moves.
 		const glm::mat4 matrix = projection * lightView;
 		const float halfSize = (float)size * 0.5f;
 		const glm::vec4 origin = matrix * glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
@@ -173,7 +170,7 @@ namespace Hydro
 			return;
 		}
 
-		// Cleared to the far plane: nothing casts. End leaves the map ready to be sampled by the scene pass.
+		// Cleared to the far plane: nothing casts.
 		view.ShadowTarget->Begin(context.CommandBuffer, context.Frame, RenderTargetBeginInfo::Clear(glm::vec4(0.0f)));
 		Renderer3D::RecordShadowCasters(context);
 

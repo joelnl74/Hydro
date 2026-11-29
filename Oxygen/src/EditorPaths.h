@@ -7,12 +7,11 @@
 
 namespace Hydro
 {
-	// Where the editor keeps things: the active project's folders, and the user's own folder. Nothing depends on the working
-	// directory. Without a project (the hub shows) the project paths fall back to the user folder.
+	// Nothing depends on the working directory. Without a project the project paths fall back to the user folder.
 	class EditorPaths
 	{
 	public:
-		// An environment variable's value; empty when it isn't set. (_dupenv_s on Windows: getenv is deprecated there.)
+		// _dupenv_s: getenv is deprecated on Windows.
 		static std::string ReadEnvironment(const char* name)
 		{
 #if defined(_WIN32)
@@ -31,7 +30,7 @@ namespace Hydro
 #endif
 		}
 
-		// Per user, not per repository or project: %APPDATA%/Hydro/Oxygen (the editor settings, imgui.ini).
+		// %APPDATA%/Hydro/Oxygen: per user, not per repository or project.
 		static std::filesystem::path GetUserDirectory()
 		{
 			if (const std::string appData = ReadEnvironment("APPDATA"); appData.empty() == false)
@@ -45,15 +44,11 @@ namespace Hydro
 			return std::filesystem::current_path() / ".hydro-user";
 		}
 
-		// The editor's own settings (theme, colours, sizes, the session): per user.
 		static std::filesystem::path GetEditorSettingsPath() { return GetUserDirectory() / "EditorSettings.yaml"; }
-		// ImGui's window positions and docking: per user.
 		static std::filesystem::path GetImGuiIniPath() { return GetUserDirectory() / "imgui.ini"; }
-		// The project hub's recent projects: per user.
 		static std::filesystem::path GetRecentProjectsPath() { return GetUserDirectory() / "RecentProjects.yaml"; }
 
-		// Makes the user folder and, once, copies the files older editors kept next to the working directory (Oxygen/)
-		// into it. Runs in CreateApplication, before the log exists: never logs.
+		// Runs in CreateApplication, before the log exists: never logs.
 		static void PrepareUserDirectory(const std::filesystem::path& legacyDirectory)
 		{
 			std::error_code ec;
@@ -68,7 +63,7 @@ namespace Hydro
 			}
 		}
 
-		// What the editor remembers about one project (its last scene): <project>/.hydro/Editor.yaml, not in git.
+		// <project>/.hydro/Editor.yaml, not in git.
 		static std::filesystem::path GetProjectEditorStatePath() { return GetProjectDirectory() / ".hydro" / "Editor.yaml"; }
 
 		static std::filesystem::path GetProjectDirectory()
@@ -93,11 +88,10 @@ namespace Hydro
 
 		static std::filesystem::path GetScenesDirectory() { return GetAssetsDirectory() / "Scenes"; }
 
-		// View captures (Capture menu, F9): <project>/.hydro/captures. A cache folder, not in git.
+		// <project>/.hydro/captures: a cache folder, not in git.
 		static std::filesystem::path GetCapturesDirectory() { return GetProjectDirectory() / ".hydro" / "captures"; }
 		static std::filesystem::path GetPrefabsDirectory() { return GetAssetsDirectory() / "Prefabs"; }
 
-		// Turns an entity / scene name into something safe to use as a file name.
 		static std::string ToFileName(const std::string& name)
 		{
 			std::string result;

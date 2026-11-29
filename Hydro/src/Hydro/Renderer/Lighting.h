@@ -6,8 +6,7 @@
 
 namespace Hydro
 {
-	// A scene's look under forward lighting, saved in the scene. Without it (Override off) its Global lights are the
-	// ambient and there is no fog, so a 2D scene switched to the 3D preset keeps its mood.
+	// Without Override, the scene's Global lights are the ambient and there is no fog.
 	struct SceneEnvironment
 	{
 		bool Override = false;
@@ -27,7 +26,7 @@ namespace Hydro
 		bool operator!=(const SceneEnvironment& other) const { return (*this == other) == false; }
 	};
 
-	// The lights one view is lit with: those reaching nearest to the camera's ground focus are kept (warned once).
+	// Lights reaching nearest to the camera's ground focus are kept (warned once).
 	constexpr uint32_t MaxForwardLightsPerView = 64;
 
 	enum class ForwardLightType : uint32_t
@@ -36,7 +35,7 @@ namespace Hydro
 		Spot = 1
 	};
 
-	// A point or spot light as the forward shaders see it: world space, Z up.
+	// World space, Z up.
 	struct ForwardLight
 	{
 		ForwardLightType Type = ForwardLightType::Point;
@@ -48,14 +47,13 @@ namespace Hydro
 		float CosOuter = 1.0f;
 	};
 
-	// Everything a view is lit with this frame, gathered by SceneRenderer and uploaded by Renderer2D::SetSceneLighting.
 	struct SceneLighting
 	{
 		glm::vec3 CameraPosition{ 0.0f };
 		bool HasSun = false;
 		glm::vec3 SunDirection{ 0.0f, 0.0f, -1.0f }; // where the light travels
 		glm::vec3 SunColor{ 0.0f };                   // times the intensity
-		// Drawn when the view has the SunShadows feature; the map covers ShadowDistance metres around FogOrigin.
+		// The map covers ShadowDistance metres around FogOrigin.
 		bool SunShadows = false;
 		float ShadowStrength = 1.0f;
 		float ShadowDistance = 24.0f;
@@ -64,7 +62,7 @@ namespace Hydro
 		glm::vec3 GroundAmbient{ 0.0f };
 		bool Fog = false;
 		glm::vec3 FogColor{ 0.0f };
-		// Fog is measured from the ground point the camera looks at, so a camera far above sees as clearly as a tilted one.
+		// The ground point the camera looks at, so a camera far above sees as clearly as a tilted one.
 		glm::vec3 FogOrigin{ 0.0f };
 		float FogStart = 0.0f;
 		float FogEnd = 1.0f;

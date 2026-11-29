@@ -41,8 +41,7 @@ namespace Hydro
 	static_assert(offsetof(MaterialUniform, Emission) == 16 && offsetof(MaterialUniform, Tiling) == 32
 		&& offsetof(MaterialUniform, AlphaCutoff) == 40, "MaterialUniform: must match the std140 block in mesh.frag");
 
-	// A Standard material on the GPU: its uniform data and a persistent descriptor set (set 1) with the
-	// albedo, emissive and normal textures. Immutable: a change to the data is another material.
+	// Immutable: a change to the data is another material.
 	struct MeshMaterial
 	{
 		MaterialData Data;
@@ -73,8 +72,7 @@ namespace Hydro
 	};
 	static_assert(sizeof(TerrainSurfaceUniform) == 224, "TerrainSurfaceUniform: must match the std140 block in terrain.frag");
 
-	// A terrain surface material on the GPU: its uniform data and a persistent descriptor set (set 1 of terrain.frag)
-	// with the weight map and the layers' albedos and normal maps. Immutable, like MeshMaterial.
+	// Immutable, like MeshMaterial.
 	struct TerrainSurfaceGPU
 	{
 		TerrainSurfaceMaterial Data;
@@ -144,8 +142,7 @@ namespace Hydro
 		std::vector<Scope<TerrainSurfaceGPU>> TerrainSurfaces;
 		std::vector<ShapeEntry> Shapes;
 		std::map<MeshPipelineKey, Scope<VulkanPipeline>> Pipelines; // a null entry failed to build (logged once)
-		// Material shaders that didn't compile, by handle: their file's time then. Never in the shader library, so hot
-		// reload doesn't watch them; a save of the file tries again.
+		// Never in the shader library, so hot reload doesn't watch them; a save of the file tries again.
 		std::map<uint64_t, std::filesystem::file_time_type> FailedMaterialShaders;
 
 		Ref<Texture2D> WhiteTexture;
@@ -166,8 +163,7 @@ namespace Hydro
 	static constexpr const char* MeshShaderName = "Mesh";
 	static constexpr const char* MeshShadowCasterShaderName = "MeshShadowCaster";
 	static constexpr const char* TerrainSurfaceShaderName = "TerrainSurface";
-	// The Standard material with a screen-door fade (a game effect: the camera's occluder fade), only for draws whose
-	// opacity is below 1, so the main mesh shader stays without it.
+	// Only for draws whose opacity is below 1, so the main mesh shader stays without the fade.
 	static constexpr const char* MeshFadeShaderName = "MeshFade";
 	// Material shaders (MaterialData::Shader) are kept in the shader library as "<prefix><asset handle>".
 	static constexpr const char* MaterialShaderNamePrefix = "MaterialShader:";
@@ -227,8 +223,7 @@ namespace Hydro
 		}
 		s_Data3D->MaterialLayout = VulkanDescriptorAllocator::GetLayout(bindings);
 
-		// Set 1 of terrain.frag: the surface's uniform data, the weight map, the layers' albedos and then their normal maps
-		// (one binding each: the shader picks a layer per pixel through a switch, so no non-uniform indexing is needed).
+		// One binding per layer texture: the shader picks a layer through a switch, so no non-uniform indexing is needed.
 		s_Data3D->LinearClampSampler = CreateSampler(VK_FILTER_LINEAR, VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE);
 		std::vector<VkDescriptorSetLayoutBinding> terrainBindings(2 + 2 * MaxTerrainLayers);
 		for (uint32_t i = 0; i < (uint32_t)terrainBindings.size(); i++)
@@ -353,8 +348,7 @@ namespace Hydro
 		return material;
 	}
 
-	// The cached material for `data`. A texture that was (re)loaded since the material was made gives it a
-	// new set; the old one is freed through the deletion queue.
+	// A texture (re)loaded since the material was made gives it a new set.
 	static MeshMaterial* GetMaterial(const MaterialData& data)
 	{
 		const Ref<Texture2D> albedo = (uint64_t)data.Albedo != 0 ? AssetManager::GetLoadedAsset<Texture2D>(data.Albedo) : nullptr;
@@ -375,8 +369,7 @@ namespace Hydro
 				material.LastUsedFrame = frame;
 				return &material;
 			}
-			// Textures change between frames, so no draw of this frame points at the stale material; frames in flight
-			// still may, so its set and buffer go through the deletion queue.
+			// No draw of this frame points at the stale material; frames in flight may, so it goes through the deletion queue.
 			materials.erase(it);
 			break;
 		}
@@ -493,7 +486,6 @@ namespace Hydro
 		return surface;
 	}
 
-	// The cached terrain surface for `data`; a layer texture (re)loaded since gives it a new set, like GetMaterial.
 	static TerrainSurfaceGPU* GetTerrainSurface(const TerrainSurfaceMaterial& data)
 	{
 		Ref<Texture2D> albedos[MaxTerrainLayers];
@@ -610,8 +602,7 @@ namespace Hydro
 		return entry.MeshRef;
 	}
 
-	// A material shader's fragment stage with the engine's mesh.vert, compiled when first used. Throws (logged by the
-	// caller) when the asset isn't a shader in the project or doesn't compile.
+	// Compiled when first used. Throws when the asset isn't a shader in the project or doesn't compile.
 	static VulkanShader& LoadMaterialShader(const std::string& name, AssetHandle handle)
 	{
 		const AssetMetadata* metadata = AssetManager::GetMetadata(handle);
@@ -622,7 +613,6 @@ namespace Hydro
 		return VulkanShaderLibrary::Load(name, "shaders/mesh.vert", AssetManager::GetAbsolutePath(handle).string());
 	}
 
-	// A material shader that failed: has its file been saved since?
 	static bool MaterialShaderFileChanged(uint64_t handle)
 	{
 		auto failed = s_Data3D->FailedMaterialShaders.find(handle);
@@ -641,8 +631,7 @@ namespace Hydro
 		return true;
 	}
 
-	// The mesh pipeline for `target` (the view's, or its shadow map for a shadow caster). `faded`: the fade variant.
-	// `materialShader`: MaterialData::Shader (0 = Standard); it also draws faded meshes, never casters or terrain.
+	// `materialShader` (0 = Standard) also draws faded meshes, never casters or terrain.
 	static VulkanPipeline* GetPipeline(const RenderViewData& view, const VulkanRenderTarget& target, bool writeEntityID,
 		bool shadowCaster = false, bool terrainSurface = false, bool faded = false, uint64_t materialShader = 0)
 	{
@@ -756,8 +745,7 @@ namespace Hydro
 			return;
 		}
 
-		// By pipeline (pickable or not, faded or not, Standard or terrain surface, material shader), then material, then
-		// front to back.
+		// By pipeline, then material, then front to back.
 		std::sort(view.MeshDraws.begin(), view.MeshDraws.end(), [](const MeshDraw& a, const MeshDraw& b)
 		{
 			const bool aPickable = a.EntityID >= 0;
@@ -793,8 +781,7 @@ namespace Hydro
 			return a.SortDepth < b.SortDepth;
 		});
 
-		// The draws are sorted by pipeline, so it is looked up again only when the next draw needs another one. A material
-		// shader that can't be used falls back to the Standard pipeline (the error is logged once).
+		// A material shader that can't be used falls back to the Standard pipeline (logged once).
 		const bool hasEntityID = view.Target->GetSpecification().EntityID;
 		bool havePipeline = false;
 		bool lastPickable = false;
@@ -890,8 +877,7 @@ namespace Hydro
 			return;
 		}
 
-		// In submission order (the shadow pass runs before RecordMeshes sorts them): the map has no colour, so
-		// order only costs overdraw.
+		// In submission order: the map has no colour, so order only costs overdraw.
 		VkCommandBuffer commandBuffer = context.CommandBuffer;
 		pipeline->Bind(commandBuffer, view.ShadowTarget->GetExtent());
 		// Set 0 for the shadow matrix (FrameLightingUniform, written by SceneLightingBuffer).
@@ -936,8 +922,7 @@ namespace Hydro
 			return;
 		}
 
-		// Unused for a while (a slider dragged through many sizes or tints leaves many): their GPU objects
-		// go through the deletion queue.
+		// A slider dragged through many sizes or tints leaves many unused ones.
 		const uint64_t frame = Time::GetFrameCount();
 		const auto unused = [frame](uint64_t lastUsed) { return lastUsed + UnusedFramesBeforeFree < frame; };
 		std::vector<Scope<MeshMaterial>>& materials = s_Data3D->Materials;

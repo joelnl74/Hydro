@@ -8,7 +8,7 @@
 
 namespace Hydro
 {
-	// A kept value as text, so NativeScriptComponent needs no YAML types.
+	// As text, so NativeScriptComponent needs no YAML types.
 	static std::string ToText(const YAML::Node& node)
 	{
 		YAML::Emitter out;
@@ -128,8 +128,7 @@ namespace Hydro
 			{
 				out << YAML::Key << "Properties" << YAML::Value << YAML::BeginMap;
 
-				// Sorted by key with the kept values, so a scene saves the same way every time. A property's own value wins
-				// over a kept one under the same key.
+				// Sorted by key so a scene saves the same way every time. A property's own value wins over a kept one.
 				std::vector<std::string> keys;
 				keys.reserve(script.Properties.size() + script.KeptProperties.size());
 				for (const auto& entry : script.Properties)

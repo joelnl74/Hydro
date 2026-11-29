@@ -87,8 +87,7 @@ namespace Hydro
 			return {};
 		}
 
-		// Created in file order with new UUIDs; each becomes its saved parent's copy's last child, keeping the subtree's
-		// order. A parent outside the prefab (a hand-edited file) makes it a child of the root.
+		// Created in file order with new UUIDs. A parent outside the prefab (a hand-edited file) makes it a child of the root.
 		std::vector<Entity> created;
 		std::unordered_map<UUID, UUID> remap;
 		std::unordered_map<UUID, Entity> bySavedId;

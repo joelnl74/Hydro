@@ -17,8 +17,7 @@
 
 #include <cmath>
 
-// Proves Jolt builds and links and that its Y-up defaults are all replaced for a Z-up world. The layer setup is
-// the smallest Jolt accepts. TODO(physics): remove once PhysicsWorld3D has real tests.
+// Proves Jolt links and that its Y-up defaults are all replaced. TODO(physics): remove once PhysicsWorld3D has real tests.
 namespace Hydro
 {
 	static constexpr JPH::ObjectLayer s_SpikeLayerStatic = 0;
@@ -93,19 +92,17 @@ namespace Hydro
 
 		JPH::BodyInterface& bodies = physicsSystem.GetBodyInterface();
 
-		// A static floor whose top is at z = 0.
 		const JPH::BodyID floorBody = bodies.CreateAndAddBody(
 			JPH::BodyCreationSettings(new JPH::BoxShape(JPH::Vec3(20.0f, 20.0f, 0.5f)), JPH::RVec3(0.0f, 0.0f, -0.5f),
 				JPH::Quat::sIdentity(), JPH::EMotionType::Static, s_SpikeLayerStatic),
 			JPH::EActivation::DontActivate);
 
-		// A 1 x 1 x 1 box dropped from z = 3, off to the side of the character's path.
 		const JPH::BodyID boxBody = bodies.CreateAndAddBody(
 			JPH::BodyCreationSettings(new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)), JPH::RVec3(0.0f, 5.0f, 3.0f),
 				JPH::Quat::sIdentity(), JPH::EMotionType::Dynamic, s_SpikeLayerMoving),
 			JPH::EActivation::Activate);
 
-		// A slab rising along +X from x = rampStartX at rampAngle (a negative rotation about +Y lifts the +X end).
+		// A negative rotation about +Y lifts the +X end.
 		const float sinAngle = std::sin(rampAngle);
 		const float cosAngle = std::cos(rampAngle);
 		const JPH::RVec3 rampCentre(rampStartX + rampHalfLength * cosAngle + rampHalfThickness * sinAngle, 0.0f,

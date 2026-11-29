@@ -1,11 +1,7 @@
 #version 450
 
-// Applies the light buffer to the scene. The pipeline multiplies the target by this colour twice over
-// (BlendMode::Multiply2x), so the light is halved here: 1 in the buffer leaves the scene as it is,
-// 2 makes it twice as bright, 0 makes it black.
-//
-// The descriptor set binds an array of images (see VulkanDescriptorBuilder::BindImage); every element
-// is the light buffer, and only the first is read.
+// The pipeline multiplies by this twice (BlendMode::Multiply2x), so the light is halved: 1 leaves the scene as it is.
+// Every array element is the light buffer; only the first is read.
 layout(binding = 0) uniform sampler2D inLightBuffer[32];
 
 layout(location = 0) in vec2 fragUV;

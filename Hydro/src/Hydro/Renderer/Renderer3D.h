@@ -16,8 +16,7 @@ namespace Hydro
 	class RenderView;
 	struct RenderPassContext;
 
-	// A terrain's top surface material (terrain.frag picks a layer per art pixel), made by SceneRenderer every frame.
-	// Plain data: Renderer3D caches its GPU state by value, like Standard materials.
+	// Plain data: Renderer3D caches its GPU state by value.
 	struct TerrainSurfaceMaterial
 	{
 		Ref<Texture2D> Weights;          // the weight map (TerrainCache), sampled linearly and clamped
@@ -35,7 +34,6 @@ namespace Hydro
 		bool operator!=(const TerrainSurfaceMaterial& other) const { return (*this == other) == false; }
 	};
 
-	// Meshes for the last frame (all views), for the Stats window.
 	struct Renderer3DStatistics
 	{
 		uint32_t MeshDraws = 0;       // draw calls (one per sub-mesh drawn)
@@ -46,8 +44,7 @@ namespace Hydro
 		uint32_t TerrainDraws = 0;    // of the mesh draws, terrain surfaces
 	};
 
-	// Queues meshes and terrain surfaces for a view and records them for MeshPass and ShadowMapPass. Call between
-	// Renderer2D::BeginScene and EndScene (its camera); started and stopped by Renderer.
+	// Call between Renderer2D::BeginScene and EndScene (its camera).
 	class Renderer3D
 	{
 	public:
@@ -58,25 +55,21 @@ namespace Hydro
 		static void BeginScene(RenderView& view);
 		static void EndScene();
 
-		// Materials are cached by their data, so equal ones share a descriptor set. `entityID` -1 = not pickable;
-		// `opacity` below 1 dithers the mesh away (0 = gone) while its shadow stays.
+		// `entityID` -1 = not pickable; `opacity` below 1 dithers the mesh away while its shadow stays.
 		static void DrawMesh(const Ref<Mesh>& mesh, uint32_t subMesh, const MaterialData& material, const glm::mat4& transform,
 			int32_t entityID, bool castShadows = true, float opacity = 1.0f);
 
-		// A TerrainCache chunk mesh (UVs are positions in the terrain's space); it casts like an opaque mesh.
+		// UVs are positions in the terrain's space.
 		static void DrawTerrainSurface(const Ref<Mesh>& mesh, uint32_t subMesh, const TerrainSurfaceMaterial& material,
 			const glm::mat4& transform, int32_t entityID, bool castShadows = true);
 
 		// Made once per shape and parameters, and kept while used.
 		static Ref<Mesh> GetShapeMesh(const MeshComponent& component);
 
-		// MeshPass: the view's queued meshes.
 		static void RecordMeshes(RenderPassContext& context);
-		// ShadowMapPass, inside the map it has begun: the casting meshes, depth only, cut out like their material.
+		// Inside the map ShadowMapPass has begun.
 		static void RecordShadowCasters(RenderPassContext& context);
-		// Frees shapes and materials no frame has used for a while and updates the stats.
 		static void EndFrame();
-		// A shader of the VulkanShaderLibrary was reloaded: drops the pipelines built from it.
 		static void OnShaderReloaded(const std::string& name);
 
 		static Renderer3DStatistics GetStats();

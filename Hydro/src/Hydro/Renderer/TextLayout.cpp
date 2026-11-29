@@ -61,7 +61,7 @@ namespace Hydro
 		return codepoint;
 	}
 
-	// The glyph a character draws with: its own, else '?' (reported once per font), else none.
+	// Its own, else '?' (reported once per font), else none.
 	static const FontGlyph* ResolveGlyph(const FontData& data, uint32_t codepoint, const Font* font)
 	{
 		if (const FontGlyph* glyph = data.FindGlyph(codepoint))
@@ -75,7 +75,7 @@ namespace Hydro
 		return data.FindGlyph('?');
 	}
 
-	// The advance of characters [begin, end) in font pixels, kerning included.
+	// In font pixels, kerning included.
 	static float Measure(const std::vector<uint32_t>& codepoints, size_t begin, size_t end, const FontData& data)
 	{
 		float width = 0.0f;

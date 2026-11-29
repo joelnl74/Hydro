@@ -12,13 +12,11 @@
 
 namespace Hydro
 {
-	// Widgets shared by the asset editors so their rows look like the inspector's.
 	class PropertyUI
 	{
 	public:
 		static constexpr float LabelWidth = 110.0f;
 
-		// A two-column row: label, then whatever `widget` draws (full width).
 		template<typename WidgetFunction>
 		static void Row(const char* label, WidgetFunction widget)
 		{
@@ -39,7 +37,7 @@ namespace Hydro
 			ImGui::PopID();
 		}
 
-		// A number you type into; clamped to [min, max] once you leave the field. True when it changed.
+		// Clamped to [min, max] once you leave the field.
 		static bool InputFloat(const char* id, float& value, const char* format = "%.3f", float min = -FLT_MAX, float max = FLT_MAX)
 		{
 			bool changed = ImGui::InputFloat(id, &value, 0.0f, 0.0f, format);
@@ -52,7 +50,6 @@ namespace Hydro
 			return changed;
 		}
 
-		// Two unsigned numbers side by side (sizes, offsets in pixels). True when one changed.
 		static bool InputUVec2(const char* id, glm::uvec2& value, uint32_t min = 0, uint32_t max = 65536)
 		{
 			int values[2] = { (int)value.x, (int)value.y };
@@ -76,7 +73,7 @@ namespace Hydro
 			return changed;
 		}
 
-		// Draws sprite `index` of `texture` letterboxed into a size x size box.
+		// Letterboxed into a size x size box.
 		static void SpriteImage(const Ref<Texture2D>& texture, uint32_t index, float size, bool flipX = false)
 		{
 			const ImVec2 cursor = ImGui::GetCursorPos();

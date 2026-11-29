@@ -28,7 +28,6 @@ namespace Hydro
 				NativeScriptComponent::Script& script = scripts.Scripts[i];
 				ImGui::PushID(i);
 
-				// Script name + remove button.
 				ImGui::AlignTextToFramePadding();
 				if (script.Name.empty())
 				{
@@ -60,8 +59,7 @@ namespace Hydro
 				{
 					ImGui::Spacing();
 
-					// While the game runs, the fields show what the script holds now and edits go straight into it (#146).
-					// They are made on the play copy, so Stop discards them like every other Play edit.
+					// While the game runs, fields show what the script holds now and edits go straight into it (discarded on Stop).
 					ScriptableEntity* instance = script.Instance.get();
 					for (const ScriptProperty& property : typeInfo->Properties)
 					{
@@ -100,8 +98,7 @@ namespace Hydro
 					}
 				}
 
-				// Saved values no property reads (renamed or removed, or the script isn't registered): kept so saving
-				// loses nothing (#143). Drop them once they are known to be stale.
+				// Saved values no property reads: kept so saving loses nothing. Drop them once they are known to be stale.
 				if (script.KeptProperties.empty() == false)
 				{
 					std::string keys;
@@ -244,8 +241,7 @@ namespace Hydro
 			return;
 		}
 
-		// A script runs once per entity, so ones already added are greyed out. The component is added when a script
-		// is picked.
+		// One script per class per entity, so ones already added are greyed out.
 		const bool hasScripts = entity.HasComponent<NativeScriptComponent>();
 		for (const std::string& name : names)
 		{

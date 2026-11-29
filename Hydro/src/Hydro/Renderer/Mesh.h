@@ -11,7 +11,7 @@
 
 namespace Hydro
 {
-	// One vertex of a mesh: Z-up, metres. The colour multiplies the material (white for built-in shapes).
+	// Z-up, metres. The colour multiplies the material.
 	struct MeshVertex
 	{
 		glm::vec3 Position{ 0.0f };
@@ -20,27 +20,24 @@ namespace Hydro
 		glm::vec4 Color{ 1.0f };
 	};
 
-	// A range of a mesh's indices drawn with one material (MeshComponent::Materials[MaterialSlot]).
 	struct SubMesh
 	{
 		uint32_t FirstIndex = 0;
 		uint32_t IndexCount = 0;
 		uint32_t MaterialSlot = 0;
-		// Where an imported sub-mesh came from: the glTF node (index, name) and its primitive. -1 for built-in shapes.
+		// -1 for built-in shapes.
 		int32_t SourceNode = -1;
 		uint32_t SourcePrimitive = 0;
 		std::string SourceName;
 	};
 
-	// What a model's collision proxy is.
 	enum class MeshCollisionKind : uint8_t
 	{
 		Convex = 0, // a "_COL" node: solid, the convex hull of its points (a pillar, a rock, a building's block)
 		Walk        // a "_WALK" node: its triangles as they are, walkable ground (a bridge's arch, a slope, a floor)
 	};
 
-	// A collision shape a model carries for the physics world (a _COL or _WALK node): not drawn, not in the bounds.
-	// In the model's space, like its vertices.
+	// A _COL or _WALK node: not drawn, not in the bounds. In the model's space.
 	struct MeshCollisionProxy
 	{
 		std::string Name; // the glTF node's name
@@ -49,7 +46,6 @@ namespace Hydro
 		std::vector<uint32_t> Indices; // triangles, counter-clockwise seen from outside
 	};
 
-	// A mesh on the CPU: what MeshFactory and the glTF importer (MeshImporter) make, and what Mesh uploads.
 	struct MeshData
 	{
 		std::vector<MeshVertex> Vertices;
@@ -58,7 +54,6 @@ namespace Hydro
 		std::vector<MeshCollisionProxy> CollisionProxies; // kept on the CPU by Mesh; never uploaded
 	};
 
-	// A material slot of an imported mesh: its name and the .hymat the import made, unless a MeshComponent names another.
 	struct MeshMaterialInfo
 	{
 		std::string Name;
@@ -67,15 +62,14 @@ namespace Hydro
 
 	struct MeshBuffers; // Platform/Vulkan/VulkanMeshData.h
 
-	// A static mesh on the GPU with its sub-meshes and bounds, shared through Ref. Built-in shapes have no handle;
-	// model files are assets imported once by the AssetManager.
+	// Built-in shapes have no handle.
 	class Mesh : public Asset
 	{
 	public:
 		Mesh(const MeshData& data, const std::string& debugName);
 		~Mesh() override;
 
-		// The AssetManager's loader (MeshImporter::ImportAsset). nullptr (logged) when the file can't be read.
+		// nullptr (logged) when the file can't be read.
 		static Ref<Mesh> LoadUncached(const std::filesystem::path& path);
 
 		static AssetType GetStaticType() { return AssetType::Mesh; }
@@ -85,7 +79,7 @@ namespace Hydro
 		Mesh& operator=(const Mesh&) = delete;
 
 		const std::vector<SubMesh>& GetSubMeshes() const { return m_SubMeshes; }
-		// The model's _COL / _WALK nodes; empty for built-in shapes and models without any (they collide as their box).
+		// Empty for built-in shapes and models without any (they collide as their box).
 		const std::vector<MeshCollisionProxy>& GetCollisionProxies() const { return m_CollisionProxies; }
 		const glm::vec3& GetBoundsMin() const { return m_BoundsMin; }
 		const glm::vec3& GetBoundsMax() const { return m_BoundsMax; }
@@ -94,7 +88,7 @@ namespace Hydro
 
 		const MeshBuffers& GetBuffers() const { return *m_Buffers; }
 
-		// One per material slot (the largest SubMesh::MaterialSlot + 1); empty for built-in shapes.
+		// One per material slot; empty for built-in shapes.
 		const std::vector<MeshMaterialInfo>& GetMaterials() const { return m_Materials; }
 		void SetMaterials(const std::vector<MeshMaterialInfo>& materials) { m_Materials = materials; }
 		uint32_t GetMaterialSlotCount() const;

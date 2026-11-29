@@ -22,15 +22,14 @@
 
 namespace Hydro
 {
-	// One cache entry: the loaded object (null when loading failed) and what it was loaded from.
 	struct LoadedAsset
 	{
 		Ref<Asset> Object;
 		AssetType Type = AssetType::None;
-		std::string Path;      // registry path (forward slashes) it was loaded from
+		std::string Path;
 		uint64_t Version = 0;  // file + .hymeta modification times
 		bool Failed = false;
-		bool InMemory = false; // AddMemoryAsset: made in code, no file
+		bool InMemory = false;
 	};
 
 	struct AssetManagerData
@@ -44,7 +43,7 @@ namespace Hydro
 	static const std::filesystem::path s_EmptyPath;
 	static const AssetRegistry s_EmptyRegistry;
 
-	// `file` relative to the asset folder, or empty when it is outside it (or no project is open).
+	// Empty when `file` is outside the asset folder.
 	static std::filesystem::path ToRelativePath(const std::filesystem::path& file)
 	{
 		if (s_Data == nullptr || s_Data->AssetDirectory.empty())
@@ -107,7 +106,6 @@ namespace Hydro
 			return;
 		}
 
-		// GPU images go through the renderer's deletion queue; objects held elsewhere live on.
 		s_Data->Loaded.clear();
 		s_Data->AssetDirectory.clear();
 		s_Data->Registry.Clear();
@@ -136,10 +134,10 @@ namespace Hydro
 		struct FoundFile
 		{
 			std::filesystem::path Absolute;
-			std::string Key; // relative path, forward slashes (AssetRegistry::MakePathKey)
+			std::string Key;
 			AssetType Type = AssetType::None;
 			AssetHandle Handle = 0;
-			bool IsCopy = false; // had another file's handle
+			bool IsCopy = false;
 		};
 
 		std::vector<FoundFile> files;
@@ -278,8 +276,7 @@ namespace Hydro
 
 		s_Data->Registry = std::move(registry);
 
-		// Assets whose file is gone are dropped. A moved file keeps its entry: the next GetAsset reloads it. Memory
-		// assets have no file and stay.
+		// A moved file keeps its entry (the next GetAsset reloads it); memory assets have no file and stay.
 		for (auto it = s_Data->Loaded.begin(); it != s_Data->Loaded.end();)
 		{
 			it = it->second.InMemory || IsAssetHandleValid(it->first) ? std::next(it) : s_Data->Loaded.erase(it);
@@ -575,7 +572,7 @@ namespace Hydro
 		return s_Data->AssetDirectory / metadata->Path;
 	}
 
-	// The file's and (for images) its .hymeta's modification times, so saving either reloads the asset.
+	// File and .hymeta modification times, so saving either reloads the asset.
 	static uint64_t GetSourceVersion(const std::filesystem::path& absolute, AssetType type)
 	{
 		std::error_code ec;
@@ -605,7 +602,6 @@ namespace Hydro
 			}
 			case AssetType::SpriteAnimation:
 			{
-				// Its texture comes through this manager (Texture2D::LoadFromFile).
 				return SpriteAnimationSet::LoadUncached(absolute);
 			}
 			case AssetType::Prefab:
@@ -614,12 +610,10 @@ namespace Hydro
 			}
 			case AssetType::Material:
 			{
-				// Loads its textures through this manager.
 				return MaterialAsset::LoadUncached(absolute);
 			}
 			case AssetType::Mesh:
 			{
-				// The first import writes its textures, materials and .hymeta (registered through this manager).
 				return Mesh::LoadUncached(absolute);
 			}
 			case AssetType::RenderProfile:
@@ -628,7 +622,6 @@ namespace Hydro
 			}
 			case AssetType::Font:
 			{
-				// Loads its page images through this manager.
 				return Font::LoadUncached(absolute);
 			}
 			case AssetType::Terrain:
@@ -704,8 +697,8 @@ namespace Hydro
 		}
 		else
 		{
-			// A file that was fine and is now broken (a save in progress, a bad edit) keeps its last good object. Looked
-			// up again: loading may have loaded other assets and moved the table.
+			// A file that is now broken (a save in progress) keeps its last good object.
+			// Looked up again: loading may have loaded other assets and moved the table.
 			auto previous = s_Data->Loaded.find(handle);
 			if (previous != s_Data->Loaded.end())
 			{
@@ -757,7 +750,7 @@ namespace Hydro
 			return 0;
 		}
 
-		AssetHandle handle; // a new random UUID
+		AssetHandle handle;
 		while ((uint64_t)handle == 0 || s_Data->Registry.Get(handle) != nullptr || s_Data->Loaded.count(handle) != 0)
 		{
 			handle = AssetHandle();
@@ -778,7 +771,6 @@ namespace Hydro
 		{
 			return;
 		}
-		// GPU objects go through the renderer's deletion queue once the last holder lets go.
 		auto found = s_Data->Loaded.find(handle);
 		if (found != s_Data->Loaded.end() && found->second.InMemory)
 		{

@@ -6,7 +6,7 @@ The project started as a Vulkan 2D renderer and has since grown into a broader g
 
 Hydro is primarily a personal engine-development and graphics-programming project. It is under active development and should currently be considered **experimental rather than production-ready**.
 
-> Development currently focuses on Windows, Vulkan, editor tooling, and building the rendering and gameplay technology required for 2D and HD-2D / 3D games.
+> Development currently focuses on Windows, Vulkan, editor tooling, and building the rendering and gameplay technology required for 2D and 2.5D / 3D games.
 
 ---
 
@@ -275,7 +275,7 @@ Later work is expected to expand this into additional collider types, queries, c
 
 ---
 
-# HD-2D / Hybrid Rendering
+# 2.5D / Hybrid Rendering
 
 One of Hydro's current development targets is supporting games that combine traditional sprite-based presentation with 3D environments.
 
@@ -551,7 +551,7 @@ Hydro aims to support:
 - Pixel-art games
 - 3D games
 - Hybrid 2D / 3D projects
-- HD-2D / diorama-style games
+- 2.5D / diorama-style games
 
 ### Build the editor alongside the engine
 
@@ -577,15 +577,15 @@ The engine roadmap is intentionally project-driven. Systems are generally expand
 
 ### Day-time
 
-<img width="1280" height="720" alt="ShrineGlade_Game_20261029-063759-492" src="https://github.com/user-attachments/assets/91d0ad53-0ef5-4025-a218-bd20a069a0c4" />
+<img width="1280" height="720" alt="Game view, day" src="https://github.com/user-attachments/assets/91d0ad53-0ef5-4025-a218-bd20a069a0c4" />
 
 ### Noon
 
-<img width="1280" height="720" alt="ShrineGlade_Game_20261029-063800-790" src="https://github.com/user-attachments/assets/6eab4f3c-5df3-45a8-91c0-cf84e6160b44" />
+<img width="1280" height="720" alt="Game view, noon" src="https://github.com/user-attachments/assets/6eab4f3c-5df3-45a8-91c0-cf84e6160b44" />
 
 ### Night
 
-<img width="1280" height="720" alt="ShrineGlade_Game_20261029-063801-893" src="https://github.com/user-attachments/assets/04b6a645-7364-4920-88ee-6d1730c48b86" />
+<img width="1280" height="720" alt="Game view, night" src="https://github.com/user-attachments/assets/04b6a645-7364-4920-88ee-6d1730c48b86" />
 
 More screenshots and examples will be added as the 3D renderer and editor tooling mature.
 

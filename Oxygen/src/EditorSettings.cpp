@@ -9,7 +9,6 @@
 
 namespace Hydro
 {
-	// ImGui vectors as flow sequences, like the engine's glm conversions: [x, y] / [r, g, b, a].
 	static void WriteVec2(YAML::Emitter& out, const char* key, const ImVec2& value)
 	{
 		out << YAML::Key << key << YAML::Value << YAML::Flow << YAML::BeginSeq << value.x << value.y << YAML::EndSeq;

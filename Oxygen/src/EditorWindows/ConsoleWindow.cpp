@@ -9,7 +9,7 @@ namespace Hydro
 	// Indexed by LogLevel.
 	static const char* const LevelNames[5] = { "Trace", "Info", "Warn", "Error", "Fatal" };
 
-	// Trace and Info follow the theme's text colours; warnings and errors are darker on a light theme to stay readable.
+	// Warnings and errors are darker on a light theme to stay readable.
 	static ImVec4 GetLevelColor(int level)
 	{
 		const ImGuiStyle& style = ImGui::GetStyle();
@@ -92,7 +92,6 @@ namespace Hydro
 			return;
 		}
 
-		// ---- Toolbar ------------------------------------------------------------------
 		if (ImGui::Button("Clear"))
 		{
 			Clear();
@@ -101,7 +100,6 @@ namespace Hydro
 		ImGui::SameLine();
 		ImGui::Checkbox("Auto-scroll", &settings.AutoScroll);
 
-		// Level toggles with counts.
 		uint32_t counts[5] = {};
 		for (const LogMessage& message : m_Messages)
 		{
@@ -128,7 +126,6 @@ namespace Hydro
 
 		ImGui::Separator();
 
-		// ---- Messages -----------------------------------------------------------------
 		ImGui::BeginChild("##ConsoleScroll", { 0.0f, 0.0f }, false, ImGuiWindowFlags_HorizontalScrollbar);
 
 		// Only filtered lines are listed; the clipper then draws just the visible ones.

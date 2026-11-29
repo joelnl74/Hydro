@@ -141,7 +141,7 @@ namespace Hydro
 		}
 	}
 
-	// Two opposite borders (in destination pixels) that fit `span`: shrunk in proportion when they don't, whole pixels.
+	// Shrunk in proportion when they don't fit `span`; whole pixels.
 	static void FitBorders(float span, float& first, float& second)
 	{
 		span = std::max(span, 0.0f);

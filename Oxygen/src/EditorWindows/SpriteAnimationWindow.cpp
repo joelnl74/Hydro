@@ -327,8 +327,7 @@ namespace Hydro
 		ImGui::TextDisabled("Sheet:");
 		ImGui::SameLine();
 
-		// The sprite sheet, picked or dropped from the Project window. Frames keep the sprites the new sheet has by name;
-		// it can't be cleared because a set needs a sheet.
+		// Frames keep the sprites the new sheet has by name; it can't be cleared because a set needs a sheet.
 		const AssetHandle current = m_Texture != nullptr ? m_Texture->GetHandle() : AssetHandle(0);
 		const AssetPickerResult result = AssetPicker::DrawField("##Sheet", current, AssetType::Texture2D,
 			"Frames keep sprites the new sheet has by name.", 240.0f);

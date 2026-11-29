@@ -5,8 +5,8 @@
 
 namespace Hydro
 {
-	// Vulkan's clip-space Y points down; flipping here (and nowhere else) keeps world +Y up on screen. The whole Y row
-	// is negated, not only the scale, so an off-centre projection's Y offset flips with it.
+	// Vulkan's clip-space Y points down; flipping here (and nowhere else) keeps world +Y up on screen.
+	// The whole Y row is negated so an off-centre projection's Y offset flips with it.
 	static glm::mat4 FlipY(glm::mat4 projection)
 	{
 		for (int column = 0; column < 4; column++)

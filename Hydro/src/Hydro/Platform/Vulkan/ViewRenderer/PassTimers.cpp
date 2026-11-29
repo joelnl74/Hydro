@@ -11,8 +11,7 @@ namespace Hydro
 {
 	struct PassTimersData
 	{
-		// Per frame in flight: queries 0 and 1 time all views, then each of the first MaxTimedViews lit views has a
-		// begin/end pair per TimerPhase.
+		// Queries 0 and 1 time all views; then a begin/end pair per TimerPhase for each of the first MaxTimedViews lit views.
 		static constexpr uint32_t MaxTimedViews = 4;
 		static constexpr uint32_t TimerPhaseCount = 3;
 		static constexpr uint32_t QueriesPerFrame = 2 + MaxTimedViews * TimerPhaseCount * 2;
@@ -23,12 +22,11 @@ namespace Hydro
 		float LastLightPassGPUMs = -1.0f;
 		float LastShadowGPUMs = -1.0f;
 		float LastCompositeGPUMs = -1.0f;
-		// Which phases of which timed view each frame slot wrote (a bit per phase).
 		std::array<std::array<uint32_t, MaxTimedViews>, MAX_FRAMES_IN_FLIGHT> TimedPhaseMask{};
 		uint32_t TimedViewCount = 0;
 		uint32_t CurrentTimerSlot = UINT32_MAX;
 
-		// A second pool for the render graph passes; their names are summed over the views.
+		// A second pool for the render graph passes; names are summed over the views.
 		static constexpr uint32_t MaxTimedPasses = 48;
 		VkQueryPool PassTimestampPool = VK_NULL_HANDLE;
 		std::array<std::vector<std::string>, MAX_FRAMES_IN_FLIGHT> TimedPassNames;
@@ -104,7 +102,6 @@ namespace Hydro
 		s_Data = nullptr;
 	}
 
-	// Sums the pass timestamps `frame` wrote last time by pass name, then resets its queries.
 	static void ReadPassTimings(VkCommandBuffer commandBuffer, uint32_t frame)
 	{
 		std::vector<std::string>& names = s_Data->TimedPassNames[frame];
@@ -146,7 +143,6 @@ namespace Hydro
 			PassTimersData::MaxTimedPasses * 2);
 	}
 
-	// The frame and lighting-phase timestamps `frame` wrote last time.
 	static void ReadFrameTimings(uint32_t frame, uint32_t firstQuery)
 	{
 		// {value, availability} per query. Queries that weren't written stay unavailable (VK_NOT_READY) and are skipped.

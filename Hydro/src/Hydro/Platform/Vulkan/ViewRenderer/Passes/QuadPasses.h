@@ -3,7 +3,7 @@
 
 namespace Hydro
 {
-	// Ground decals (SpriteDrawMode::Decal) at Opaque, after the meshes and before the cut-out sprites. Shared depth only.
+	// After the meshes and before the cut-out sprites. Shared depth only.
 	class DecalPass : public RenderPass
 	{
 	public:
@@ -17,7 +17,7 @@ namespace Hydro
 		bool m_EditorView;
 	};
 
-	// Cut-out sprites, then the ones being faded, at Opaque: depth tested and written. Shared depth only.
+	// Shared depth only.
 	class CutoutSpritePass : public RenderPass
 	{
 	public:
@@ -31,8 +31,7 @@ namespace Hydro
 		bool m_EditorView;
 	};
 
-	// The view's translucent list in submission order (SceneRenderer sorts it): sprites, additive sprites, particles,
-	// lines. Without shared depth every quad is drawn here.
+	// In submission order (SceneRenderer sorts it). Without shared depth every quad is drawn here.
 	class TranslucentPass : public RenderPass
 	{
 	public:
@@ -48,7 +47,7 @@ namespace Hydro
 		bool m_EditorView;
 	};
 
-	// Quads queued between BeginOverlay and EndOverlay: on top, after the lighting and the tonemap, never depth tested.
+	// On top, after the lighting and the tonemap, never depth tested.
 	class OverlayPass : public RenderPass
 	{
 	public:
@@ -57,7 +56,7 @@ namespace Hydro
 		void Record(RenderPassContext& context) override;
 	};
 
-	// The Editor view's debug lines (selection bounds, light reach, spot cones), last and depth tested against the scene.
+	// Last, depth tested against the scene.
 	class DebugLinePass : public RenderPass
 	{
 	public:

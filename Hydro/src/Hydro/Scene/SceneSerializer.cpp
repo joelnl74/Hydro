@@ -23,8 +23,7 @@ namespace Hydro
 			return false;
 		}
 
-		// The file's asset handle comes first (AssetMetaSerializer reads only the first line): the one it
-		// already has when the file is overwritten, a new one for a new file.
+		// The handle comes first: AssetMetaSerializer reads only the first line.
 		const AssetHandle handle = AssetManager::ImportAsset(filepath);
 
 		YAML::Emitter out;
@@ -104,8 +103,7 @@ namespace Hydro
 			}
 		}
 
-		// Every entity exists now: make the list depth-first and impossible parents roots (warned). A file Hydro wrote
-		// comes out unchanged.
+		// A file Hydro wrote comes out unchanged.
 		m_Scene->RepairHierarchy();
 
 		HY_CORE_INFO("Loaded scene '{}' ({} entities) from {}", m_Scene->GetName(), count, filepath.string());
@@ -193,8 +191,7 @@ namespace Hydro
 				look.PostProcess = RenderProfileSerializer::LookSourceFromString(postProcessSource.as<std::string>("Scene"));
 			}
 		}
-		// Loaded now (a profile that can't be loaded is logged by the manager), so the renderer finds it.
-		// The handle is kept either way: the scene's own values are drawn until the file is back.
+		// The handle is kept even when the profile can't be loaded: the scene's own values are drawn until the file is back.
 		if ((uint64_t)look.Profile != 0)
 		{
 			AssetManager::GetAsset<RenderProfile>(look.Profile);

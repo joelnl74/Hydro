@@ -6,22 +6,19 @@
 
 namespace Hydro
 {
-	// Live options of an EditorCamera, kept in the editor's settings and passed in with SetSettings.
 	struct EditorCameraSettings
 	{
 		float VerticalFOV = 45.0f; // degrees (perspective)
 		float NearClip = 0.01f;
 		float FarClip = 1000.0f;
 
-		// Multipliers on the default mouse speeds.
 		float OrbitSpeed = 1.0f;
 		float PanSpeed = 1.0f;   // 1: the scene follows the cursor exactly
 		float ZoomSpeed = 1.0f;
-		// Fly mode (right button held, perspective), metres per second; Shift moves faster, the wheel scales it.
+		// Metres per second; Shift moves faster, the wheel scales it.
 		float FlySpeed = 5.0f;
 	};
 
-	// The editor viewport's views, as angles for EditorCamera::SetViewAngles (see ViewPreset).
 	enum class EditorCameraView : uint8_t
 	{
 		Top = 0,     // straight down, north up (the 2D view's angle)
@@ -32,17 +29,15 @@ namespace Hydro
 		Right = 5    // level, looking west
 	};
 
-	// The editor viewport's free camera: a Z-up turntable that orbits, pans, zooms and flies; orthographic is the 2D
-	// view looking straight down. Controls: docs/SceneAndECS.md, "Editor camera controls".
+	// Z-up turntable; orthographic is the 2D view looking straight down.
 	class EditorCamera : public Camera
 	{
 	public:
 		EditorCamera();
 
-		// Applies mouse drags and fly keys since the last call; call it every frame. A drag only starts while
-		// acceptInput is true (the viewport is hovered), but keeps going until its button is released.
+		// A drag only starts while acceptInput is true, but keeps going until its button is released.
 		void Update(float deltaTime, bool acceptInput);
-		// Zooms towards the focal point by a wheel delta (positive = closer); while flying it changes the fly speed.
+		// Positive = closer; while flying it changes the fly speed.
 		void Zoom(float scrollDelta);
 
 		void SetViewportSize(float width, float height);
@@ -52,15 +47,14 @@ namespace Hydro
 		void SetProjectionType(ProjectionType type);
 		ProjectionType GetProjectionType() const { return m_ProjectionType; }
 
-		// Back to the default view at the origin, 10 units visible vertically: top-down in 2D, the Diorama angle in 3D.
 		void Reset();
 		void Focus(const glm::vec3& point);
-		// Centres on point and zooms so frameSize world units fill about a third of the view height (at least minHeight).
+		// frameSize world units fill about a third of the view height (at least minHeight).
 		void Frame(const glm::vec3& point, float frameSize, float minHeight = 6.0f);
 
 		// Degrees: pitch from straight down (0..175), yaw about +Z (0 = north). Perspective only.
 		void SetViewAngles(float pitchDegrees, float yawDegrees);
-		// One of the standard views (Top, Diorama, Front...); switches to perspective first.
+		// Switches to perspective first.
 		void SetView(EditorCameraView view);
 		float GetPitchDegrees() const;
 		float GetYawDegrees() const;
@@ -69,7 +63,6 @@ namespace Hydro
 		bool IsFlying() const { return m_DragMode == DragMode::Fly; }
 		// A mouse drag is going on: the editor keeps other mouse tools (the gizmo) out of it.
 		bool IsDragging() const { return m_DragMode != DragMode::None; }
-		// The fly speed this session, in metres per second (the setting times the wheel's multiplier).
 		float GetFlySpeed() const;
 
 		const glm::mat4& GetView() const { return m_View; }
@@ -90,7 +83,7 @@ namespace Hydro
 		void UpdateView();
 		void UpdateProjection();
 		glm::quat GetOrientation() const;
-		// Height of the view at the focal point; also the orthographic size, so switching projection keeps the framing.
+		// Also the orthographic size, so switching projection keeps the framing.
 		float GetViewHeight() const;
 		float GetWorldUnitsPerPixel() const;
 
@@ -108,7 +101,6 @@ namespace Hydro
 		float m_PerspectivePitch = 0.87266463f; // 50 degrees: the Diorama view
 		float m_PerspectiveYaw = 0.0f;
 
-		// The wheel's multiplier on Settings.FlySpeed while flying (this session only).
 		float m_FlySpeedScale = 1.0f;
 
 		float m_ViewportWidth = 1280.0f;

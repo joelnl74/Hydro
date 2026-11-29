@@ -4,17 +4,12 @@
 
 namespace Hydro
 {
-	// Which render features a view uses; a 2D game, a 3D game and sprites in a 3D world are combinations of them.
-	// The project's default is RendererSettings::Features; a scene may override it (SceneRenderSettings).
-
-	// Depth shared by sprites and meshes.
 	enum class DepthMode : uint8_t
 	{
 		Off = 0,
 		Shared
 	};
 
-	// How translucent things are ordered.
 	enum class SpriteSortMode : uint8_t
 	{
 		SortOrder = 0, // SortOrder, then Z, then standing sprites far to near (the 2D order)
@@ -28,8 +23,7 @@ namespace Hydro
 		Forward        // directional, point and spot lights in the sprite and mesh shaders
 	};
 
-	// How the sprites submitted next are drawn with shared depth (Renderer2D::SetSpriteDrawMode). Without shared
-	// depth everything is drawn Translucent, except Additive.
+	// Without shared depth everything is drawn Translucent, except Additive.
 	enum class SpriteDrawMode : uint8_t
 	{
 		Translucent = 0, // depth test, no depth write, alpha blended, after the cut-out sprites (particles, effects)
@@ -39,21 +33,20 @@ namespace Hydro
 		Additive         // colour times alpha added onto what is behind: among the translucent ones, depth tested, unlit
 	};
 
-	// The alpha mode of sprites that don't choose one.
 	enum class SpriteAlphaDefault : uint8_t
 	{
 		Translucent = 0,
 		Cutout
 	};
 
-	// Cast shadows. Needs forward lighting and shared depth.
+	// Needs forward lighting and shared depth.
 	enum class ShadowMode : uint8_t
 	{
 		Off = 0,
 		Sun // one shadow map for the main directional light, fitted around what the camera looks at
 	};
 
-	// How cut-out standing sprites (Upright, Billboard) cast sun shadows. Every lit sprite receives them.
+	// Every lit sprite receives them.
 	enum class SpriteShadowMode : uint8_t
 	{
 		None = 0, // sprites cast no shadow (meshes still do)
@@ -61,7 +54,6 @@ namespace Hydro
 		FaceSun   // the quad turned about its feet to face the sun, so its shadow is always as wide as the sprite
 	};
 
-	// How Upright sprites stand in a tilted view.
 	enum class UprightSpriteMode : uint8_t
 	{
 		LeanToCamera = 0, // lean back with the camera's tilt so the quad faces it fully
@@ -79,16 +71,13 @@ namespace Hydro
 		ShadowMode Shadows = ShadowMode::Off; // needs Lighting = Forward and Depth = Shared
 		SpriteShadowMode SpriteShadows = SpriteShadowMode::FaceSun; // only read with Shadows on
 		UprightSpriteMode UprightSprites = UprightSpriteMode::LeanToCamera;
-		// HDR scene colour: the scene renders into RGBA16F and a Tonemap pass writes the view's sRGB colour; the overlay
-		// and debug lines are drawn after it.
+		// The scene renders into RGBA16F and a Tonemap pass writes the view's sRGB colour.
 		bool HDR = false;
-		// A soft glow around what is brighter than the scene's threshold, added before the tonemap. Needs HDR.
+		// Needs HDR.
 		bool Bloom = false;
-		// A half-resolution blur of what lies far from the camera's focus, mixed in before the tonemap (#135).
 		// Needs HDR and Depth = Shared.
 		bool DepthOfField = false;
-		// Keeps pixel-art textures from shimmering (#136): the Game camera moves in whole screen pixels, and lighting is
-		// taken at texel centres so it steps with the art's pixels. The second half needs Lighting = Forward.
+		// The Game camera moves in whole screen pixels and lighting is taken at texel centres (that half needs Lighting = Forward).
 		bool PixelSnap = false;
 
 		bool operator==(const RenderFeatureSettings& other) const
@@ -103,8 +92,6 @@ namespace Hydro
 
 		// Painter's order, the 2D light buffer, no depth.
 		static RenderFeatureSettings Preset2D() { return {}; }
-		// Shared depth, view-depth sorting, forward lights, cut-out sprites, meshes, sun shadows, HDR, bloom, depth of
-		// field, pixel snap.
 		static RenderFeatureSettings Preset3D()
 		{
 			RenderFeatureSettings settings;
@@ -136,7 +123,7 @@ namespace Hydro
 		}
 	};
 
-	// A scene's rendering choice, saved in the scene and copied on Play.
+	// Saved in the scene and copied on Play.
 	struct SceneRenderSettings
 	{
 		// false: the scene uses the project's RendererSettings::Features.
@@ -150,7 +137,6 @@ namespace Hydro
 		Error        // the feature is left out; the frame still draws
 	};
 
-	// A problem with a feature, its settings or the GPU, reported like a validation-layer message.
 	struct RenderValidationMessage
 	{
 		RenderValidationSeverity Severity = RenderValidationSeverity::Warning;

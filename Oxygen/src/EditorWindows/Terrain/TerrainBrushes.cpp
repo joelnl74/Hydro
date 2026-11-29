@@ -6,7 +6,7 @@
 
 namespace Hydro
 {
-	// Raises `layer` of the weights `w` to at least `target` (0..1); the other layers shrink in proportion.
+	// The other layers shrink in proportion.
 	static void RaiseLayerTo(float* w, uint32_t layer, uint32_t layerCount, float target)
 	{
 		if (w[layer] >= target)
@@ -25,7 +25,7 @@ namespace Hydro
 		}
 	}
 
-	// Weights 0..1 to bytes that sum to exactly 255: the rounding error goes to the largest channel.
+	// Bytes that sum to exactly 255: the rounding error goes to the largest channel.
 	static glm::u8vec4 WeightsToBytes(const float* w)
 	{
 		int bytes[4] = { 0, 0, 0, 0 };
@@ -41,7 +41,6 @@ namespace Hydro
 		return glm::u8vec4((uint8_t)bytes[0], (uint8_t)bytes[1], (uint8_t)bytes[2], (uint8_t)bytes[3]);
 	}
 
-	// The cells whose centres are inside the brush.
 	template<typename Visit>
 	static void ForCellsUnderBrush(const Terrain& terrain, const glm::vec2& centre, float radius, Visit&& visit)
 	{
@@ -126,8 +125,7 @@ namespace Hydro
 				}
 				else
 				{
-					// Lower the layer; what it gives up goes to the others in proportion (to the first other layer when
-					// they are all empty).
+					// What it gives up goes to the others in proportion (to the first other layer when they are all empty).
 					const float lowered = old * (1.0f - amount);
 					const float freed = old - lowered;
 					w[layer] = lowered;
@@ -202,7 +200,6 @@ namespace Hydro
 		}
 		if (changed)
 		{
-			// The cells touching the corners.
 			TerrainRect cells;
 			cells.Min = glm::uvec2((uint32_t)std::max(minX - 1, 0), (uint32_t)std::max(minY - 1, 0));
 			cells.Max = glm::uvec2((uint32_t)std::min(maxX, (int)terrain.GetCellCountX() - 1),

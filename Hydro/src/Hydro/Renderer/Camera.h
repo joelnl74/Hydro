@@ -11,8 +11,7 @@ namespace Hydro
 		Orthographic = 1
 	};
 
-	// A projection matrix. Every projection is built by the functions below, so Vulkan's clip space (depth 0..1, Y down)
-	// is handled once, here. Right-handed: the camera looks down -Z.
+	// Vulkan clip space (depth 0..1, Y down) is handled once, here. Right-handed: the camera looks down -Z.
 	class Camera
 	{
 	public:

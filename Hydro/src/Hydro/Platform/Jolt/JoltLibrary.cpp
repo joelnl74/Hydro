@@ -12,7 +12,6 @@
 
 namespace Hydro
 {
-	// Jolt prints its own trace lines through a printf-style hook.
 	static void OnJoltTrace(const char* format, ...)
 	{
 		char buffer[1024];

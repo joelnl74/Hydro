@@ -7,7 +7,6 @@
 
 namespace Hydro
 {
-	// How to make, copy and free a value of one C++ type without knowing it: what a ScriptDataValue holds.
 	struct ScriptDataOps
 	{
 		DataValueType Type;
@@ -40,8 +39,7 @@ namespace Hydro
 		return ops;
 	}
 
-	// A script property of a data type (an HY_ENUM, an HY_DATA struct or a std::vector, EntityRef included) as an owned
-	// deep copy of the C++ value, saved and drawn like a definition's field. Empty before a default is put in.
+	// An owned deep copy of the C++ value. Empty before a default is put in.
 	class ScriptDataValue
 	{
 	public:
@@ -101,7 +99,7 @@ namespace Hydro
 		void* Get() { return m_Value; }
 		const void* Get() const { return m_Value; }
 
-		// The value as a T; nullptr when empty or of another type.
+		// nullptr when empty or of another type.
 		template<typename T>
 		const T* As() const
 		{
@@ -112,7 +110,7 @@ namespace Hydro
 			return static_cast<const T*>(m_Value);
 		}
 
-		// Whether both hold the same C++ type (both empty counts).
+		// Both empty counts.
 		bool HasSameType(const ScriptDataValue& other) const
 		{
 			if (m_Ops == nullptr || other.m_Ops == nullptr)
