@@ -133,7 +133,8 @@ namespace Hydro
 		field.ReadOnly = property.ReadOnly;
 		field.Access = [](void* object) -> void*
 		{
-			return object; // the value is the whole object
+			// The value is the whole object
+			return object;
 		};
 
 		// A script value has no file record to keep unreadable or unknown parts in (ScriptSerializer reports them).

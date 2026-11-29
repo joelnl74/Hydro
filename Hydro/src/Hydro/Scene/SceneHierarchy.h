@@ -15,21 +15,28 @@ namespace Hydro
 		struct Node
 		{
 			UUID Id = 0;
-			UUID Parent = 0; // 0 = root
+			// 0 = root
+			UUID Parent = 0;
 		};
 
 		enum class Problem : uint8_t
 		{
-			MissingParent = 0, // the parent UUID isn't in the list
-			OwnParent,         // the entity is its own parent
-			Cycle,             // following the parents comes back round (only Repair reports it)
-			ParentAfterChild,  // the parent is listed after the child
-			SplitSubtree       // the parent is listed earlier, but its subtree was interrupted before the child
+			// The parent UUID isn't in the list
+			MissingParent = 0,
+			// The entity is its own parent
+			OwnParent,
+			// Following the parents comes back round (only Repair reports it)
+			Cycle,
+			// The parent is listed after the child
+			ParentAfterChild,
+			// The parent is listed earlier, but its subtree was interrupted before the child
+			SplitSubtree
 		};
 
 		struct Issue
 		{
-			size_t Index = 0; // into the list that was checked
+			// Into the list that was checked
+			size_t Index = 0;
 			Problem Kind = Problem::MissingParent;
 		};
 

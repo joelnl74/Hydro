@@ -19,7 +19,8 @@ namespace Hydro
 		uint64_t SourceVersion = 0;
 		uint32_t Width = 0;
 		uint32_t Height = 0;
-		uint32_t Flags = 0; // bit 0: downscaled, bit 1: sprite sheet
+		// Bit 0: downscaled, bit 1: sprite sheet
+		uint32_t Flags = 0;
 	};
 
 	ThumbnailPixels ThumbnailBaker::Downscale(const uint8_t* rgba, uint32_t width, uint32_t height)

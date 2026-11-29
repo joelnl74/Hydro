@@ -10,10 +10,14 @@ namespace Hydro
 		Events = 0,
 		ImGui,
 		Update,
-		Wait,            // frame fence wait + swapchain acquire: waiting for the GPU or the display (reported by the Renderer)
-		Render,          // the renderer's own CPU work: recording the frame, freeing finished resources (reported by the Renderer)
-		Present,         // queue submit + present; some drivers wait for vsync here (reported by the Renderer)
-		PlatformWindows, // ImGui windows dragged outside the main window
+		// Frame fence wait + swapchain acquire: waiting for the GPU or the display (reported by the Renderer)
+		Wait,
+		// The renderer's own CPU work: recording the frame, freeing finished resources (reported by the Renderer)
+		Render,
+		// Queue submit + present; some drivers wait for vsync here (reported by the Renderer)
+		Present,
+		// ImGui windows dragged outside the main window
+		PlatformWindows,
 		Count
 	};
 
@@ -22,8 +26,10 @@ namespace Hydro
 	{
 		std::array<float, (size_t)FramePhase::Count> PhaseMs{};
 
-		float FrameMs = 0.0f;       // whole loop iteration (BeginFrame -> EndFrame)
-		float DeltaMs = 0.0f;       // start of the previous frame -> start of this one, unclamped
+		// Whole loop iteration (BeginFrame -> EndFrame)
+		float FrameMs = 0.0f;
+		// Start of the previous frame -> start of this one, unclamped
+		float DeltaMs = 0.0f;
 		uint64_t FrameCount = 0;
 		double UptimeSeconds = 0.0;
 

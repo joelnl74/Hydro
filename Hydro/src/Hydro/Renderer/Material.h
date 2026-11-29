@@ -14,18 +14,25 @@ namespace Hydro
 	{
 		// A .frag asset run instead of the Standard shader (0 = Standard); interface in mesh_material.glsl.
 		AssetHandle Shader = 0;
-		AssetHandle Albedo = 0;   // a Texture2D; 0 = white
-		AssetHandle Emissive = 0; // a Texture2D multiplied by EmissionColor * EmissionIntensity; 0 = white
+		// a Texture2D; 0 = white
+		AssetHandle Albedo = 0;
+		// a Texture2D multiplied by EmissionColor * EmissionIntensity; 0 = white
+		AssetHandle Emissive = 0;
 		// Tangent space, green up the image (glTF style). 0 = the surface's own normal.
 		AssetHandle Normal = 0;
-		float NormalStrength = 1.0f; // 0 = flat, 1 = as the map says, 2 = twice as steep
-		glm::vec4 Tint{ 1.0f };   // linear RGBA, multiplies the albedo
-		glm::vec2 Tiling{ 1.0f }; // texture repeats per metre (built-in shapes have UVs in metres)
-		glm::vec3 EmissionColor{ 0.0f }; // linear RGB; black = no emission
+		// 0 = flat, 1 = as the map says, 2 = twice as steep
+		float NormalStrength = 1.0f;
+		// Linear RGBA, multiplies the albedo
+		glm::vec4 Tint{ 1.0f };
+		// Texture repeats per metre (built-in shapes have UVs in metres)
+		glm::vec2 Tiling{ 1.0f };
+		// Linear RGB; black = no emission
+		glm::vec3 EmissionColor{ 0.0f };
 		float EmissionIntensity = 1.0f;
 		// Pixels whose albedo alpha is below this are dropped. 0 = opaque.
 		float AlphaCutoff = 0.0f;
-		TextureFilter Filter = TextureFilter::Nearest; // nearest keeps pixel art crisp
+		// Nearest keeps pixel art crisp
+		TextureFilter Filter = TextureFilter::Nearest;
 
 		bool operator==(const MaterialData& other) const
 		{

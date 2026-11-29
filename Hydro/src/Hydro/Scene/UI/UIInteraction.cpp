@@ -127,7 +127,8 @@ namespace Hydro
 			{
 				continue;
 			}
-			const glm::vec2 point = (viewPosition - metrics.Offset) / metrics.Scale; // canvas pixels
+			// Canvas pixels
+			const glm::vec2 point = (viewPosition - metrics.Offset) / metrics.Scale;
 			const uint64_t canvasID = (uint64_t)candidate.Canvas.GetUUID();
 
 			// Later in the hierarchy is drawn on top: walk it backwards.

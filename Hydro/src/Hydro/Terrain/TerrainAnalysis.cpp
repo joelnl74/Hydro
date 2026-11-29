@@ -567,7 +567,8 @@ namespace Hydro
 				{
 					return a.Cell.x < b.Cell.x;
 				}
-				return a.A.Key < b.A.Key; // (orient, i, j), like the reference's key tuples
+				// (orient, i, j), like the reference's key tuples
+				return a.A.Key < b.A.Key;
 			});
 
 			for (uint32_t s : order)
@@ -605,7 +606,8 @@ namespace Hydro
 					const glm::vec3 pa = PointAt(segment.A, level);
 					const glm::vec3 pb = PointAt(segment.B, level);
 					run += std::hypot((double)pb.x - (double)pa.x, (double)pb.y - (double)pa.y);
-					u.emplace(segment.B.Key, (float)run); // keeps an existing value
+					// Keeps an existing value
+					u.emplace(segment.B.Key, (float)run);
 					auto next = start.find(segment.B.Key);
 					if (next == start.end())
 					{

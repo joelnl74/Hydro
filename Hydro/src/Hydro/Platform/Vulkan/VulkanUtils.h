@@ -49,7 +49,8 @@ namespace Hydro {
 		case VK_OPERATION_DEFERRED_KHR: return "VK_OPERATION_DEFERRED_KHR";
 		case VK_OPERATION_NOT_DEFERRED_KHR: return "VK_OPERATION_NOT_DEFERRED_KHR";
 		case VK_PIPELINE_COMPILE_REQUIRED_EXT: return "VK_PIPELINE_COMPILE_REQUIRED_EXT";
-		default: break; // newer result codes: shown as unknown with their number by the caller
+		// Newer result codes: shown as unknown with their number by the caller
+		default: break;
 		}
 
 		return "VK_UNKNOWN_RESULT";

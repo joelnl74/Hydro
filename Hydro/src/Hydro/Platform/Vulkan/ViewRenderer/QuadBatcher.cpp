@@ -18,7 +18,8 @@ namespace Hydro
 	struct QuadBatcherData
 	{
 		Ref<Texture2D> WhiteTexture;
-		Scope<VulkanBuffer> QuadIndexBuffer; // GPU only; every batch starts at vertex 0
+		// GPU only; every batch starts at vertex 0
+		Scope<VulkanBuffer> QuadIndexBuffer;
 	};
 
 	static QuadBatcherData* s_Data = nullptr;

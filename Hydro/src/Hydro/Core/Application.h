@@ -76,7 +76,8 @@ namespace Hydro
 
 		Scope<Window> m_Window;
 		LayerStack m_LayerStack;
-		ImGuiLayer* m_ImGuiLayer = nullptr; // owned by m_LayerStack
+		// Owned by m_LayerStack
+		ImGuiLayer* m_ImGuiLayer = nullptr;
 
 		bool m_Running = false;
 		bool m_Minimized = false;

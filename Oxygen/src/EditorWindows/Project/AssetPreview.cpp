@@ -208,7 +208,8 @@ namespace Hydro
 				DrawCheckerboard(drawList, innerMin, innerMax, std::max(4.0f, size / 11.0f));
 
 				const ImVec2 center = { (innerMin.x + innerMax.x) * 0.5f, (innerMin.y + innerMax.y) * 0.5f };
-				const float extent = (innerMax.x - innerMin.x) * 0.36f; // half size of the biggest side
+				// Half size of the biggest side
+				const float extent = (innerMax.x - innerMin.x) * 0.36f;
 
 				if (preview.Valid == false)
 				{

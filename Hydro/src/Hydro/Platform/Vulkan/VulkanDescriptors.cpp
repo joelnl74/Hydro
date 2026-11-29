@@ -19,7 +19,8 @@ namespace Hydro
 		std::array<std::vector<VkDescriptorPool>, MAX_FRAMES_IN_FLIGHT> FramePools;
 		std::array<size_t, MAX_FRAMES_IN_FLIGHT> FramePoolCursor{};
 
-		uint32_t PersistentSets = 0; // live, for the asserts and the shutdown check
+		// Live, for the asserts and the shutdown check
+		uint32_t PersistentSets = 0;
 	};
 
 	static VulkanDescriptorData* s_Descriptors = nullptr;

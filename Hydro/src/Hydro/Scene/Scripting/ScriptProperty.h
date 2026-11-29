@@ -29,11 +29,15 @@ namespace Hydro
 		Vec3,
 		Vec4,
 		String,
-		Asset, // an AssetHandle (0 = none); ScriptProperty::AssetFilter says which kind of asset
-		RowRef, // a DataRowRef (a data table's row); ScriptProperty::DataTypeFilter says the row type
-		EntityRef, // an EntityRef or ComponentRef<T>: an entity's UUID; AcceptsEntity / TargetType say what it needs
-		Data // a ScriptDataValue (HY_ENUM, HY_DATA struct or std::vector), saved and drawn like a data field;
-		     // Min / Max, IsColor, AssetFilter and DataTypeFilter apply to its elements
+		// An AssetHandle (0 = none); ScriptProperty::AssetFilter says which kind of asset
+		Asset,
+		// a DataRowRef (a data table's row); ScriptProperty::DataTypeFilter says the row type
+		RowRef,
+		// An EntityRef or ComponentRef<T>: an entity's UUID; AcceptsEntity / TargetType say what it needs
+		EntityRef,
+		// a ScriptDataValue (HY_ENUM, HY_DATA struct or std::vector), saved and drawn like a data field; Min / Max, IsColor, AssetFilter
+		// and DataTypeFilter apply to its elements
+		Data
 	};
 
 	using ScriptPropertyValue =
@@ -77,13 +81,19 @@ namespace Hydro
 			0.0f;
 
 		std::string Tooltip;
-		float Min = -FLT_MAX; // Int, Float and each vector component: clamped when the field is left
+		// Int, Float and each vector component: clamped when the field is left
+		float Min = -FLT_MAX;
 		float Max = FLT_MAX;
-		bool IsColor = false;         // Vec3 / Vec4 edited as a colour
-		AssetType AssetFilter = AssetType::None; // Asset: which assets the picker lists
-		std::string DataTypeFilter;   // Asset of a Definition / DataTable: the HY_DATA type it holds; RowRef: the row type
-		bool ReadOnly = false;        // shown, not editable (runtime state a script writes)
-		bool HideInInspector = false; // saved and applied, not shown
+		// Vec3 / Vec4 edited as a colour
+		bool IsColor = false;
+		// Asset: which assets the picker lists
+		AssetType AssetFilter = AssetType::None;
+		// Asset of a Definition / DataTable: the HY_DATA type it holds; RowRef: the row type
+		std::string DataTypeFilter;
+		// Shown, not editable (runtime state a script writes)
+		bool ReadOnly = false;
+		// Saved and applied, not shown
+		bool HideInInspector = false;
 		// Asset, RowRef, EntityRef: the inspector and validation flag an empty or broken one; code still checks Get() for nullptr.
 		bool Required = false;
 		// ComponentRef<T>: T's name. Unset for a plain EntityRef.

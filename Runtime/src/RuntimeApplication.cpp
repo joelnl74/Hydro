@@ -20,7 +20,8 @@ namespace Hydro
 		// Engine subsystems are up when this runs; the layer is detached in Application::Shutdown.
 		virtual void OnInit() override
 		{
-			RegisterGame(); // data types, scripts and the game session, before any scene or data file uses them
+			// Data types, scripts and the game session, before any scene or data file uses them
+			RegisterGame();
 			PushLayer(new RuntimeLayer(m_ProjectPath));
 		}
 

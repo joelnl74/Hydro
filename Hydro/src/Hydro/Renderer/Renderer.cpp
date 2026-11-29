@@ -138,7 +138,8 @@ namespace Hydro
 
 		if (s_Instance == nullptr)
 		{
-			return; // Init picks them up.
+			// Init picks them up.
+			return;
 		}
 
 		// The present mode is fixed per swapchain: rebuild it at the start of the next frame.
@@ -306,7 +307,8 @@ namespace Hydro
 	{
 		if (m_Width == 0 || m_Height == 0)
 		{
-			return false; // Minimised.
+			// Minimised.
+			return false;
 		}
 
 		m_RendererContext->GetVulkanDevice().WaitIdle();

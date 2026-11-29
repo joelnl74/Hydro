@@ -10,33 +10,54 @@ namespace Hydro
 		// EV: the HDR colour is multiplied by 2^Exposure before the tonemap.
 		float Exposure = 0.0f;
 
-		bool Bloom = true;            // a quick off switch for comparisons; the feature stays on
-		float BloomThreshold = 1.0f;  // linear HDR brightness (its brightest channel) where the glow starts
-		float BloomKnee = 0.5f;       // 0..1 of the threshold: how softly it starts (no hard edge, no flicker)
-		float BloomIntensity = 0.6f;  // how much of the glow is added
-		float BloomRadius = 1.0f;     // how far each level spreads (the upsample filter's size), 0.5..2
+		// a quick off switch for comparisons; the feature stays on
+		bool Bloom = true;
+		// Linear HDR brightness (its brightest channel) where the glow starts
+		float BloomThreshold = 1.0f;
+		// 0..1 of the threshold: how softly it starts (no hard edge, no flicker)
+		float BloomKnee = 0.5f;
+		// How much of the glow is added
+		float BloomIntensity = 0.6f;
+		// How far each level spreads (the upsample filter's size), 0.5..2
+		float BloomRadius = 1.0f;
 
 		// Distances are metres along the view from where it meets the ground, on both sides.
-		bool DepthOfField = true;  // a quick off switch for comparisons; the feature stays on
-		float DofNearStart = 8.0f; // metres in front of the focus point that stay sharp
-		float DofFarStart = 6.0f;  // metres behind the focus point that stay sharp
-		float DofRange = 10.0f;    // metres beyond either start over which the blur grows to its largest
-		float DofMaxRadius = 0.6f; // the largest blur radius, in percent of the view's height (0.6 = 6.5 px at 1080 lines)
+		// a quick off switch for comparisons; the feature stays on
+		bool DepthOfField = true;
+		// Metres in front of the focus point that stay sharp
+		float DofNearStart = 8.0f;
+		// Metres behind the focus point that stay sharp
+		float DofFarStart = 6.0f;
+		// Metres beyond either start over which the blur grows to its largest
+		float DofRange = 10.0f;
+		// The largest blur radius, in percent of the view's height (0.6 = 6.5 px at 1080 lines)
+		float DofMaxRadius = 0.6f;
 
 		// The Editor view leaves it out unless Effects > Post-Processing is on.
-		float VignetteIntensity = 0.0f; // how dark the corners get (0 = none, 1 = black)
-		float VignetteRadius = 0.55f;   // where the darkening starts: 0 = the centre, 1 = the corners
-		float VignetteSoftness = 0.5f;  // over how much further it reaches its full darkness
+		// How dark the corners get (0 = none, 1 = black)
+		float VignetteIntensity = 0.0f;
+		// Where the darkening starts: 0 = the centre, 1 = the corners
+		float VignetteRadius = 0.55f;
+		// Over how much further it reaches its full darkness
+		float VignetteSoftness = 0.5f;
 
 		// The defaults change nothing. White balance and contrast act before the roll-off; lift, gamma, gain and saturation after.
-		bool Grading = true;      // a quick off switch for comparisons
-		float Temperature = 0.0f; // -1 (cooler, bluer) .. 1 (warmer, more orange)
-		float Tint = 0.0f;        // -1 (greener) .. 1 (more magenta)
-		float Contrast = 1.0f;    // 1 = as is; above 1 darker darks and brighter lights around middle grey
-		float Saturation = 1.0f;  // 0 = grey, 1 = as is, 2 = twice as colourful
-		glm::vec3 Lift{ 0.0f };   // added to the darks (fades out towards white): -0.2 .. 0.2 per channel
-		glm::vec3 Gamma{ 1.0f };  // the mid-tones: above 1 brighter, below 1 darker, per channel
-		glm::vec3 Gain{ 1.0f };   // multiplies everything (mostly the lights), per channel
+		// a quick off switch for comparisons
+		bool Grading = true;
+		// -1 (cooler, bluer) .. 1 (warmer, more orange)
+		float Temperature = 0.0f;
+		// -1 (greener) .. 1 (more magenta)
+		float Tint = 0.0f;
+		// 1 = as is; above 1 darker darks and brighter lights around middle grey
+		float Contrast = 1.0f;
+		// 0 = grey, 1 = as is, 2 = twice as colourful
+		float Saturation = 1.0f;
+		// Added to the darks (fades out towards white): -0.2 .. 0.2 per channel
+		glm::vec3 Lift{ 0.0f };
+		// The mid-tones: above 1 brighter, below 1 darker, per channel
+		glm::vec3 Gamma{ 1.0f };
+		// Multiplies everything (mostly the lights), per channel
+		glm::vec3 Gain{ 1.0f };
 
 		bool operator==(const ScenePostProcess& other) const
 		{

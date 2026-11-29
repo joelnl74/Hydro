@@ -126,7 +126,8 @@ namespace Hydro
 
 			scene.GetSubtree(Entity{ item.Entity, &scene }, m_Subtree);
 			m_Buttons.clear();
-			uint32_t skipBelow = UINT32_MAX; // a focus-visibility element that is hidden: skip its subtree
+			// a focus-visibility element that is hidden: skip its subtree
+			uint32_t skipBelow = UINT32_MAX;
 			for (Entity element : m_Subtree)
 			{
 				const uint32_t depth = scene.GetDepth(element);
@@ -275,7 +276,8 @@ namespace Hydro
 			TextureRect rect;
 			rect.Min = cell.SourceMin / imageSize;
 			rect.Max = cell.SourceMax / imageSize;
-			const glm::vec2 direction = glm::sign(rect.Max - rect.Min); // -1 on a mirrored axis
+			// -1 on a mirrored axis
+			const glm::vec2 direction = glm::sign(rect.Max - rect.Min);
 			rect.Min += inset * direction;
 			rect.Max -= inset * direction;
 			DrawClippedQuad(viewMin, viewMax, texture, rect, image.Color * tint, clipMin, clipMax);

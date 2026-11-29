@@ -26,7 +26,8 @@ namespace Hydro
 	struct ViewRendererData
 	{
 		std::vector<RenderViewData*> Views;
-		std::vector<RenderViewData*> QueuedViews; // begun this frame, in BeginScene order
+		// Begun this frame, in BeginScene order
+		std::vector<RenderViewData*> QueuedViews;
 
 		Statistics Stats;
 		Statistics LastFrameStats;
@@ -325,7 +326,8 @@ namespace Hydro
 			ExecuteStage(RenderStage::PostProcess, context);
 
 			RenderTargetBeginInfo output;
-			output.ColorLoad = AttachmentLoadOp::DontCare; // the tonemap writes every pixel
+			// The tonemap writes every pixel
+			output.ColorLoad = AttachmentLoadOp::DontCare;
 			output.DepthLoad = AttachmentLoadOp::Load;
 			output.EntityIDLoad = AttachmentLoadOp::Load;
 			view.Target->Begin(commandBuffer, frame, output);
@@ -403,7 +405,8 @@ namespace Hydro
 		if (sceneColorFormat == ImageFormat::None)
 		{
 			view.SceneColor.reset();
-			view.BloomLevels.clear(); // no HDR, no bloom: free the chain too
+			// No HDR, no bloom: free the chain too
+			view.BloomLevels.clear();
 		}
 		if (view.Graph->HasPass(DepthOfFieldPass::PassName) == false)
 		{

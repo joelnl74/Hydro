@@ -25,7 +25,8 @@ namespace Hydro
 		std::vector<ImageFormat> ColorFormats;
 		ImageFormat DepthFormat = ImageFormat::None;
 		bool WriteEntityID = false;
-		bool Lit = false; // the Sprite, Decal and Cutout kinds use their forward-lit shaders
+		// The Sprite, Decal and Cutout kinds use their forward-lit shaders
+		bool Lit = false;
 
 		bool operator<(const ViewPipelineKey& other) const
 		{

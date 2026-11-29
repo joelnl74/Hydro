@@ -110,7 +110,8 @@ namespace Hydro
 		}
 
 		const float scale = (float)std::max(properties.Scale, 1u);
-		const float maxWidth = properties.Wrap && properties.BoxWidth > 0.0f ? properties.BoxWidth / scale : 0.0f; // font pixels
+		// Font pixels
+		const float maxWidth = properties.Wrap && properties.BoxWidth > 0.0f ? properties.BoxWidth / scale : 0.0f;
 
 		std::vector<uint32_t> codepoints;
 		codepoints.reserve(text.size());
@@ -128,7 +129,8 @@ namespace Hydro
 		{
 			size_t Begin = 0;
 			size_t End = 0;
-			float Width = 0.0f; // font pixels, trailing spaces left out
+			// Font pixels, trailing spaces left out
+			float Width = 0.0f;
 		};
 		std::vector<Line> lines;
 		const auto addLine = [&](size_t begin, size_t end)
@@ -181,7 +183,8 @@ namespace Hydro
 							addLine(lineBegin, i);
 							lineBegin = i;
 						}
-						continue; // measure character i again on the new line
+						// Measure character i again on the new line
+						continue;
 					}
 					i++;
 				}

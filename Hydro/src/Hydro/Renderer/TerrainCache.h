@@ -22,9 +22,11 @@ namespace Hydro
 
 	struct TerrainRenderData
 	{
-		Ref<Texture2D> Weights; // the weight map: RGBA (linear), filtered linearly, clamped
+		// The weight map: RGBA (linear), filtered linearly, clamped
+		Ref<Texture2D> Weights;
 		std::vector<TerrainChunkDraw> Chunks;
-		std::vector<std::string> Problems; // what the mesher found wrong (an invalid ramp run), for the inspector
+		// What the mesher found wrong (an invalid ramp run), for the inspector
+		std::vector<std::string> Problems;
 	};
 
 	// Rebuilt only where the terrain changed; terrains not drawn for a while are dropped.

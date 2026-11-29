@@ -23,8 +23,10 @@ namespace Hydro
 		DataValueType Type;
 
 		bool (*Has)(const Entity& entity) = nullptr;
-		void* (*Get)(Entity& entity) = nullptr;   // nullptr when the entity hasn't one
-		void* (*Add)(Entity& entity) = nullptr;   // a default one (replacing one it had)
+		// nullptr when the entity hasn't one
+		void* (*Get)(Entity& entity) = nullptr;
+		// a default one (replacing one it had)
+		void* (*Add)(Entity& entity) = nullptr;
 		void (*Remove)(Entity& entity) = nullptr;
 		void (*CopyAll)(entt::registry& destination, const entt::registry& source,
 			const std::unordered_map<entt::entity, entt::entity>& entityMap) = nullptr;

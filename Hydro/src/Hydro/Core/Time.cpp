@@ -16,8 +16,10 @@ namespace Hydro
 		bool HasPreviousFrame = false;
 		float DeltaTime = 0.0f;
 
-		FrameTimings Current;   // being filled this frame
-		FrameTimings LastFrame; // what GetFrameTimings() returns
+		// Being filled this frame
+		FrameTimings Current;
+		// What GetFrameTimings() returns
+		FrameTimings LastFrame;
 	};
 
 	static TimeData* s_Data = nullptr;

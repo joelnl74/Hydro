@@ -1,11 +1,11 @@
 // Needs lighting.glsl and normal_mapping.glsl included first.
-
 #include "mesh_material.glsl"
 
 void ShadeStandardMesh()
 {
 	vec2 uv = fragUV * material.tiling;
-	SurfaceDerivatives derivatives = GetSurfaceDerivatives(fragWorldPos, uv); // before the discard
+	// Before the discard
+	SurfaceDerivatives derivatives = GetSurfaceDerivatives(fragWorldPos, uv);
 	vec4 albedo = texture(albedoTexture, uv) * material.tint * fragColor;
 	if (albedo.a < material.alphaCutoff)
 	{

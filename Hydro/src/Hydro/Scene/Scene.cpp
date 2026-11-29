@@ -166,8 +166,10 @@ namespace Hydro
 			NativeScriptComponent::Script binding;
 			binding.Name = script.Name;
 			binding.Instantiate = script.Instantiate;
-			binding.Properties = script.Properties; // HY_PROPERTY values
-			binding.KeptProperties = script.KeptProperties; // saved values no property reads
+			// HY_PROPERTY values
+			binding.Properties = script.Properties;
+			// Saved values no property reads
+			binding.KeptProperties = script.KeptProperties;
 			bindings.push_back(std::move(binding));
 		}
 		registry.emplace_or_replace<NativeScriptComponent>(destination).Scripts = std::move(bindings);
@@ -435,7 +437,8 @@ namespace Hydro
 			GetSubtree(entity, subtree);
 			if (subtree.empty())
 			{
-				subtree.push_back(entity); // not in the list (a raw registry entity)
+				// Not in the list (a raw registry entity)
+				subtree.push_back(entity);
 			}
 			for (Entity member : subtree)
 			{
@@ -469,7 +472,8 @@ namespace Hydro
 		GetSubtree(entity, subtree);
 		if (subtree.empty())
 		{
-			subtree.push_back(entity); // not in the list (a raw registry entity)
+			// Not in the list (a raw registry entity)
+			subtree.push_back(entity);
 		}
 		for (size_t i = subtree.size(); i-- > 0;)
 		{

@@ -24,9 +24,11 @@ namespace Hydro
 	public:
 		struct EditorOverlay
 		{
-			Entity Selected;                 // outlined when SelectionOutline is on
+			// Outlined when SelectionOutline is on
+			Entity Selected;
 			bool SelectionOutline = true;
-			bool Colliders = false;          // every collider: sensor yellow, static green, dynamic blue, kinematic cyan
+			// Every collider: sensor yellow, static green, dynamic blue, kinematic cyan
+			bool Colliders = false;
 			bool TerrainBrush = false;
 			glm::vec3 TerrainBrushCentre{ 0.0f };
 			float TerrainBrushRadius = 1.0f;
@@ -73,7 +75,8 @@ namespace Hydro
 	private:
 		Ref<Scene> m_Scene;
 		SceneCameraBasis m_Camera;
-		bool m_Fog = true; // the scene's fog in this frame (off in the Editor view unless EditorOverlay::Fog)
+		// The scene's fog in this frame (off in the Editor view unless EditorOverlay::Fog)
+		bool m_Fog = true;
 		SceneSpriteRenderer m_Sprites;
 		SceneUIRenderer m_UI;
 		bool m_MeshWarningShown = false;

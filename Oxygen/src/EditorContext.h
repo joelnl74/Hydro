@@ -25,19 +25,24 @@ namespace Hydro
 		// Empty: a new file in the project's captures folder.
 		std::filesystem::path GamePath;
 		bool FixedSize = true;
-		bool KeyDown = false; // F9 last frame, so holding it captures once
+		// F9 last frame, so holding it captures once
+		bool KeyDown = false;
 	};
 
 	// EditorLayer owns it and does what changes the scenes; windows read it and edit through it.
 	struct EditorContext
 	{
-		Ref<Scene> EditorScene;  // what is edited and saved
-		Ref<Scene> ActiveScene;  // the running scene while playing, else EditorScene
-		std::filesystem::path EditorScenePath; // empty until the scene is saved or opened
+		// What is edited and saved
+		Ref<Scene> EditorScene;
+		// The running scene while playing, else EditorScene
+		Ref<Scene> ActiveScene;
+		// Empty until the scene is saved or opened
+		std::filesystem::path EditorScenePath;
 
 		bool Playing = false;
 		bool Paused = false;
-		uint32_t StepFrames = 0; // runtime frames still to run while paused (Step button)
+		// Runtime frames still to run while paused (Step button)
+		uint32_t StepFrames = 0;
 
 		// In ActiveScene (the hierarchy drops it when it isn't in that scene any more).
 		Entity Selection;

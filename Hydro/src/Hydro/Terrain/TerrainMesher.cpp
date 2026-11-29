@@ -123,7 +123,8 @@ namespace Hydro
 		const float length = glm::length(edge);
 		if (length > 1e-6f)
 		{
-			const glm::vec2 inward(-edge.y / length, edge.x / length); // left of A -> B: into the shelf
+			// Left of A -> B: into the shelf
+			const glm::vec2 inward(-edge.y / length, edge.x / length);
 			const glm::vec2 middle = 0.5f * glm::vec2(at.x + bt.x, at.y + bt.y) + inward * 0.06f;
 			const uint32_t layer = TerrainAnalysis::GetTopLayerAt(m_Terrain, middle);
 			if (layer < settings.Layers.size() && (uint64_t)settings.Layers[layer].Fringe != 0
@@ -240,11 +241,14 @@ namespace Hydro
 		// A ramp replaces only the wall across its slope; its sides meet the neighbouring ground through tapering pieces.
 		struct Side
 		{
-			int c0;          // corner index (SW, SE, NE, NW) at the edge's first end
+			// Corner index (SW, SE, NE, NW) at the edge's first end
+			int c0;
 			int c1;
 			uint32_t Orient;
-			glm::ivec2 Edge; // the edge's ID
-			glm::ivec2 Out;  // towards the neighbouring cell
+			// The edge's ID
+			glm::ivec2 Edge;
+			// Towards the neighbouring cell
+			glm::ivec2 Out;
 		};
 		const Side sides[4] = {
 			{ 0, 1, TerrainAnalysis::EdgeH, { (int)i, (int)j }, { 0, -1 } },

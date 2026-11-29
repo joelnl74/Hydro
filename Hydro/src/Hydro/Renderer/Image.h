@@ -11,11 +11,13 @@ namespace Hydro
 		RGBA16F,
 		RGBA32F,
 		RG32F,
-		R16F, // one half float per pixel (the depth of field's circle of confusion)
+		// One half float per pixel (the depth of field's circle of confusion)
+		R16F,
 
 		SRGB,
 
-		R32I, // one signed 32-bit integer per pixel (entity IDs)
+		// One signed 32-bit integer per pixel (entity IDs)
+		R32I,
 
 		DEPTH32F,
 		DEPTH24STENCIL8,

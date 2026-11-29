@@ -10,14 +10,18 @@ layout(location = 4) in vec3 fragWorldPos;
 // Must match MaterialUniform in Renderer3D.cpp (std140, 48 bytes).
 layout(set = 1, binding = 0) uniform Material {
     vec4 tint;
-    vec4 emission;   // rgb = colour * intensity
-    vec2 tiling;     // repeats per metre
+    // rgb = colour * intensity
+    vec4 emission;
+    // Repeats per metre
+    vec2 tiling;
     float alphaCutoff;
-    float normalStrength; // 0 = no normal map (binding 3 is the flat one)
+    // 0 = no normal map (binding 3 is the flat one)
+    float normalStrength;
 } material;
 layout(set = 1, binding = 1) uniform sampler2D albedoTexture;
 layout(set = 1, binding = 2) uniform sampler2D emissiveTexture;
-layout(set = 1, binding = 3) uniform sampler2D normalTexture; // tangent space, RGBA (linear), green up
+// Tangent space, RGBA (linear), green up
+layout(set = 1, binding = 3) uniform sampler2D normalTexture;
 
 layout(location = 0) out vec4 outColor;
 layout(location = 1) out int outEntityID;

@@ -11,13 +11,20 @@ namespace Hydro
 	// For this editor session only.
 	struct TerrainBrushSettings
 	{
-		uint32_t Layer = 1;       // Paint and Path: the layer
-		uint8_t WallLayer = 0;    // Wall: 0..3 or TerrainWallHidden
-		float Radius = 1.0f;      // metres
-		float Strength = 0.5f;    // Paint: how fast a dab reaches full weight (0..1)
-		float Hardness = 0.5f;    // Paint: share of the radius at full strength; the rest fades out
-		float PathWidth = 1.6f;   // Path: metres
-		float PathWander = 0.15f; // Path: how far the edges wander in and out, metres
+		// Paint and Path: the layer
+		uint32_t Layer = 1;
+		// Wall: 0..3 or TerrainWallHidden
+		uint8_t WallLayer = 0;
+		// metres
+		float Radius = 1.0f;
+		// Paint: how fast a dab reaches full weight (0..1)
+		float Strength = 0.5f;
+		// Paint: share of the radius at full strength; the rest fades out
+		float Hardness = 0.5f;
+		// Path: metres
+		float PathWidth = 1.6f;
+		// Path: how far the edges wander in and out, metres
+		float PathWander = 0.15f;
 	};
 
 	// Positions are in the terrain's space, metres. Each edit marks the cells or weights it changed.

@@ -20,7 +20,8 @@ namespace Hydro
 {
 	void SceneEditorRenderer::Submit(Scene& scene, const SceneRenderer::EditorOverlay& overlay, const SceneCameraBasis& camera)
 	{
-		Entity selected = overlay.Selected; // a copy: Entity::GetScene is not const
+		// a copy: Entity::GetScene is not const
+		Entity selected = overlay.Selected;
 		const bool drawSelected = overlay.SelectionOutline && selected.IsValid()
 			&& selected.GetScene() == &scene && selected.HasComponent<WorldTransformComponent>();
 		const bool scriptGizmos = overlay.ScriptGizmos != nullptr && overlay.ScriptGizmos->GetLines().empty() == false;

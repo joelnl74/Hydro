@@ -108,7 +108,8 @@ namespace Hydro
 		EditorMenuBar m_MenuBar{ m_Context };
 		EditWatcher m_EditWatcher;
 		EditorLaunch m_Launch;
-		SceneStack m_GameScenes; // the scenes that run while playing (a copy of the editor scene at the bottom); empty in Edit
+		// The scenes that run while playing (a copy of the editor scene at the bottom); empty in Edit
+		SceneStack m_GameScenes;
 		Scope<SceneRenderer> m_SceneRenderer;
 
 		Hydro::Ref<HierarchyWindow> m_HierarchyWindow;
@@ -126,7 +127,8 @@ namespace Hydro
 		Hydro::Ref<GameMismatchDialog> m_GameMismatch;
 		RecentProjects m_RecentProjects;
 		entt::entity m_LastSelectedEntity = entt::null;
-		float m_AutosaveTimer = 0.0f; // seconds since the last save
+		// Seconds since the last save
+		float m_AutosaveTimer = 0.0f;
 	};
 }
 

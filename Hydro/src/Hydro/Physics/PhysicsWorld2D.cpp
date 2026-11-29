@@ -81,7 +81,8 @@ namespace Hydro
 
 		b2WorldId World = b2_nullWorldId;
 		std::vector<Body> Bodies;
-		std::unordered_map<entt::entity, size_t> Index; // entity -> position in Bodies
+		// entity -> position in Bodies
+		std::unordered_map<entt::entity, size_t> Index;
 		float Accumulator = 0.0f;
 	};
 

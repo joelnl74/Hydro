@@ -34,7 +34,8 @@ namespace Hydro
 	protected:
 		void OnCreate() override
 		{
-			m_ToggleDown = true; // a key held when the scene starts doesn't count
+			// a key held when the scene starts doesn't count
+			m_ToggleDown = true;
 			BuildButtons();
 			UI::Focus(m_FirstButton);
 			SetText(Status, "Arrows move, Enter presses, F1 shows or hides the menu");
@@ -242,7 +243,8 @@ namespace Hydro
 
 		Entity m_FirstButton;
 		std::vector<UUID> m_Spawned;
-		std::mt19937 m_Random{ 1234u }; // fixed seed: the same sprites every run
+		// Fixed seed: the same sprites every run
+		std::mt19937 m_Random{ 1234u };
 		bool m_ToggleDown = false;
 		float m_StatsTime = 0.0f;
 		int m_StatsFrames = 0;

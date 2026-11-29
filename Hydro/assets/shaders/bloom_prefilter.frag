@@ -5,7 +5,6 @@
 #include "bloom_common.glsl"
 
 // params.z = threshold, params.w = soft knee (absolute).
-
 layout(location = 0) in vec2 fragUV;
 
 layout(location = 0) out vec4 outColor;

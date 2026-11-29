@@ -43,7 +43,8 @@ namespace Hydro
 			JPH::BodyID Solid;
 			JPH::BodyID Trigger;
 			bool Kinematic = false;
-			glm::vec3 Translation{ 0.0f }; // the world pose the bodies were last put at (kinematic)
+			// The world pose the bodies were last put at (kinematic)
+			glm::vec3 Translation{ 0.0f };
 			glm::quat Rotation{ 1.0f, 0.0f, 0.0f, 0.0f };
 		};
 
@@ -57,9 +58,11 @@ namespace Hydro
 			float StepHeight = 0.35f;
 			bool StaysOnLedges = false;
 			glm::vec3 Desired{ 0.0f };
-			glm::vec3 Previous{ 0.0f }; // positions after the last two steps, blended for the transform
+			// Positions after the last two steps, blended for the transform
+			glm::vec3 Previous{ 0.0f };
 			glm::vec3 Current{ 0.0f };
-			glm::vec3 Written{ 0.0f };  // what was last written to the transform: anything else is a teleport
+			// What was last written to the transform: anything else is a teleport
+			glm::vec3 Written{ 0.0f };
 			std::vector<entt::entity> Triggers;
 		};
 
@@ -78,7 +81,8 @@ namespace Hydro
 
 		std::unordered_map<entt::entity, EntityBodies> Bodies;
 		std::vector<Character> Characters;
-		std::unordered_map<entt::entity, size_t> CharacterIndex; // entity -> position in Characters
+		// entity -> position in Characters
+		std::unordered_map<entt::entity, size_t> CharacterIndex;
 		std::unordered_set<entt::entity> WarnedMissingModel;
 		// Not tried again this run, so the warning isn't repeated every frame.
 		std::unordered_set<entt::entity> FailedBodies;
@@ -726,7 +730,8 @@ namespace Hydro
 		}
 
 		JPH::SphereShape sphere(radius);
-		sphere.SetEmbedded(); // on the stack: never reference counted
+		// On the stack: never reference counted
+		sphere.SetEmbedded();
 		JPH::AllHitCollisionCollector<JPH::CollideShapeCollector> collector;
 		const JoltLayerMaskFilter layers(layerMask);
 		m_Data->System.GetNarrowPhaseQuery().CollideShape(&sphere, JPH::Vec3::sOne(),

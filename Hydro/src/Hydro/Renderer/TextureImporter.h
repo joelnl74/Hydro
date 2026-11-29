@@ -10,9 +10,12 @@ namespace Hydro
 {
 	struct ImportedTexture
 	{
-		ImageSpecification Specification;   // Width, Height, Format, Usage = Texture
-		std::vector<uint8_t> Pixels;        // Width * Height * 4 bytes (RGBA8, first row = top), colour key applied
-		TextureImportConfig Config;         // what the file's .hymeta (or the fallback) asked for, sliced when needed
+		// Width, Height, Format, Usage = Texture
+		ImageSpecification Specification;
+		// Width * Height * 4 bytes (RGBA8, first row = top), colour key applied
+		std::vector<uint8_t> Pixels;
+		// What the file's .hymeta (or the fallback) asked for, sliced when needed
+		TextureImportConfig Config;
 	};
 
 	// No Vulkan, so it can run anywhere.

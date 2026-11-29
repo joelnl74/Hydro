@@ -31,7 +31,8 @@ namespace Hydro
 
 		std::deque<LogMessage> m_Messages;
 		uint64_t m_LastSequence = 0;
-		std::vector<LogMessage> m_Incoming; // reused every frame
+		// Reused every frame
+		std::vector<LogMessage> m_Incoming;
 
 		// Text filter: "-word" excludes, "a,b" matches either.
 		bool m_ShowLevel[5] = { true, true, true, true, true };

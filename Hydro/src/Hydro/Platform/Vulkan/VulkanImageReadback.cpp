@@ -151,7 +151,8 @@ namespace Hydro
 
 		VkBufferImageCopy region = {};
 		region.bufferOffset = 0;
-		region.bufferRowLength = 0;   // tightly packed
+		// Tightly packed
+		region.bufferRowLength = 0;
 		region.bufferImageHeight = 0;
 		region.imageSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 };
 		region.imageOffset = { (int32_t)x, (int32_t)y, 0 };

@@ -12,10 +12,14 @@ namespace Hydro
 
 	enum class EntityReferenceKind : uint8_t
 	{
-		Parent,        // RelationshipComponent::Parent: the hierarchy, not a use
-		Component,     // an engine component's field (a button's neighbours, a scroll view's scrollbar)
-		GameComponent, // an EntityRef in an HY_COMPONENT's fields
-		Script         // a script's EntityRef / ComponentRef<T> property, or one inside a list or struct property
+		// RelationshipComponent::Parent: the hierarchy, not a use
+		Parent,
+		// An engine component's field (a button's neighbours, a scroll view's scrollbar)
+		Component,
+		// An EntityRef in an HY_COMPONENT's fields
+		GameComponent,
+		// a script's EntityRef / ComponentRef<T> property, or one inside a list or struct property
+		Script
 	};
 
 	struct EntityReference

@@ -15,14 +15,22 @@ namespace Hydro
 	// In this order. With HDR the scene pass ends after AfterLighting and PostProcess runs outside any pass.
 	enum class RenderStage : uint8_t
 	{
-		BeforeScene = 0, // the 2D light buffer, the sun shadow map
-		Opaque,          // opaque meshes, cut-out sprites
-		Translucent,     // the view's one sorted translucent list
-		AfterLighting,   // the 2D light composite
-		PostProcess,     // HDR only, outside any pass: bloom
-		Resolve,         // HDR only, first in the output pass: the tonemap (HDR scene colour -> the view's colour)
-		Overlay,         // HUD sprites, editor outlines
-		Debug,           // gizmos
+		// The 2D light buffer, the sun shadow map
+		BeforeScene = 0,
+		// Opaque meshes, cut-out sprites
+		Opaque,
+		// The view's one sorted translucent list
+		Translucent,
+		// The 2D light composite
+		AfterLighting,
+		// HDR only, outside any pass: bloom
+		PostProcess,
+		// HDR only, first in the output pass: the tonemap (HDR scene colour -> the view's colour)
+		Resolve,
+		// HUD sprites, editor outlines
+		Overlay,
+		// gizmos
+		Debug,
 		Count
 	};
 
@@ -46,7 +54,8 @@ namespace Hydro
 	{
 		RenderFeatureSettings Settings;
 		RendererCapabilities Capabilities;
-		bool EditorView = false; // the Editor window's view (editor-only features: entity ID, debug lines)
+		// The Editor window's view (editor-only features: entity ID, debug lines)
+		bool EditorView = false;
 	};
 
 	class RenderGraphBuilder
@@ -64,7 +73,8 @@ namespace Hydro
 	private:
 		std::vector<std::string> m_Imported;
 		std::vector<RenderPassDeclaration> m_Passes;
-		std::vector<std::string> m_PassFeatures; // the feature that added each pass
+		// The feature that added each pass
+		std::vector<std::string> m_PassFeatures;
 		std::string m_CurrentFeature;
 		ImageFormat m_DepthFormat = ImageFormat::None;
 		bool m_EntityID = false;
@@ -126,7 +136,8 @@ namespace Hydro
 	private:
 		std::vector<Scope<RenderFeature>> m_Features;
 		RenderGraphContext m_Context;
-		std::vector<RenderPassDeclaration> m_Passes; // sorted by stage, stable
+		// Sorted by stage, stable
+		std::vector<RenderPassDeclaration> m_Passes;
 		std::vector<RenderValidationMessage> m_Messages;
 		ImageFormat m_DepthFormat = ImageFormat::None;
 		bool m_EntityID = false;

@@ -45,12 +45,18 @@ namespace Hydro
 		EditorContext& m_Context;
 		Scope<RenderView> m_View;
 		bool m_Visible = false;
-		bool m_SceneHasCamera = true;          // false when the view found no primary camera last frame
+		// False when the view found no primary camera last frame
+		bool m_SceneHasCamera = true;
 		bool m_Fullscreen = false;
-		bool m_FocusFullscreen = false;        // bring the full screen view to the front on its first frame
-		bool m_WindowFullscreenByGame = false; // the editor's window went full screen for the game, and goes back with it
-		int m_PendingWindowFullscreen = -1;    // -1 nothing, 0 / 1: change the window in OnUpdate, outside the ImGui frame
-		bool m_FullscreenKeyDown = false;      // F11 last frame, so holding it toggles once
-		float m_FullscreenHintTime = 0.0f;     // seconds left to show how to leave full screen
+		// Bring the full screen view to the front on its first frame
+		bool m_FocusFullscreen = false;
+		// The editor's window went full screen for the game, and goes back with it
+		bool m_WindowFullscreenByGame = false;
+		// -1 nothing, 0 / 1: change the window in OnUpdate, outside the ImGui frame
+		int m_PendingWindowFullscreen = -1;
+		// F11 last frame, so holding it toggles once
+		bool m_FullscreenKeyDown = false;
+		// Seconds left to show how to leave full screen
+		float m_FullscreenHintTime = 0.0f;
 	};
 }

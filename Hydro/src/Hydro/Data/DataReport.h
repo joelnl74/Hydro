@@ -8,8 +8,10 @@ namespace Hydro
 {
 	enum class DataMessageSeverity : uint8_t
 	{
-		Warning, // the data works, but something needs a look (an unknown kept key, a value outside its Range)
-		Error    // something is broken (a missing row, an unknown enum name, a duplicate row ID)
+		// The data works, but something needs a look (an unknown kept key, a value outside its Range)
+		Warning,
+		// Something is broken (a missing row, an unknown enum name, a duplicate row ID)
+		Error
 	};
 
 	struct DataMessage

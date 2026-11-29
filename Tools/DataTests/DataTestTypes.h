@@ -1,7 +1,6 @@
 #pragma once
 
 // They live here, not in Game/src: the generator reads this folder only for the tests.
-
 #include "Hydro/Data/DataRowRef.h"
 #include "Hydro/Scene/Scripting/ReflectionMacros.h"
 
@@ -38,7 +37,8 @@ namespace Hydro
 	{
 		Consumable,
 		Equipment,
-		KeyItem = 5, // values don't matter: enums are saved by name
+		// Values don't matter: enums are saved by name
+		KeyItem = 5,
 		Material
 	};
 

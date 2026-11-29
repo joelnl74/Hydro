@@ -5,7 +5,6 @@
 #include "dof_common.glsl"
 
 // Half-size colour with the CoC in alpha: the block's most negative CoC if any pixel is in front of focus, else its largest.
-
 layout(set = 0, binding = 0) uniform sampler2D sceneColor;
 layout(set = 0, binding = 1) uniform sampler2D circleOfConfusion;
 

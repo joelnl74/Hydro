@@ -10,9 +10,12 @@ namespace Hydro
 	struct ScriptDataOps
 	{
 		DataValueType Type;
-		void* (*Construct)() = nullptr;                                // new T()
-		void (*Destroy)(void* value) = nullptr;                        // delete (T*)value
-		void (*Copy)(void* destination, const void* source) = nullptr; // destination = source
+		// New T()
+		void* (*Construct)() = nullptr;
+		// Delete (T*)value
+		void (*Destroy)(void* value) = nullptr;
+		// destination = source
+		void (*Copy)(void* destination, const void* source) = nullptr;
 	};
 
 	template<typename T>

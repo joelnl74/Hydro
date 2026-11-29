@@ -19,14 +19,21 @@ namespace Hydro
 	// Plain data: Renderer3D caches its GPU state by value.
 	struct TerrainSurfaceMaterial
 	{
-		Ref<Texture2D> Weights;          // the weight map (TerrainCache), sampled linearly and clamped
-		glm::vec2 WeightMapSize{ 1.0f }; // metres the weight map covers (texels / SplatResolution)
-		uint32_t LayerCount = 1;         // 1..MaxTerrainLayers
-		MaterialData Layers[MaxTerrainLayers]; // albedo, tint, tiling and filter of each layer
+		// The weight map (TerrainCache), sampled linearly and clamped
+		Ref<Texture2D> Weights;
+		// Metres the weight map covers (texels / SplatResolution)
+		glm::vec2 WeightMapSize{ 1.0f };
+		// 1..MaxTerrainLayers
+		uint32_t LayerCount = 1;
+		// Albedo, tint, tiling and filter of each layer
+		MaterialData Layers[MaxTerrainLayers];
 		float EdgeRoughness[MaxTerrainLayers] = { 0.9f, 0.9f, 0.9f, 0.9f };
-		float Blend[MaxTerrainLayers] = { 0.0f, 0.0f, 0.0f, 0.0f };       // TerrainLayer::Blend
-		float HeightBlend[MaxTerrainLayers] = { 0.0f, 0.0f, 0.0f, 0.0f }; // TerrainLayer::HeightBlend
-		float EdgeClusterSize = 2.5f;    // art pixels
+		// TerrainLayer::Blend
+		float Blend[MaxTerrainLayers] = { 0.0f, 0.0f, 0.0f, 0.0f };
+		// TerrainLayer::HeightBlend
+		float HeightBlend[MaxTerrainLayers] = { 0.0f, 0.0f, 0.0f, 0.0f };
+		// Art pixels
+		float EdgeClusterSize = 2.5f;
 		float EdgePixelNoise = 0.35f;
 		uint32_t Seed = 0;
 
@@ -36,12 +43,17 @@ namespace Hydro
 
 	struct Renderer3DStatistics
 	{
-		uint32_t MeshDraws = 0;       // draw calls (one per sub-mesh drawn)
-		uint32_t ShadowDraws = 0;     // of those, into sun shadow maps
+		// Draw calls (one per sub-mesh drawn)
+		uint32_t MeshDraws = 0;
+		// Of those, into sun shadow maps
+		uint32_t ShadowDraws = 0;
 		uint32_t Triangles = 0;
-		uint32_t CachedMeshes = 0;    // built-in shapes kept on the GPU
-		uint32_t CachedMaterials = 0; // Standard and terrain surface materials (one descriptor set each)
-		uint32_t TerrainDraws = 0;    // of the mesh draws, terrain surfaces
+		// Built-in shapes kept on the GPU
+		uint32_t CachedMeshes = 0;
+		// Standard and terrain surface materials (one descriptor set each)
+		uint32_t CachedMaterials = 0;
+		// Of the mesh draws, terrain surfaces
+		uint32_t TerrainDraws = 0;
 	};
 
 	// Call between Renderer2D::BeginScene and EndScene (its camera).

@@ -13,9 +13,12 @@ namespace Hydro
 {
 	struct ImGuiFontSpecification
 	{
-		std::string Name;           // at most 39 characters
-		std::filesystem::path Path; // relative = an engine resource (EngineResources::Resolve)
-		float Size = 16.0f;         // pixels
+		// At most 39 characters
+		std::string Name;
+		// relative = an engine resource (EngineResources::Resolve)
+		std::filesystem::path Path;
+		// pixels
+		float Size = 16.0f;
 	};
 
 	struct ImGuiLayerSpecification
@@ -45,7 +48,8 @@ namespace Hydro
 
 	private:
 		ImGuiLayerSpecification m_Specification;
-		std::string m_IniFile; // io.IniFilename points into it
+		// io.IniFilename points into it
+		std::string m_IniFile;
 		VkDescriptorPool m_DescriptorPool = VK_NULL_HANDLE;
 	};
 }

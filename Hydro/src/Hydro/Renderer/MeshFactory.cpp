@@ -68,15 +68,21 @@ namespace Hydro
 	{
 		const float x0 = min.x, y0 = min.y, z0 = min.z;
 		const float x1 = max.x, y1 = max.y, z1 = max.z;
-		AddQuad(mesh, { x0, y0, z1 }, { x1, y0, z1 }, { x1, y1, z1 }, { x0, y1, z1 }, { 0.0f, 0.0f, 1.0f });   // top
+		// top
+		AddQuad(mesh, { x0, y0, z1 }, { x1, y0, z1 }, { x1, y1, z1 }, { x0, y1, z1 }, { 0.0f, 0.0f, 1.0f });
 		if (bottom)
 		{
-			AddQuad(mesh, { x0, y0, z0 }, { x0, y1, z0 }, { x1, y1, z0 }, { x1, y0, z0 }, { 0.0f, 0.0f, -1.0f }); // bottom
+			// bottom
+			AddQuad(mesh, { x0, y0, z0 }, { x0, y1, z0 }, { x1, y1, z0 }, { x1, y0, z0 }, { 0.0f, 0.0f, -1.0f });
 		}
-		AddQuad(mesh, { x0, y0, z0 }, { x1, y0, z0 }, { x1, y0, z1 }, { x0, y0, z1 }, { 0.0f, -1.0f, 0.0f });   // front (-Y)
-		AddQuad(mesh, { x1, y1, z0 }, { x0, y1, z0 }, { x0, y1, z1 }, { x1, y1, z1 }, { 0.0f, 1.0f, 0.0f });    // back (+Y)
-		AddQuad(mesh, { x1, y0, z0 }, { x1, y1, z0 }, { x1, y1, z1 }, { x1, y0, z1 }, { 1.0f, 0.0f, 0.0f });    // right (+X)
-		AddQuad(mesh, { x0, y1, z0 }, { x0, y0, z0 }, { x0, y0, z1 }, { x0, y1, z1 }, { -1.0f, 0.0f, 0.0f });   // left (-X)
+		// Front (-Y)
+		AddQuad(mesh, { x0, y0, z0 }, { x1, y0, z0 }, { x1, y0, z1 }, { x0, y0, z1 }, { 0.0f, -1.0f, 0.0f });
+		// Back (+Y)
+		AddQuad(mesh, { x1, y1, z0 }, { x0, y1, z0 }, { x0, y1, z1 }, { x1, y1, z1 }, { 0.0f, 1.0f, 0.0f });
+		// Right (+X)
+		AddQuad(mesh, { x1, y0, z0 }, { x1, y1, z0 }, { x1, y1, z1 }, { x1, y0, z1 }, { 1.0f, 0.0f, 0.0f });
+		// Left (-X)
+		AddQuad(mesh, { x0, y1, z0 }, { x0, y0, z0 }, { x0, y0, z1 }, { x0, y1, z1 }, { -1.0f, 0.0f, 0.0f });
 	}
 
 	static void Finish(MeshData& mesh)
@@ -114,10 +120,14 @@ namespace Hydro
 		// The slope: from the front edge at the ground up to the back edge at full height.
 		const glm::vec3 slopeNormal = glm::normalize(glm::vec3(0.0f, -h, size.y));
 		AddQuad(mesh, { x0, y0, 0.0f }, { x1, y0, 0.0f }, { x1, y1, h }, { x0, y1, h }, slopeNormal);
-		AddQuad(mesh, { x0, y0, 0.0f }, { x0, y1, 0.0f }, { x1, y1, 0.0f }, { x1, y0, 0.0f }, { 0.0f, 0.0f, -1.0f }); // bottom
-		AddQuad(mesh, { x1, y1, 0.0f }, { x0, y1, 0.0f }, { x0, y1, h }, { x1, y1, h }, { 0.0f, 1.0f, 0.0f });        // back
-		AddTriangle(mesh, { x1, y0, 0.0f }, { x1, y1, 0.0f }, { x1, y1, h }, { 1.0f, 0.0f, 0.0f });                   // right side
-		AddTriangle(mesh, { x0, y1, 0.0f }, { x0, y0, 0.0f }, { x0, y1, h }, { -1.0f, 0.0f, 0.0f });                  // left side
+		// bottom
+		AddQuad(mesh, { x0, y0, 0.0f }, { x0, y1, 0.0f }, { x1, y1, 0.0f }, { x1, y0, 0.0f }, { 0.0f, 0.0f, -1.0f });
+		// back
+		AddQuad(mesh, { x1, y1, 0.0f }, { x0, y1, 0.0f }, { x0, y1, h }, { x1, y1, h }, { 0.0f, 1.0f, 0.0f });
+		// Right side
+		AddTriangle(mesh, { x1, y0, 0.0f }, { x1, y1, 0.0f }, { x1, y1, h }, { 1.0f, 0.0f, 0.0f });
+		// Left side
+		AddTriangle(mesh, { x0, y1, 0.0f }, { x0, y0, 0.0f }, { x0, y1, h }, { -1.0f, 0.0f, 0.0f });
 		Finish(mesh);
 		return mesh;
 	}

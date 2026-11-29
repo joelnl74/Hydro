@@ -21,7 +21,8 @@ namespace Hydro
 
 		m_Active = scene;
 		m_FirstScene = scene->GetName();
-		m_Active->OnRuntimeStart(); // builds the physics worlds
+		// Builds the physics worlds
+		m_Active->OnRuntimeStart();
 	}
 
 	void SceneStack::Stop()

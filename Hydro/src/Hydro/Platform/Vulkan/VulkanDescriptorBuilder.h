@@ -54,6 +54,7 @@ namespace Hydro
 		std::vector<VkDescriptorBufferInfo> m_BufferInfo;
 		std::vector<VkDescriptorImageInfo> m_ImageInfo;
 
-		VkDescriptorSetLayout m_DescriptorSetLayout = VK_NULL_HANDLE; // owned by the layout cache
+		// Owned by the layout cache
+		VkDescriptorSetLayout m_DescriptorSetLayout = VK_NULL_HANDLE;
 	};
 }

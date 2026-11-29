@@ -14,15 +14,20 @@ namespace Hydro
 {
 	enum class AnimationLoopMode : uint8_t
 	{
-		Once = 0, // stops on the last frame
-		Loop,     // last frame -> first frame
-		PingPong  // forwards, then backwards, and again
+		// Stops on the last frame
+		Once = 0,
+		// Last frame -> first frame
+		Loop,
+		// Forwards, then backwards, and again
+		PingPong
 	};
 
 	struct SpriteAnimationFrame
 	{
-		uint32_t Sprite = 0;   // index into the texture's sprites (Texture2D::GetSprite)
-		float Duration = 0.1f; // seconds, at least MinFrameDuration
+		// Index into the texture's sprites (Texture2D::GetSprite)
+		uint32_t Sprite = 0;
+		// Seconds, at least MinFrameDuration
+		float Duration = 0.1f;
 	};
 
 	// A name reached when its frame starts (footsteps, the hit frame of an attack).
@@ -40,7 +45,8 @@ namespace Hydro
 		std::vector<SpriteAnimationFrame> Frames;
 		std::vector<SpriteAnimationEvent> Events;
 		AnimationLoopMode Loop = AnimationLoopMode::Loop;
-		bool FlipX = false; // e.g. "WalkLeft" made from the right-facing frames
+		// e.g. "WalkLeft" made from the right-facing frames
+		bool FlipX = false;
 
 		float GetLength() const;
 	};

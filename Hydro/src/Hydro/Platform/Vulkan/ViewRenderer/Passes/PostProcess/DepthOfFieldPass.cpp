@@ -94,7 +94,8 @@ namespace Hydro
 		vkUpdateDescriptorSets(Renderer::GetVulkanDevice().GetDevice(), 2, writes, 0, nullptr);
 
 		RenderTargetBeginInfo begin = RenderTargetBeginInfo::Clear(glm::vec4(0.0f));
-		begin.ColorLoad = AttachmentLoadOp::DontCare; // every pixel is drawn
+		// Every pixel is drawn
+		begin.ColorLoad = AttachmentLoadOp::DontCare;
 		target.Begin(commandBuffer, frame, begin);
 		pipeline->Bind(commandBuffer, target.GetExtent());
 		pipeline->BindDescriptorSet(commandBuffer, 0, set);
@@ -140,7 +141,8 @@ namespace Hydro
 		}
 		if (view.HasFocus == false)
 		{
-			return; // nothing to measure from this frame (no camera): drawn sharp
+			// Nothing to measure from this frame (no camera): drawn sharp
+			return;
 		}
 
 		// Under a pixel: nothing to blur.

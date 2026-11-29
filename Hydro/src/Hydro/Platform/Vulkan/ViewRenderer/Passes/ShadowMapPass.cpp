@@ -22,7 +22,8 @@ namespace Hydro
 	struct ShadowMapPassData
 	{
 		VkSampler Sampler = VK_NULL_HANDLE;
-		Scope<VulkanRenderTarget> EmptyMap; // cleared to "nothing in the way"; the lit shaders always read binding 4
+		// Cleared to "nothing in the way"; the lit shaders always read binding 4
+		Scope<VulkanRenderTarget> EmptyMap;
 	};
 
 	static ShadowMapPassData* s_Data = nullptr;
@@ -42,7 +43,8 @@ namespace Hydro
 		samplerInfo.addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
 		samplerInfo.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
 		samplerInfo.compareEnable = VK_TRUE;
-		samplerInfo.compareOp = VK_COMPARE_OP_LESS_OR_EQUAL; // lit where the surface is no further than what the map holds
+		// Lit where the surface is no further than what the map holds
+		samplerInfo.compareOp = VK_COMPARE_OP_LESS_OR_EQUAL;
 		samplerInfo.maxLod = 0.0f;
 		samplerInfo.borderColor = VK_BORDER_COLOR_FLOAT_OPAQUE_WHITE;
 		VK_CHECK_RESULT(vkCreateSampler(Renderer::GetVulkanDevice().GetDevice(), &samplerInfo, nullptr, &s_Data->Sampler));

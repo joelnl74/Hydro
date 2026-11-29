@@ -6,7 +6,8 @@
 #if defined(_MSC_VER)
 	#pragma warning(push, 0)
 #endif
-#include <stb_image.h> // implementation compiled in Texture2D.cpp
+// Implementation compiled in Texture2D.cpp
+#include <stb_image.h>
 #if defined(_MSC_VER)
 	#pragma warning(pop)
 #endif
@@ -26,7 +27,8 @@ namespace Hydro
 		struct Run
 		{
 			uint32_t Start = 0;
-			uint32_t End = 0; // inclusive
+			// inclusive
+			uint32_t End = 0;
 		};
 
 		std::vector<Run> runs;

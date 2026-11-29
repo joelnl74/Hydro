@@ -25,7 +25,8 @@ SurfaceDerivatives GetSurfaceDerivatives(vec3 position, vec2 uv)
 vec3 TexelCentreOffset(SurfaceDerivatives d, vec2 uv, vec2 texelsPerUv)
 {
 	vec2 texel = uv * texelsPerUv;
-	vec2 toCentre = (floor(texel) + 0.5 - texel) / texelsPerUv; // in UV
+	// In UV
+	vec2 toCentre = (floor(texel) + 0.5 - texel) / texelsPerUv;
 	// The screen step (x, y) that moves the UV by toCentre: toCentre = uvX * x + uvY * y.
 	float determinant = d.uvX.x * d.uvY.y - d.uvX.y * d.uvY.x;
 	if (abs(determinant) < 1e-14)

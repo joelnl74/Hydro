@@ -20,7 +20,8 @@ namespace Hydro
 			glm::vec3 Start{ 0.0f };
 			glm::vec3 End{ 0.0f };
 			glm::vec4 Color{ 1.0f };
-			float Thickness = 2.0f; // pixels
+			// pixels
+			float Thickness = 2.0f;
 		};
 
 		struct LabelItem

@@ -27,14 +27,16 @@ namespace Hydro
 		Ref<Asset> Object;
 		AssetType Type = AssetType::None;
 		std::string Path;
-		uint64_t Version = 0;  // file + .hymeta modification times
+		// File + .hymeta modification times
+		uint64_t Version = 0;
 		bool Failed = false;
 		bool InMemory = false;
 	};
 
 	struct AssetManagerData
 	{
-		std::filesystem::path AssetDirectory; // absolute, normalised; empty = no project
+		// Absolute, normalised; empty = no project
+		std::filesystem::path AssetDirectory;
 		AssetRegistry Registry;
 		std::unordered_map<AssetHandle, LoadedAsset> Loaded;
 	};
@@ -681,7 +683,8 @@ namespace Hydro
 		auto found = s_Data->Loaded.find(handle);
 		if (force == false && found != s_Data->Loaded.end() && found->second.Version == version && found->second.Path == pathKey)
 		{
-			return found->second.Object; // null for a failed load that hasn't changed: already logged
+			// Null for a failed load that hasn't changed: already logged
+			return found->second.Object;
 		}
 
 		LoadedAsset entry;

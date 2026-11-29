@@ -56,7 +56,8 @@ namespace Hydro
 	private:
 		struct PendingResourceFree
 		{
-			uint64_t Frame = 0; // the last frame that may use the resource
+			// The last frame that may use the resource
+			uint64_t Frame = 0;
 			ResourceFreeFunction Free;
 		};
 
@@ -69,7 +70,8 @@ namespace Hydro
 		VulkanFrameContext m_Frames;
 
 		uint64_t m_FrameNumber = 0;
-		std::deque<PendingResourceFree> m_ResourceFreeQueue; // in submission order, so sorted by Frame
+		// In submission order, so sorted by Frame
+		std::deque<PendingResourceFree> m_ResourceFreeQueue;
 
 		PresentPassCallback m_PresentPassCallback;
 		RendererCapabilities m_Capabilities;

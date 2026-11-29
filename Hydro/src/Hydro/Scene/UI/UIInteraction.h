@@ -54,12 +54,14 @@ namespace Hydro
 		bool m_Down[ActionCount] = {};
 		int32_t m_RepeatAction = -1;
 		float m_RepeatTime = 0.0f;
-		std::vector<UIEvent> m_Pending;            // from Focus / ClearFocus, sent at the next update
+		// From Focus / ClearFocus, sent at the next update
+		std::vector<UIEvent> m_Pending;
 		glm::vec2 m_PointerPosition{ 0.0f, 0.0f };
 		bool m_PointerKnown = false;
 		bool m_PointerDown = false;
 		UUID m_Pressed = 0;
 		UUID m_Hovered = 0;
-		std::unordered_set<uint64_t> m_ShownCanvases; // canvases (UUIDs) visible at the last update
+		// Canvases (UUIDs) visible at the last update
+		std::unordered_set<uint64_t> m_ShownCanvases;
 	};
 }

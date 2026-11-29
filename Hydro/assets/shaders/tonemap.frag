@@ -11,13 +11,19 @@ layout(set = 0, binding = 4) uniform sampler2D depthOfFieldHalf;
 
 // Must match TonemapPushConstants in VulkanGPUData.h (std430, 96 bytes: six vec4s).
 layout(push_constant) uniform TonemapPushConstants {
-    vec4 params;       // x: 2^exposure, y: bloom intensity (0 = no bloom), z: 1 = mix in the depth of field, w: 1 = grade
-    vec4 vignette;     // x: intensity (0 = no vignette), y: radius (where the darkening starts: 0 = the centre, 1 = the
-                       // corners), z: softness (over how much further it reaches its full darkness)
-    vec4 whiteBalance; // rgb: white balance multiplier, w: contrast
-    vec4 lift;         // rgb: lift, w: saturation
-    vec4 inverseGamma; // rgb: 1 / gamma
-    vec4 gain;         // rgb: gain
+    // x: 2^exposure, y: bloom intensity (0 = no bloom), z: 1 = mix in the depth of field, w: 1 = grade
+    vec4 params;
+    // x: intensity (0 = no vignette), y: radius (where the darkening starts: 0 = the centre, 1 = the corners), z: softness (over how much
+    // further it reaches its full darkness)
+    vec4 vignette;
+    // rgb: white balance multiplier, w: contrast
+    vec4 whiteBalance;
+    // rgb: lift, w: saturation
+    vec4 lift;
+    // rgb: 1 / gamma
+    vec4 inverseGamma;
+    // rgb: gain
+    vec4 gain;
 } tonemap;
 
 layout(location = 0) in vec2 fragUV;
@@ -44,7 +50,8 @@ vec3 NeutralHighlightRolloff(vec3 color)
 	return mix(color, vec3(newPeak), g);
 }
 
-const vec3 Luma = vec3(0.2126, 0.7152, 0.0722); // Rec. 709, linear
+// Rec. 709, linear
+const vec3 Luma = vec3(0.2126, 0.7152, 0.0722);
 
 // The blur filtered up from half size, weighting the four texels by how close their CoC is to the pixel's.
 vec3 DepthAwareBlur(float pixelCoc)

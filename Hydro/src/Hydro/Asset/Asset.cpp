@@ -118,7 +118,8 @@ namespace Hydro
 		{
 			return AssetType::RenderProfile;
 		}
-		if (extension == ".fnt") // BMFont, text format
+		// BMFont, text format
+		if (extension == ".fnt")
 		{
 			return AssetType::Font;
 		}

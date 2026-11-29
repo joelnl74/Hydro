@@ -9,18 +9,24 @@ namespace Hydro
 {
 	enum class ProjectCompatibility : uint8_t
 	{
-		Compatible, // made with this game
-		Generic,    // no game types yet: any build can open it
-		OtherGame   // another game's project: this build can't edit it safely
+		// Made with this game
+		Compatible,
+		// No game types yet: any build can open it
+		Generic,
+		// Another game's project: this build can't edit it safely
+		OtherGame
 	};
 
 	struct RecentProject
 	{
-		std::filesystem::path Path; // the .hyproj, absolute
+		// The .hyproj, absolute
+		std::filesystem::path Path;
 		std::string Name;
 		GameInfo Game;
-		std::string LastOpened;      // local time, "YYYY-MM-DD HH:MM"
-		std::filesystem::path Editor; // the Oxygen that last opened it (to launch another game's editor)
+		// Local time, "YYYY-MM-DD HH:MM"
+		std::string LastOpened;
+		// The Oxygen that last opened it (to launch another game's editor)
+		std::filesystem::path Editor;
 
 		ProjectCompatibility GetCompatibility() const;
 	};

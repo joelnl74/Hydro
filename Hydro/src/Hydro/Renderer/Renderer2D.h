@@ -28,17 +28,24 @@ namespace Hydro
 	{
 		uint32_t DrawCalls = 0;
 		uint32_t QuadCount = 0;
-		uint32_t LineCount = 0;           // of QuadCount: lines and outlines
+		// Of QuadCount: lines and outlines
+		uint32_t LineCount = 0;
 
-		uint32_t BatchCount = 0;          // vertex batches used, summed over the views
-		uint32_t FullestBatchQuads = 0;   // how close one batch is to needing another
-		uint32_t BatchesAllocated = 0;    // batches kept alive for reuse
+		// Vertex batches used, summed over the views
+		uint32_t BatchCount = 0;
+		// How close one batch is to needing another
+		uint32_t FullestBatchQuads = 0;
+		// Batches kept alive for reuse
+		uint32_t BatchesAllocated = 0;
 		uint32_t MaxQuadsPerBatch = 0;
 		uint64_t VertexBytesUploaded = 0;
 
-		uint32_t MaxTextureSlots = 0;     // textures one draw call can sample (slot 0 is the white texture)
-		uint32_t TextureSlotsUsed = 0;    // summed over every texture set of every view
-		uint32_t TextureFlushes = 0;      // extra draw calls because a draw ran out of texture slots
+		// Textures one draw call can sample (slot 0 is the white texture)
+		uint32_t MaxTextureSlots = 0;
+		// Summed over every texture set of every view
+		uint32_t TextureSlotsUsed = 0;
+		// Extra draw calls because a draw ran out of texture slots
+		uint32_t TextureFlushes = 0;
 
 		uint64_t GPUMemoryUsed = 0;
 		uint64_t GPUMemoryFree = 0;
@@ -57,23 +64,28 @@ namespace Hydro
 
 		uint32_t ForwardLitViewCount = 0;
 		uint32_t ForwardLightCount = 0;
-		uint32_t ForwardLightsDropped = 0; // beyond MaxForwardLights
+		// Beyond MaxForwardLights
+		uint32_t ForwardLightsDropped = 0;
 		uint32_t DebugLineCount = 0;
 
 		uint32_t SunShadowViewCount = 0;
-		uint32_t ShadowCasterQuads = 0;    // sprite quads in shadow maps (meshes: Renderer3DStatistics)
+		// Sprite quads in shadow maps (meshes: Renderer3DStatistics)
+		uint32_t ShadowCasterQuads = 0;
 
 		uint32_t HDRViewCount = 0;
-		uint32_t BloomViewCount = 0;       // and the levels of the last one (the first level's size)
+		// And the levels of the last one (the first level's size)
+		uint32_t BloomViewCount = 0;
 		uint32_t BloomLevelCount = 0;
 		uint32_t BloomWidth = 0;
 		uint32_t BloomHeight = 0;
-		uint32_t DepthOfFieldViewCount = 0; // and the half-size blur of the last one
+		// And the half-size blur of the last one
+		uint32_t DepthOfFieldViewCount = 0;
 		uint32_t DepthOfFieldWidth = 0;
 		uint32_t DepthOfFieldHeight = 0;
 
 		uint32_t ViewCount = 0;
-		uint32_t ViewportWidth = 0;        // of the first view rendered
+		// Of the first view rendered
+		uint32_t ViewportWidth = 0;
 		uint32_t ViewportHeight = 0;
 		uint32_t FramesInFlight = 0;
 		uint32_t FrameIndex = 0;

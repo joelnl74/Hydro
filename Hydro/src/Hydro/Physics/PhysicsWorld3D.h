@@ -18,12 +18,14 @@ namespace Hydro
 		Entity HitEntity;
 		glm::vec3 Point{ 0.0f };
 		glm::vec3 Normal{ 0.0f, 0.0f, 1.0f };
-		float Distance = 0.0f; // from the ray's start, in metres
+		// From the ray's start, in metres
+		float Distance = 0.0f;
 	};
 
 	struct CharacterGround
 	{
-		bool IsGrounded = false; // standing on walkable ground (not too steep)
+		// Standing on walkable ground (not too steep)
+		bool IsGrounded = false;
 		Entity GroundEntity;
 		glm::vec3 Normal{ 0.0f, 0.0f, 1.0f };
 		float SlopeDegrees = 0.0f;

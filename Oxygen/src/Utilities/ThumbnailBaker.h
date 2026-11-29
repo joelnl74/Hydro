@@ -9,7 +9,8 @@ namespace Hydro
 	{
 		uint32_t Width = 0;
 		uint32_t Height = 0;
-		std::vector<uint8_t> Pixels; // RGBA8, first row = top
+		// RGBA8, first row = top
+		std::vector<uint8_t> Pixels;
 		// Draw a downscaled one with linear sampling; otherwise nearest keeps pixel art crisp.
 		bool Downscaled = false;
 		bool IsSheet = false;

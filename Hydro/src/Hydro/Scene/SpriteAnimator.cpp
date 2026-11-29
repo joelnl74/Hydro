@@ -276,7 +276,8 @@ namespace Hydro
 		{
 			return {};
 		}
-		return set->GetClip((uint32_t)animator->State.ClipIndex).Name; // the manager keeps the set, so the name outlives this call
+		// The manager keeps the set, so the name outlives this call
+		return set->GetClip((uint32_t)animator->State.ClipIndex).Name;
 	}
 
 	void SpriteAnimator::SetSpeed(Entity entity, float speed)

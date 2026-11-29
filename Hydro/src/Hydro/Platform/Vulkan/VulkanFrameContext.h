@@ -46,6 +46,7 @@ namespace Hydro
 		std::array<FrameData, MAX_FRAMES_IN_FLIGHT> m_Frames{};
 		uint32_t m_FrameIndex = 0;
 
-		VulkanDevice* m_Device = nullptr; // not owned
+		// Not owned
+		VulkanDevice* m_Device = nullptr;
 	};
 }

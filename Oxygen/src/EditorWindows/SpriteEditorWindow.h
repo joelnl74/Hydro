@@ -42,13 +42,17 @@ namespace Hydro
 		bool m_Open = false;
 		std::filesystem::path m_Path;
 		Ref<Texture2D> m_Texture;
-		TextureImportConfig m_Config; // being edited
+		// Being edited
+		TextureImportConfig m_Config;
 		bool m_Dirty = false;
 		int32_t m_Selected = -1;
-		float m_Zoom = 0.0f; // 0 = fit the image to the window
-		char m_RowNames[8192] = {}; // RowNames, one per line, as typed
+		// 0 = fit the image to the window
+		float m_Zoom = 0.0f;
+		// RowNames, one per line, as typed
+		char m_RowNames[8192] = {};
 
-		std::filesystem::path m_PendingOpen; // waiting for "discard changes?"
+		// Waiting for "discard changes?"
+		std::filesystem::path m_PendingOpen;
 		bool m_RequestDiscardPopup = false;
 	};
 }

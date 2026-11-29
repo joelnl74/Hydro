@@ -72,7 +72,8 @@ namespace Hydro
 				}
 				else
 				{
-					out << number; // not an enumerator: reported as unreadable when read back
+					// Not an enumerator: reported as unreadable when read back
+					out << number;
 				}
 				break;
 			}
@@ -224,7 +225,8 @@ namespace Hydro
 		else
 		{
 			out << YAML::BeginMap;
-			for (const auto& [id, record] : data.Rows) // std::map: sorted by ID
+			// std::map: sorted by ID
+			for (const auto& [id, record] : data.Rows)
 			{
 				out << YAML::Key << id << YAML::Value;
 				WriteStruct(out, *record.GetType(), record.Get(), &record.GetKept());

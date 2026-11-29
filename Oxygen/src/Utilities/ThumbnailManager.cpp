@@ -21,9 +21,11 @@ namespace Hydro
 	struct ThumbnailEntry
 	{
 		Thumbnail Result;
-		uint64_t Version = 0;     // of the image this was made from
+		// Of the image this was made from
+		uint64_t Version = 0;
 		bool HasVersion = false;
-		bool Done = false;        // made (or failed): nothing to do until the version changes
+		// Made (or failed): nothing to do until the version changes
+		bool Done = false;
 		double LastCheckTime = -100.0;
 	};
 

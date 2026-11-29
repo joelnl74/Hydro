@@ -10,11 +10,13 @@ namespace Hydro
 	{
 		ProjectionType Projection = ProjectionType::Orthographic;
 
-		float PerspectiveFOV = 45.0f;       // vertical, degrees
+		// Vertical, degrees
+		float PerspectiveFOV = 45.0f;
 		float PerspectiveNear = 0.01f;
 		float PerspectiveFar = 1000.0f;
 
-		float OrthographicSize = 10.0f;     // world units visible vertically
+		// World units visible vertically
+		float OrthographicSize = 10.0f;
 		float OrthographicNear = -1.0f;
 		float OrthographicFar = 1.0f;
 

@@ -149,7 +149,8 @@ namespace Hydro
 		m_SpriteEditorWindow = nullptr;
 		m_EditorSettingsWindow = nullptr;
 		m_ProjectSettingsWindow = nullptr;
-		m_BuildWindow = nullptr; // stops a build that is still running
+		// Stops a build that is still running
+		m_BuildWindow = nullptr;
 		m_RenderSettingsWindow = nullptr;
 		m_ProjectWindow = nullptr;
 		m_InspectorWindow = nullptr;
@@ -338,11 +339,13 @@ namespace Hydro
 		// The game runs on a copy of the editor scene, at the bottom of the scene stack.
 		Ref<Scene> runtimeScene = Scene::Copy(m_Context.EditorScene);
 		runtimeScene->Init();
-		m_GameScenes.Start(runtimeScene); // builds the physics world
+		// Builds the physics world
+		m_GameScenes.Start(runtimeScene);
 
 		m_Context.ActiveScene = m_GameScenes.GetActiveScene();
 		m_SceneRenderer->SetScene(m_Context.ActiveScene);
-		m_EditorViewport.OnSceneChanged(); // a click on the old scene picks nothing in this one
+		// a click on the old scene picks nothing in this one
+		m_EditorViewport.OnSceneChanged();
 		m_Context.Playing = true;
 		m_Context.Paused = false;
 		m_Context.StepFrames = 0;
@@ -378,7 +381,8 @@ namespace Hydro
 
 		m_Context.ActiveScene = m_Context.EditorScene;
 		m_SceneRenderer->SetScene(m_Context.ActiveScene);
-		m_EditorViewport.OnSceneChanged(); // a click on the old scene picks nothing in this one
+		// a click on the old scene picks nothing in this one
+		m_EditorViewport.OnSceneChanged();
 
 		// Cleared if it only existed while playing.
 		SelectSameEntity(selectedBefore, *m_Context.ActiveScene);
@@ -412,7 +416,8 @@ namespace Hydro
 
 		m_Context.ActiveScene = m_GameScenes.GetActiveScene();
 		m_SceneRenderer->SetScene(m_Context.ActiveScene);
-		m_EditorViewport.OnSceneChanged(); // a click on the old scene picks nothing in this one
+		// a click on the old scene picks nothing in this one
+		m_EditorViewport.OnSceneChanged();
 		m_Context.Selection = {};
 	}
 
@@ -485,7 +490,8 @@ namespace Hydro
 		Ref<Project> project = Project::Load(path);
 		if (project == nullptr)
 		{
-			return; // Already logged; the current project stays open.
+			// Already logged; the current project stays open.
+			return;
 		}
 		project->SetReadOnly(readOnly);
 
@@ -853,7 +859,8 @@ namespace Hydro
 		m_Context.EditorScene->OnViewportResize(m_GameViewport.GetWidth(), m_GameViewport.GetHeight());
 		m_Context.ActiveScene = m_Context.EditorScene;
 		m_SceneRenderer->SetScene(m_Context.ActiveScene);
-		m_EditorViewport.OnSceneChanged(); // a click on the old scene picks nothing in this one
+		// a click on the old scene picks nothing in this one
+		m_EditorViewport.OnSceneChanged();
 		m_Context.Selection = {};
 	}
 

@@ -48,7 +48,8 @@ namespace Hydro
 		std::filesystem::path m_Path;
 		bool m_Loaded = false;
 		Ref<Texture2D> m_Texture;
-		std::vector<SpriteAnimationClip> m_Clips; // being edited
+		// Being edited
+		std::vector<SpriteAnimationClip> m_Clips;
 		int32_t m_DefaultClip = 0;
 		int32_t m_SelectedClip = -1;
 		int32_t m_SelectedFrame = -1;
@@ -60,7 +61,8 @@ namespace Hydro
 		float m_FrameRateForAll = 10.0f;
 		char m_SpriteFilter[64] = {};
 
-		std::filesystem::path m_PendingOpen; // waiting for "discard changes?"
+		// Waiting for "discard changes?"
+		std::filesystem::path m_PendingOpen;
 		bool m_RequestDiscardPopup = false;
 	};
 }

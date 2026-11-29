@@ -196,7 +196,8 @@ namespace Hydro
 		m_Framebuffers.clear();
 		m_ImageViews.clear();
 		m_RenderFinishedSemaphores.clear();
-		m_Images.clear(); // owned by the swapchain
+		// Owned by the swapchain
+		m_Images.clear();
 
 		if (m_SwapChain != VK_NULL_HANDLE)
 		{

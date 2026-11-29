@@ -11,7 +11,8 @@ namespace Hydro
 {
 	enum class TimerPhase : uint32_t
 	{
-		LightBuffer = 0, // the whole light buffer pass, shadows included
+		// The whole light buffer pass, shadows included
+		LightBuffer = 0,
 		Shadows = 1,
 		Composite = 2
 	};

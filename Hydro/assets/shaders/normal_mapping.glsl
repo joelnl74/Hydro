@@ -1,6 +1,5 @@
 // Tangent frame from screen-space derivatives (Schueler 2013), so meshes need no tangents.
 // Maps: red = +U, green = -V (up in the image), blue = out of the surface.
-
 #include "surface_derivatives.glsl"
 
 mat3 CotangentFrame(vec3 normal, SurfaceDerivatives d)
@@ -24,7 +23,8 @@ mat3 CotangentFrame(vec3 normal, SurfaceDerivatives d)
 vec3 DecodeTangentNormal(vec3 encoded, float strength)
 {
 	vec3 mapped = encoded * 2.0 - 1.0;
-	mapped.y = -mapped.y; // green is up the image (-V); the frame's second column is +V
+	// Green is up the image (-V); the frame's second column is +V
+	mapped.y = -mapped.y;
 	mapped.xy *= strength;
 	return mapped;
 }

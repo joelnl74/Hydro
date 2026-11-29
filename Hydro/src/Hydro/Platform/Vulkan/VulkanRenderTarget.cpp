@@ -43,7 +43,8 @@ namespace Hydro
 				barrier.srcStageMask = readers;
 				barrier.srcAccessMask = 0;
 				break;
-			default: // UNDEFINED: nothing to wait for
+			// UNDEFINED: nothing to wait for
+			default:
 				barrier.srcStageMask = VK_PIPELINE_STAGE_2_NONE;
 				barrier.srcAccessMask = 0;
 				break;
@@ -59,7 +60,8 @@ namespace Hydro
 				barrier.dstStageMask = depthTests;
 				barrier.dstAccessMask = VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 				break;
-			default: // SHADER_READ_ONLY_OPTIMAL
+			// SHADER_READ_ONLY_OPTIMAL
+			default:
 				barrier.dstStageMask = readers;
 				barrier.dstAccessMask = VK_ACCESS_2_SHADER_SAMPLED_READ_BIT | VK_ACCESS_2_TRANSFER_READ_BIT;
 				break;

@@ -24,13 +24,20 @@ namespace Hydro
 		// Structure of arrays. Live ones are packed at [0, Count); a dead one is swapped with the last, so order changes.
 		struct ParticleBuffer
 		{
-			std::vector<glm::vec2> Position;  // world units
-			std::vector<glm::vec2> Velocity;  // world units per second
-			std::vector<float> Age;           // seconds since birth
-			std::vector<float> Lifetime;      // seconds
-			std::vector<float> StartSize;     // world units
-			std::vector<float> Rotation;      // radians
-			std::vector<float> AngularVelocity; // radians per second
+			// World units
+			std::vector<glm::vec2> Position;
+			// World units per second
+			std::vector<glm::vec2> Velocity;
+			// Seconds since birth
+			std::vector<float> Age;
+			// seconds
+			std::vector<float> Lifetime;
+			// World units
+			std::vector<float> StartSize;
+			// radians
+			std::vector<float> Rotation;
+			// Radians per second
+			std::vector<float> AngularVelocity;
 			uint32_t Count = 0;
 
 			uint32_t GetCapacity() const { return (uint32_t)Age.size(); }
@@ -39,23 +46,34 @@ namespace Hydro
 		struct EmitterRuntime
 		{
 			ParticleBuffer Particles;
-			bool Started = false;       // PlayOnStart was applied, or game code took control
+			// PlayOnStart was applied, or game code took control
+			bool Started = false;
 			bool Emitting = false;
-			bool HasEmitted = false;    // emitted at least once (DestroyWhenFinished waits for it)
-			float Time = 0.0f;          // seconds into the current loop
-			float EmitAccumulator = 0.0f; // fractional particles carried to the next frame
-			uint32_t PendingBurst = 0;  // particles to emit at the next update (loop start, Burst)
-			bool LoopBurstPending = false; // Play was called: add the emitter's BurstCount at the next update
-			uint32_t Random = 0;        // xorshift state
+			// Emitted at least once (DestroyWhenFinished waits for it)
+			bool HasEmitted = false;
+			// Seconds into the current loop
+			float Time = 0.0f;
+			// Fractional particles carried to the next frame
+			float EmitAccumulator = 0.0f;
+			// Particles to emit at the next update (loop start, Burst)
+			uint32_t PendingBurst = 0;
+			// Play was called: add the emitter's BurstCount at the next update
+			bool LoopBurstPending = false;
+			// Xorshift state
+			uint32_t Random = 0;
 		};
 
 		struct Statistics
 		{
-			uint32_t Emitters = 0;          // emitters with a runtime entry
+			// Emitters with a runtime entry
+			uint32_t Emitters = 0;
 			uint32_t LiveParticles = 0;
-			uint32_t ReservedParticles = 0; // capacity of all buffers, in use or kept for reuse
-			uint32_t DroppedParticles = 0;  // this update: over MaxParticles or MaxLiveParticles
-			float UpdateMs = 0.0f;          // CPU time of the last UpdateParticles
+			// Capacity of all buffers, in use or kept for reuse
+			uint32_t ReservedParticles = 0;
+			// This update: over MaxParticles or MaxLiveParticles
+			uint32_t DroppedParticles = 0;
+			// CPU time of the last UpdateParticles
+			float UpdateMs = 0.0f;
 		};
 
 		ParticleSimulation2D() = default;
@@ -92,7 +110,8 @@ namespace Hydro
 		// Destroyed after the update's view loop; kept to reuse its capacity.
 		std::vector<entt::entity> m_Finished;
 		uint32_t m_LiveParticles = 0;
-		uint32_t m_PlaybackCounter = 0; // makes seed 0 differ on every playback
+		// Makes seed 0 differ on every playback
+		uint32_t m_PlaybackCounter = 0;
 		Statistics m_Stats;
 	};
 

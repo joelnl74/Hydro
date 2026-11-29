@@ -20,11 +20,16 @@ namespace Hydro
 
 	struct HydroSurfaces
 	{
-		ImVec4 Deep;         // title bars, menu bar, empty dock space, inactive tabs
-		ImVec4 Window;       // window backgrounds
-		ImVec4 Popup;        // menus, popups, tooltips
-		ImVec4 Frame;        // input fields, checkboxes, sliders
-		ImVec4 Raised;       // buttons, headers, table headers
+		// Title bars, menu bar, empty dock space, inactive tabs
+		ImVec4 Deep;
+		// Window backgrounds
+		ImVec4 Window;
+		// Menus, popups, tooltips
+		ImVec4 Popup;
+		// Input fields, checkboxes, sliders
+		ImVec4 Frame;
+		// Buttons, headers, table headers
+		ImVec4 Raised;
 		ImVec4 Border;
 		ImVec4 Text;
 		ImVec4 TextDisabled;

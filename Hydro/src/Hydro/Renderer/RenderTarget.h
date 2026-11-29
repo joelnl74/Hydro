@@ -27,15 +27,20 @@ namespace Hydro
 
 	enum class AttachmentLoadOp : uint8_t
 	{
-		Clear = 0, // filled with the clear value
-		Load,      // kept from what was rendered into it before (this frame or earlier)
-		DontCare   // undefined: everything will be drawn over
+		// Filled with the clear value
+		Clear = 0,
+		// Kept from what was rendered into it before (this frame or earlier)
+		Load,
+		// undefined: everything will be drawn over
+		DontCare
 	};
 
 	struct RenderTargetBeginInfo
 	{
-		AttachmentLoadOp ColorLoad = AttachmentLoadOp::Clear;   // every colour attachment except the entity ID
-		glm::vec4 ClearColor = { 0.0f, 0.0f, 0.0f, 1.0f };    // linear RGBA
+		// Every colour attachment except the entity ID
+		AttachmentLoadOp ColorLoad = AttachmentLoadOp::Clear;
+		// Linear RGBA
+		glm::vec4 ClearColor = { 0.0f, 0.0f, 0.0f, 1.0f };
 		AttachmentLoadOp DepthLoad = AttachmentLoadOp::Clear;
 		float ClearDepth = 1.0f;
 		AttachmentLoadOp EntityIDLoad = AttachmentLoadOp::Clear;

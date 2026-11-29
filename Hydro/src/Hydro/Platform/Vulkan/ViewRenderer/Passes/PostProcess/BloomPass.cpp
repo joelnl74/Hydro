@@ -41,7 +41,8 @@ namespace Hydro
 		constants.Params = glm::vec4(1.0f / (float)source.GetWidth(), 1.0f / (float)source.GetHeight(), extra.x, extra.y);
 
 		RenderTargetBeginInfo begin = RenderTargetBeginInfo::Clear(glm::vec4(0.0f));
-		begin.ColorLoad = load ? AttachmentLoadOp::Load : AttachmentLoadOp::DontCare; // every pixel is drawn
+		// Every pixel is drawn
+		begin.ColorLoad = load ? AttachmentLoadOp::Load : AttachmentLoadOp::DontCare;
 		target.Begin(commandBuffer, frame, begin);
 		pipeline->Bind(commandBuffer, target.GetExtent());
 		pipeline->BindDescriptorSet(commandBuffer, 0, set);
@@ -88,7 +89,8 @@ namespace Hydro
 		}
 		if (levelCount == 0)
 		{
-			return; // a view too small to bloom
+			// a view too small to bloom
+			return;
 		}
 		const bool sizeMatches = view.BloomLevels.size() == levelCount && view.BloomLevels[0]->GetWidth() == std::max(width >> 1, 1u)
 			&& view.BloomLevels[0]->GetHeight() == std::max(height >> 1, 1u);

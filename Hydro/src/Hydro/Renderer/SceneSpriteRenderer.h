@@ -18,11 +18,16 @@ namespace Hydro
 
 	struct SceneCameraBasis
 	{
-		glm::mat3 Rotation{ 1.0f };          // the camera's rotation: what a Billboard quad turns by
-		glm::mat3 Upright{ 1.0f };           // yaw and lean without roll: what an Upright quad turns by
-		glm::vec2 GroundForward{ 0.0f, 1.0f }; // "into the screen" along the ground (unit length)
-		glm::vec3 Position{ 0.0f };          // the camera's position (set by RenderEditor / RenderRuntime)
-		glm::vec3 Forward{ 0.0f, 0.0f, -1.0f }; // where it looks (unit length): view-depth sorting measures along it
+		// The camera's rotation: what a Billboard quad turns by
+		glm::mat3 Rotation{ 1.0f };
+		// Yaw and lean without roll: what an Upright quad turns by
+		glm::mat3 Upright{ 1.0f };
+		// "into the screen" along the ground (unit length)
+		glm::vec2 GroundForward{ 0.0f, 1.0f };
+		// The camera's position (set by RenderEditor / RenderRuntime)
+		glm::vec3 Position{ 0.0f };
+		// Where it looks (unit length): view-depth sorting measures along it
+		glm::vec3 Forward{ 0.0f, 0.0f, -1.0f };
 
 		static SceneCameraBasis Make(const glm::mat3& rotation, UprightSpriteMode upright);
 
@@ -72,9 +77,11 @@ namespace Hydro
 	private:
 		struct SunShadowCasting
 		{
-			bool Sprites = false;                      // cut-out standing sprites cast (the feature is on, the sun casts)
+			// Cut-out standing sprites cast (the feature is on, the sun casts)
+			bool Sprites = false;
 			SpriteShadowMode Mode = SpriteShadowMode::FaceSun;
-			glm::mat3 SunUpright{ 1.0f };              // FaceSun: what turns a flat quad to stand facing the sun
+			// FaceSun: what turns a flat quad to stand facing the sun
+			glm::mat3 SunUpright{ 1.0f };
 		};
 		// Queued and drawn after the sprites so it doesn't split their draw calls.
 		struct ShadowCasterQuad
@@ -88,14 +95,21 @@ namespace Hydro
 		{
 			int32_t SortOrder = 0;
 			float Z = 0.0f;
-			uint32_t Index = 0; // storage order, so equal keys keep a stable order
+			// Storage order, so equal keys keep a stable order
+			uint32_t Index = 0;
 			entt::entity Entity = entt::null;
-			bool IsEmitter = false; // a ParticleEmitter2DComponent instead of a sprite
-			bool Standing = false;  // Upright, Billboard or particles: sorted by Depth instead of Z
-			float Depth = 0.0f;     // along SceneCameraBasis::GroundForward: larger is further away
-			float ViewDepth = 0.0f; // along SceneCameraBasis::Forward from the camera (SpriteSortMode::ViewDepth): larger is further
-			bool Cutout = false;    // drawn as a cut-out with shared depth (its AlphaMode, or the view's default)
-			bool Additive = false;  // SpriteDrawMode::Additive (AlphaMode Additive, or an additive lit particle emitter)
+			// a ParticleEmitter2DComponent instead of a sprite
+			bool IsEmitter = false;
+			// Upright, Billboard or particles: sorted by Depth instead of Z
+			bool Standing = false;
+			// Along SceneCameraBasis::GroundForward: larger is further away
+			float Depth = 0.0f;
+			// Along SceneCameraBasis::Forward from the camera (SpriteSortMode::ViewDepth): larger is further
+			float ViewDepth = 0.0f;
+			// Drawn as a cut-out with shared depth (its AlphaMode, or the view's default)
+			bool Cutout = false;
+			// SpriteDrawMode::Additive (AlphaMode Additive, or an additive lit particle emitter)
+			bool Additive = false;
 		};
 
 		void PrepareSunShadowCasting();

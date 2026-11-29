@@ -13,21 +13,26 @@ namespace Hydro
 {
 	struct TerrainChunkEntry
 	{
-		uint64_t GeometryRevision = 0; // the terrain's geometry and decor revisions it was built from (0 = never)
+		// The terrain's geometry and decor revisions it was built from (0 = never)
+		uint64_t GeometryRevision = 0;
 		uint64_t DecorRevision = 0;
-		std::vector<glm::vec3> Positions; // for Raycast: the tops, walls and lip faces
+		// For Raycast: the tops, walls and lip faces
+		std::vector<glm::vec3> Positions;
 		std::vector<uint32_t> Indices;
 	};
 
 	struct TerrainCacheEntry
 	{
 		const Terrain* Key = nullptr;
-		std::weak_ptr<Terrain> Owner; // the key's terrain is gone (or replaced by a reload) when this expires
+		// The key's terrain is gone (or replaced by a reload) when this expires
+		std::weak_ptr<Terrain> Owner;
 		TerrainRenderData Data;
 		std::vector<TerrainChunkEntry> Chunks;
 		Scope<TerrainMesher> Mesher;
-		uint64_t MesherRevision = 0;   // the terrain's collision revision the mesher was made from
-		bool DecorComplete = false;    // every decor sprite was loaded when the chunks were built
+		// The terrain's collision revision the mesher was made from
+		uint64_t MesherRevision = 0;
+		// Every decor sprite was loaded when the chunks were built
+		bool DecorComplete = false;
 		uint64_t LastUsedFrame = 0;
 	};
 
@@ -64,7 +69,8 @@ namespace Hydro
 		ImageSpecification specification;
 		specification.Width = terrain.GetWeightMapWidth();
 		specification.Height = terrain.GetWeightMapHeight();
-		specification.Format = ImageFormat::RGBA; // data, not colour
+		// Data, not colour
+		specification.Format = ImageFormat::RGBA;
 		TextureProperties properties;
 		properties.SamplerFilter = TextureFilter::Linear;
 		properties.SamplerWrap = TextureWrap::Clamp;
@@ -194,7 +200,8 @@ namespace Hydro
 			created->Owner = terrain;
 			created->Data.Weights = CreateWeightTexture(*terrain);
 			TerrainRect ignored;
-			terrain->TakeChangedWeights(ignored); // the new texture has every texel already
+			// The new texture has every texel already
+			terrain->TakeChangedWeights(ignored);
 			s_TerrainCache->Entries.push_back(std::move(created));
 			entry = s_TerrainCache->Entries.back().get();
 		}

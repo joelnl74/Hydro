@@ -14,14 +14,21 @@ namespace Hydro
 
 	enum class ViewPipelineKind : uint8_t
 	{
-		Sprite = 0,     // translucent quads: depth test (no write) when there is depth
-		Decal,          // ground decals: like Sprite, with a small depth bias towards the camera
-		Cutout,         // cut-out quads: depth test and write, alpha < 0.5 discarded, no blending
-		FadedCutout,    // cut-out quads being faded: like Cutout, screen-door faded by the quad's alpha
-		Overlay,        // overlay quads (editor outlines, HUD sprites): no depth test
+		// Translucent quads: depth test (no write) when there is depth
+		Sprite = 0,
+		// Ground decals: like Sprite, with a small depth bias towards the camera
+		Decal,
+		// Cut-out quads: depth test and write, alpha < 0.5 discarded, no blending
+		Cutout,
+		// Cut-out quads being faded: like Cutout, screen-door faded by the quad's alpha
+		FadedCutout,
+		// Overlay quads (editor outlines, HUD sprites): no depth test
+		Overlay,
 		Composite,
-		DebugLines,     // editor lines in the scene: depth test, no depth write, never IDs
-		ShadowCaster,   // sun shadow casters: depth only, alpha tested, into a view's shadow map
+		// Editor lines in the scene: depth test, no depth write, never IDs
+		DebugLines,
+		// Sun shadow casters: depth only, alpha tested, into a view's shadow map
+		ShadowCaster,
 		Tonemap,
 		BloomPrefilter,
 		BloomDown,
@@ -29,7 +36,8 @@ namespace Hydro
 		DofCoc,
 		DofPrepare,
 		DofBlur,
-		Additive        // additive quads: depth test (no write) when there is depth, colour added, unlit
+		// Additive quads: depth test (no write) when there is depth, colour added, unlit
+		Additive
 	};
 
 	static constexpr const char* SpriteShaderName = "Sprite";

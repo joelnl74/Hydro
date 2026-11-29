@@ -7,7 +7,6 @@
 
 // Per art pixel the layer with the highest painted weight + edge noise + texture height wins; near the border its
 // colour mixes with the runner-up's in two steps. fragUV is in the terrain's own space, so the pattern stays put.
-
 layout(location = 0) in vec2 fragUV;
 layout(location = 1) in vec4 fragColor;
 layout(location = 2) in vec3 fragNormal;
@@ -17,15 +16,23 @@ layout(location = 4) in vec3 fragWorldPos;
 // Must match TerrainSurfaceUniform in Renderer3D.cpp (std140, 224 bytes).
 layout(set = 1, binding = 0) uniform TerrainSurface {
     vec4 layerTint[4];
-    vec4 layerTiling[4]; // xy: repeats per metre, z: normal strength (0 = no normal map)
-    vec4 roughness;      // per layer, weight units
-    vec4 blend;          // per layer: width of the mixed band, weight units
-    vec4 heightBlend;    // per layer: how much the texture's brightness raises its score
-    vec4 weightMap;      // xy: 1 / metres the weight map covers, z: layer count
-    vec4 noise;          // x: cluster size (art pixels), y: share of per-pixel noise
-    uvec4 seed;          // x
+    // xy: repeats per metre, z: normal strength (0 = no normal map)
+    vec4 layerTiling[4];
+    // Per layer, weight units
+    vec4 roughness;
+    // Per layer: width of the mixed band, weight units
+    vec4 blend;
+    // Per layer: how much the texture's brightness raises its score
+    vec4 heightBlend;
+    // xy: 1 / metres the weight map covers, z: layer count
+    vec4 weightMap;
+    // x: cluster size (art pixels), y: share of per-pixel noise
+    vec4 noise;
+    // x
+    uvec4 seed;
 } surface;
-layout(set = 1, binding = 1) uniform sampler2D weightMap; // RGBA: one layer per channel
+// RGBA: one layer per channel
+layout(set = 1, binding = 1) uniform sampler2D weightMap;
 layout(set = 1, binding = 2) uniform sampler2D layer0;
 layout(set = 1, binding = 3) uniform sampler2D layer1;
 layout(set = 1, binding = 4) uniform sampler2D layer2;

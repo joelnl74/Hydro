@@ -111,14 +111,16 @@ namespace Hydro
 	{
 		if ((uint64_t)handle == 0)
 		{
-			return nullptr; // "none" is a valid choice, not a problem
+			// "none" is a valid choice, not a problem
+			return nullptr;
 		}
 		const AssetMetadata* metadata = FindDataAsset(handle, AssetType::Definition, "Data::Get");
 		if (metadata == nullptr)
 		{
 			return nullptr;
 		}
-		const Ref<DefinitionAsset> definition = AssetManager::GetAsset<DefinitionAsset>(handle); // logs a failed load itself
+		// Logs a failed load itself
+		const Ref<DefinitionAsset> definition = AssetManager::GetAsset<DefinitionAsset>(handle);
 		if (definition == nullptr)
 		{
 			return nullptr;

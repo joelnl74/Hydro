@@ -43,8 +43,11 @@ namespace Hydro
 		};
 
 		std::vector<CanvasItem> m_Canvases;
-		std::vector<Entity> m_Subtree;    // the canvas being drawn and its descendants, reused
-		std::vector<ButtonFrame> m_Buttons; // reused
-		TextLayoutResult m_TextLayout;    // SubmitText's, reused
+		// The canvas being drawn and its descendants, reused
+		std::vector<Entity> m_Subtree;
+		// reused
+		std::vector<ButtonFrame> m_Buttons;
+		// SubmitText's, reused
+		TextLayoutResult m_TextLayout;
 	};
 }

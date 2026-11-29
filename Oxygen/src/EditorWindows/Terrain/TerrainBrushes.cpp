@@ -69,7 +69,8 @@ namespace Hydro
 		const uint32_t layer = std::min(brush.Layer, layerCount - 1);
 		if (lower && layerCount < 2)
 		{
-			return; // the only layer can't give way to another
+			// The only layer can't give way to another
+			return;
 		}
 
 		// The texels whose centres ((k + 0.5) / SplatResolution metres) are inside the circle.
@@ -306,7 +307,8 @@ namespace Hydro
 		const uint32_t layer = std::min(brush.Layer, layerCount - 1);
 		const float resolution = (float)settings.SplatResolution;
 		const float half = 0.5f * brush.PathWidth;
-		const float soft = 0.35f; // the painted edge's width; the edge noise makes it ragged
+		// The painted edge's width; the edge noise makes it ragged
+		const float soft = 0.35f;
 		const float reach = half + brush.PathWander + soft;
 		glm::vec2 low = curve.front();
 		glm::vec2 high = curve.front();

@@ -13,8 +13,10 @@ namespace Hydro
 	struct PlayModeSettings
 	{
 		bool Tint = true;
-		ImVec4 TintColor = { 1.00f, 0.55f, 0.24f, 1.0f }; // ember
-		float TintStrength = 0.12f;                       // 0 = none, 1 = the tint colour itself
+		// ember
+		ImVec4 TintColor = { 1.00f, 0.55f, 0.24f, 1.0f };
+		// 0 = none, 1 = the tint colour itself
+		float TintStrength = 0.12f;
 		// Full screen also makes the editor's window cover the whole monitor, and leaves it when Play stops.
 		bool FullscreenCoversMonitor = true;
 		bool LeaveFullscreenOnStop = true;
@@ -23,8 +25,10 @@ namespace Hydro
 	// Used while Ctrl is held.
 	struct GizmoSettings
 	{
-		float TranslateSnap = 0.5f; // world units
-		float RotateSnap = 15.0f;   // degrees
+		// World units
+		float TranslateSnap = 0.5f;
+		// degrees
+		float RotateSnap = 15.0f;
 		float ScaleSnap = 0.1f;
 	};
 
@@ -32,7 +36,8 @@ namespace Hydro
 	{
 		bool AutoScroll = true;
 		bool ShowTimestamps = true;
-		bool ShowSource = true; // "Hydro" / "APP"
+		// "Hydro" / "APP"
+		bool ShowSource = true;
 	};
 
 	struct EditorStartupSettings
@@ -71,7 +76,8 @@ namespace Hydro
 		bool CameraStartsIn2D = true;
 		GizmoSettings Gizmo;
 		// The Game view always shows it.
-		bool EditorViewPostProcessing = false; // depth of field, bloom and the vignette
+		// Depth of field, bloom and the vignette
+		bool EditorViewPostProcessing = false;
 		bool EditorViewFog = false;
 
 		ConsoleSettings Console;
@@ -83,7 +89,8 @@ namespace Hydro
 
 	struct EditorProjectState
 	{
-		std::filesystem::path LastScene; // relative to the project folder
+		// Relative to the project folder
+		std::filesystem::path LastScene;
 	};
 
 	// Missing keys keep their defaults.

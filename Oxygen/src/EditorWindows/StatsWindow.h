@@ -22,9 +22,11 @@ namespace Hydro
 		void DrawSceneTab(const Ref<Scene>& scene);
 
 	private:
-		static constexpr int HistorySize = 240; // ~4 seconds at 60 fps
+		// ~4 seconds at 60 fps
+		static constexpr int HistorySize = 240;
 
-		std::array<float, HistorySize> m_FrameTimes{}; // ms, ring buffer
+		// Ms, ring buffer
+		std::array<float, HistorySize> m_FrameTimes{};
 		int m_HistoryOffset = 0;
 		int m_HistoryCount = 0;
 

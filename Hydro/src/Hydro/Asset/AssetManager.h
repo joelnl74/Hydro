@@ -11,7 +11,8 @@ namespace Hydro
 {
 	struct AssetScanInfo
 	{
-		size_t AssetCount = 0;       // files registered, missing ones not included
+		// Files registered, missing ones not included
+		size_t AssetCount = 0;
 		size_t NewHandles = 0;
 		size_t DuplicateHandles = 0;
 		size_t MissingAssets = 0;
@@ -22,7 +23,8 @@ namespace Hydro
 	{
 		NotLoaded,
 		Loaded,
-		Failed,    // logged once; retried when the file changes
+		// Logged once; retried when the file changes
+		Failed,
 		Missing
 	};
 

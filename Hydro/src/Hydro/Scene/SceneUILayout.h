@@ -40,8 +40,10 @@ namespace Hydro
 			glm::vec2 Min{ 0.0f, 0.0f };
 			glm::vec2 Max{ 0.0f, 0.0f };
 			bool Visible = false;
-			bool InCanvas = false; // below a canvas (even an ignored, nested one)
-			UUID Canvas = 0;       // the canvas its UI children are drawn on (0 = none)
+			// Below a canvas (even an ignored, nested one)
+			bool InCanvas = false;
+			// The canvas its UI children are drawn on (0 = none)
+			UUID Canvas = 0;
 		};
 		struct DrivenRect
 		{
@@ -61,7 +63,8 @@ namespace Hydro
 		std::vector<size_t> m_ItemIndices;
 		std::unordered_map<uint64_t, UICanvasMetrics> m_CanvasMetrics;
 		glm::mat4 m_WorldToView{ 1.0f };
-		int m_WorldToViewState = 0; // 0 not worked out this pass, 1 ready, -1 no camera
+		// 0 not worked out this pass, 1 ready, -1 no camera
+		int m_WorldToViewState = 0;
 		// Already warned about, so the log isn't flooded.
 		std::unordered_set<entt::entity> m_NestedCanvasWarned;
 	};

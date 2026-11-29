@@ -10,12 +10,18 @@ namespace Hydro
 	// Editing afterwards keeps the theme name; "Reset to theme" goes back to it.
 	enum class EditorTheme : uint8_t
 	{
-		Hydro = 0, // the editor's own theme (default): deep ocean blues, one accent colour
-		Dark,      // ImGui's dark preset
-		Light,     // ImGui's light preset
-		Classic,   // ImGui's classic preset
-		Abyss,     // Hydro, darker: near-black blues for dim rooms
-		Glacier    // Hydro, light: ice-white panels
+		// The editor's own theme (default): deep ocean blues, one accent colour
+		Hydro = 0,
+		// ImGui's dark preset
+		Dark,
+		// ImGui's light preset
+		Light,
+		// ImGui's classic preset
+		Classic,
+		// Hydro, darker: near-black blues for dim rooms
+		Abyss,
+		// Hydro, light: ice-white panels
+		Glacier
 	};
 
 	struct EditorAccentPreset
@@ -69,7 +75,8 @@ namespace Hydro
 		// ImGui's presets aren't built from the accent colour.
 		static bool UsesAccent(EditorTheme theme);
 
-		static ImVec4 GetDefaultAccent() { return ImVec4(0.13f, 0.76f, 0.85f, 1.0f); } // Aqua
+		// Aqua
+		static ImVec4 GetDefaultAccent() { return ImVec4(0.13f, 0.76f, 0.85f, 1.0f); }
 		static const std::array<EditorAccentPreset, 6>& GetAccentPresets();
 
 		// The accent, or the checkmark colour for ImGui's presets.

@@ -17,8 +17,10 @@ namespace Hydro
 		bool Exists = false;
 		std::string Components;
 		UUID Parent = UUID(0);
-		uint32_t SiblingIndex = 0; // among the parent's children, or among the roots
-		uint32_t Depth = 0;        // only orders the restore (parents first)
+		// Among the parent's children, or among the roots
+		uint32_t SiblingIndex = 0;
+		// Only orders the restore (parents first)
+		uint32_t Depth = 0;
 
 		static EntityState Capture(Scene& scene, UUID id);
 		static std::string SerializeComponents(Entity entity);
@@ -82,6 +84,7 @@ namespace Hydro
 		UUID m_SelectionBefore = UUID(0);
 		std::vector<EntityState> m_Before;
 		std::unordered_set<uint64_t> m_Ids;
-		std::unordered_set<uint64_t> m_Existing; // every entity when the scope began
+		// Every entity when the scope began
+		std::unordered_set<uint64_t> m_Existing;
 	};
 }

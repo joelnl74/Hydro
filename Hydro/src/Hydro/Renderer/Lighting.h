@@ -11,12 +11,15 @@ namespace Hydro
 	{
 		bool Override = false;
 		// Hemisphere ambient: surfaces facing up get the sky colour, facing down the ground colour.
-		glm::vec3 SkyAmbient{ 0.45f, 0.5f, 0.6f };   // linear RGB
+		// Linear RGB
+		glm::vec3 SkyAmbient{ 0.45f, 0.5f, 0.6f };
 		glm::vec3 GroundAmbient{ 0.22f, 0.2f, 0.18f };
 		bool Fog = false;
 		glm::vec3 FogColor{ 0.4f, 0.42f, 0.5f };
-		float FogStart = 25.0f; // metres from what the camera looks at (its point on the ground) where fog starts
-		float FogEnd = 70.0f;   // and where it is complete
+		// Metres from what the camera looks at (its point on the ground) where fog starts
+		float FogStart = 25.0f;
+		// And where it is complete
+		float FogEnd = 70.0f;
 
 		bool operator==(const SceneEnvironment& other) const
 		{
@@ -41,8 +44,10 @@ namespace Hydro
 		ForwardLightType Type = ForwardLightType::Point;
 		glm::vec3 Position{ 0.0f };
 		float Range = 5.0f;
-		glm::vec3 Color{ 1.0f }; // linear RGB, already times the intensity
-		glm::vec3 Direction{ 0.0f, 0.0f, -1.0f }; // spot: where it points
+		// Linear RGB, already times the intensity
+		glm::vec3 Color{ 1.0f };
+		// spot: where it points
+		glm::vec3 Direction{ 0.0f, 0.0f, -1.0f };
 		float CosInner = 1.0f;
 		float CosOuter = 1.0f;
 	};
@@ -51,8 +56,10 @@ namespace Hydro
 	{
 		glm::vec3 CameraPosition{ 0.0f };
 		bool HasSun = false;
-		glm::vec3 SunDirection{ 0.0f, 0.0f, -1.0f }; // where the light travels
-		glm::vec3 SunColor{ 0.0f };                   // times the intensity
+		// Where the light travels
+		glm::vec3 SunDirection{ 0.0f, 0.0f, -1.0f };
+		// Times the intensity
+		glm::vec3 SunColor{ 0.0f };
 		// The map covers ShadowDistance metres around FogOrigin.
 		bool SunShadows = false;
 		float ShadowStrength = 1.0f;

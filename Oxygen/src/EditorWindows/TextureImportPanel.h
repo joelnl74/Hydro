@@ -12,7 +12,8 @@ namespace Hydro
 	class TextureImportPanel
 	{
 	public:
-		std::function<void(const std::filesystem::path&)> OnReimported;     // the .hymeta was saved
+		// The .hymeta was saved
+		std::function<void(const std::filesystem::path&)> OnReimported;
 		std::function<void(const std::filesystem::path&)> OnOpenSpriteEditor;
 
 		void OnImguiRender(const std::filesystem::path& imagePath);
@@ -26,7 +27,8 @@ namespace Hydro
 		std::filesystem::path m_Path;
 		std::filesystem::file_time_type m_LoadedImportTime{};
 		Ref<Texture2D> m_Texture;
-		TextureImportConfig m_Config; // being edited
+		// Being edited
+		TextureImportConfig m_Config;
 		bool m_Dirty = false;
 	};
 }

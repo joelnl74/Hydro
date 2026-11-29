@@ -3,7 +3,6 @@
 #include <glm/glm.hpp>
 
 // Vectors are written as flow sequences: [x, y, z].
-
 namespace YAML
 {
 	template<>

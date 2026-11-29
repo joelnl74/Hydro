@@ -7,10 +7,14 @@ layout(set = 0, binding = 4) uniform sampler2DShadow sunShadowMap;
 
 // Must match GPULight in VulkanGPUData.h (std430, 64 bytes).
 struct Light {
-    vec4 positionRange;     // xyz world position, w radius
-    vec4 colorType;         // rgb colour times intensity, w 0 point / 1 spot
-    vec4 directionCosInner; // xyz where a spot points, w cos(inner angle)
-    vec4 params;            // x cos(outer angle)
+    // Xyz world position, w radius
+    vec4 positionRange;
+    // Rgb colour times intensity, w 0 point / 1 spot
+    vec4 colorType;
+    // Xyz where a spot points, w cos(inner angle)
+    vec4 directionCosInner;
+    // x cos(outer angle)
+    vec4 params;
 };
 layout(std430, set = 0, binding = 3) readonly buffer Lights {
     Light lights[];

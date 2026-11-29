@@ -26,12 +26,18 @@ namespace Hydro
 		Vec3,
 		Vec4,
 		String,
-		Asset,  // an AssetHandle (0 = none); DataField::AssetFilter says which kind of asset
-		Enum,   // an HY_ENUM enum class, saved by the enumerator's name
-		Struct, // an HY_DATA struct, saved as a nested map
-		List,   // a std::vector of any other kind (not of lists), saved as a sequence
-		RowRef, // a DataRowRef; DataField::DataTypeFilter names the table's row type
-		EntityRef // an EntityRef (scripts only), saved as the entity's UUID
+		// An AssetHandle (0 = none); DataField::AssetFilter says which kind of asset
+		Asset,
+		// An HY_ENUM enum class, saved by the enumerator's name
+		Enum,
+		// An HY_DATA struct, saved as a nested map
+		Struct,
+		// a std::vector of any other kind (not of lists), saved as a sequence
+		List,
+		// a DataRowRef; DataField::DataTypeFilter names the table's row type
+		RowRef,
+		// An EntityRef (scripts only), saved as the entity's UUID
+		EntityRef
 	};
 
 	const char* DataFieldKindToString(DataFieldKind kind);
@@ -63,7 +69,8 @@ namespace Hydro
 		void* (*At)(void* list, size_t index) = nullptr;
 		const void* (*AtConst)(const void* list, size_t index) = nullptr;
 		void (*Resize)(void* list, size_t size) = nullptr;
-		void (*Insert)(void* list, size_t index) = nullptr; // a default value before `index` (index == size appends)
+		// a default value before `index` (index == size appends)
+		void (*Insert)(void* list, size_t index) = nullptr;
 		void (*Erase)(void* list, size_t index) = nullptr;
 		void (*Swap)(void* list, size_t first, size_t second) = nullptr;
 		void (*Assign)(void* destination, const void* source) = nullptr;
@@ -81,11 +88,14 @@ namespace Hydro
 
 		// For a List they apply to its elements.
 		std::string Tooltip;
-		float Min = -FLT_MAX; // Int, Float and each vector component: validation warns outside it, the inspector clamps
+		// Int, Float and each vector component: validation warns outside it, the inspector clamps
+		float Min = -FLT_MAX;
 		float Max = FLT_MAX;
-		bool IsColor = false;                    // Vec3 / Vec4 edited as a colour
+		// Vec3 / Vec4 edited as a colour
+		bool IsColor = false;
 		AssetType AssetFilter = AssetType::None;
-		std::string DataTypeFilter;              // RowRef: the row type; Asset of a Definition / DataTable: its data type
+		// RowRef: the row type; Asset of a Definition / DataTable: its data type
+		std::string DataTypeFilter;
 		bool ReadOnly = false;
 		bool HideInInspector = false;
 

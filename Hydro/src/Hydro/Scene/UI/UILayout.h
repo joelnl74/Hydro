@@ -10,14 +10,18 @@ namespace Hydro
 {
 	struct UICanvasMetrics
 	{
-		float Scale = 1.0f;              // view pixels per canvas pixel
-		glm::vec2 Size{ 0.0f, 0.0f };    // the canvas in canvas pixels: the rect its direct children resolve against
-		glm::vec2 Offset{ 0.0f, 0.0f };  // view pixels from the view's bottom-left to the canvas's (negative: cropped)
+		// View pixels per canvas pixel
+		float Scale = 1.0f;
+		// The canvas in canvas pixels: the rect its direct children resolve against
+		glm::vec2 Size{ 0.0f, 0.0f };
+		// View pixels from the view's bottom-left to the canvas's (negative: cropped)
+		glm::vec2 Offset{ 0.0f, 0.0f };
 	};
 
 	struct UINineSliceCell
 	{
-		glm::vec2 DestinationMin{ 0.0f, 0.0f };   // canvas pixels, Y up
+		// Canvas pixels, Y up
+		glm::vec2 DestinationMin{ 0.0f, 0.0f };
 		glm::vec2 DestinationMax{ 0.0f, 0.0f };
 		// Texture pixels, Y down. A mirrored cell has Min and Max swapped.
 		glm::vec2 SourceMin{ 0.0f, 0.0f };

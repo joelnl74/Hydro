@@ -33,8 +33,10 @@ namespace Hydro
 			enum class Template : uint8_t { Empty = 0, Sprite, Light, UICanvas, UIPanel, UIImage, UIText, UIButton, UIList };
 
 			Type Kind = Type::None;
-			Entity Subject;   // the entity moved, duplicated or deleted
-			Entity Target;    // the row it was dropped on, or the parent to create under (empty: a root)
+			// The entity moved, duplicated or deleted
+			Entity Subject;
+			// The row it was dropped on, or the parent to create under (empty: a root)
+			Entity Target;
 			Template Create = Template::Empty;
 			std::filesystem::path Prefab;
 

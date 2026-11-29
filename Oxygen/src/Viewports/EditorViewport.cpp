@@ -247,7 +247,8 @@ namespace Hydro
 			const glm::vec4 clip = viewProjection * glm::vec4(label.Position, 1.0f);
 			if (clip.w <= 1e-4f)
 			{
-				continue; // behind the camera
+				// Behind the camera
+				continue;
 			}
 			const glm::vec3 ndc = glm::vec3(clip) / clip.w;
 			if (ndc.z < 0.0f || ndc.z > 1.0f)
@@ -417,7 +418,8 @@ namespace Hydro
 		}
 		if (std::abs(glm::determinant(glm::mat3(parentWorld))) < 1e-12f)
 		{
-			return; // a parent with a zero scale: there is no local transform to go back to
+			// a parent with a zero scale: there is no local transform to go back to
+			return;
 		}
 		matrix = glm::inverse(parentWorld) * matrix;
 

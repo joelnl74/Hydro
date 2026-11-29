@@ -11,14 +11,19 @@
 namespace Hydro
 {
 	// Corners hold whole-step levels, cells hold ramps and wall materials, a weight map holds the top layers.
-	static constexpr uint32_t MaxTerrainLayers = 4;      // top layers: one RGBA8 weight map
+	// Top layers: one RGBA8 weight map
+	static constexpr uint32_t MaxTerrainLayers = 4;
 	static constexpr uint32_t MaxTerrainWallLayers = 4;
-	static constexpr uint32_t TerrainChunkCells = 32;    // a chunk is 32 x 32 cells (16 m at 0.5 m cells)
+	// a chunk is 32 x 32 cells (16 m at 0.5 m cells)
+	static constexpr uint32_t TerrainChunkCells = 32;
 	static constexpr float TerrainArtPixelsPerMetre = 32.0f;
-	static constexpr uint8_t TerrainWallHidden = 7;      // a cell's wall material: collision only, not drawn
+	// a cell's wall material: collision only, not drawn
+	static constexpr uint8_t TerrainWallHidden = 7;
 	static constexpr uint32_t MaxTerrainDecorRules = 8;
-	static constexpr uint32_t MaxTerrainDecorSprites = 64; // per rule
-	static constexpr uint32_t TerrainDecorAnyLayer = 255;  // a wall decor rule for every wall layer
+	// Per rule
+	static constexpr uint32_t MaxTerrainDecorSprites = 64;
+	// a wall decor rule for every wall layer
+	static constexpr uint32_t TerrainDecorAnyLayer = 255;
 
 	// Runs of cells with the same direction are one ramp.
 	enum class TerrainRamp : uint8_t
@@ -32,14 +37,18 @@ namespace Hydro
 
 	struct TerrainLayer
 	{
-		AssetHandle Material = 0;    // a MaterialAsset (.hymat): albedo, tint, tiling, filter; 0 = white
-		float EdgeRoughness = 0.9f;  // edge noise in weight units (0 = clean border, 1 = very ragged)
+		// a MaterialAsset (.hymat): albedo, tint, tiling, filter; 0 = white
+		AssetHandle Material = 0;
+		// Edge noise in weight units (0 = clean border, 1 = very ragged)
+		float EdgeRoughness = 0.9f;
 		// Width, in weight units, of the band mixed with the runner-up layer; 0 = hard pixel borders.
 		float Blend = 0.5f;
 		// How much the texture's brightness raises its score at the border; 0 = off.
 		float HeightBlend = 1.0f;
-		AssetHandle Fringe = 0;      // cut-out strip hanging over the walls below this layer (a .hymat); 0 = none
-		float FringeLength = 7.0f;   // art pixels
+		// Cut-out strip hanging over the walls below this layer (a .hymat); 0 = none
+		AssetHandle Fringe = 0;
+		// Art pixels
+		float FringeLength = 7.0f;
 
 		bool operator==(const TerrainLayer& other) const
 		{
@@ -55,7 +64,8 @@ namespace Hydro
 		AssetHandle Material = 0;
 		// 0..1. An edge takes the calmer of its two cells' values.
 		float Variation = 1.0f;
-		bool CapStones = false; // a coping row along the wall tops (stone walls)
+		// a coping row along the wall tops (stone walls)
+		bool CapStones = false;
 		// Foot step-out per metre of height (0 = upright). An edge takes the smaller of its two cells' values, so walls meet.
 		float Slope = 0.0f;
 
@@ -68,28 +78,39 @@ namespace Hydro
 
 	enum class TerrainDecorPlace : uint8_t
 	{
-		Layer = 0,   // scattered where the top layer wins
-		LayerBorder, // where the top layer meets another one
-		WallTop,     // along the top of walls (behind the lip), per metre of wall
-		WallFoot     // along the foot of walls, on the lower ground, per metre of wall
+		// Scattered where the top layer wins
+		Layer = 0,
+		// Where the top layer meets another one
+		LayerBorder,
+		// Along the top of walls (behind the lip), per metre of wall
+		WallTop,
+		// Along the foot of walls, on the lower ground, per metre of wall
+		WallFoot
 	};
 
 	enum class TerrainDecorShape : uint8_t
 	{
-		Upright = 0, // a sprite standing up, facing south (the field cameras look north): tufts, flowers, ferns
-		Flat,        // a sprite lying on the ground, turned at random: petals, leaf litter
-		Stone        // a small box textured with the sprite's image: pebbles
+		// a sprite standing up, facing south (the field cameras look north): tufts, flowers, ferns
+		Upright = 0,
+		// a sprite lying on the ground, turned at random: petals, leaf litter
+		Flat,
+		// a small box textured with the sprite's image: pebbles
+		Stone
 	};
 
 	// No entities: generated the same on every load, and follows edits.
 	struct TerrainDecorRule
 	{
 		TerrainDecorPlace Place = TerrainDecorPlace::Layer;
-		uint32_t Layer = 0; // top layer (Layer, LayerBorder) or wall layer (WallTop, WallFoot; TerrainDecorAnyLayer = all)
+		// Top layer (Layer, LayerBorder) or wall layer (WallTop, WallFoot; TerrainDecorAnyLayer = all)
+		uint32_t Layer = 0;
 		TerrainDecorShape Shape = TerrainDecorShape::Upright;
-		std::vector<AssetHandle> Sprites; // textures (cut out at alpha 0.5); each instance picks one
-		float Density = 1.0f;             // per square metre (Layer, LayerBorder) or per metre of wall
-		glm::vec2 Scale{ 0.85f, 1.1f };   // of the sprite's own size (32 pixels per metre), min..max
+		// Textures (cut out at alpha 0.5); each instance picks one
+		std::vector<AssetHandle> Sprites;
+		// Per square metre (Layer, LayerBorder) or per metre of wall
+		float Density = 1.0f;
+		// Of the sprite's own size (32 pixels per metre), min..max
+		glm::vec2 Scale{ 0.85f, 1.1f };
 
 		bool operator==(const TerrainDecorRule& other) const
 		{
@@ -105,27 +126,36 @@ namespace Hydro
 	{
 		float CellSize = 0.5f;
 		float StepHeight = 0.25f;
-		int32_t BaseLevel = 0;       // the level at z = 0 (levels go below it for channels and ponds)
-		uint32_t Seed = 1234;        // outline jitter, edge noise and decor; the same seed rebuilds the same terrain
-		uint32_t SplatResolution = 8; // weight map texels per metre
+		// The level at z = 0 (levels go below it for channels and ponds)
+		int32_t BaseLevel = 0;
+		// Outline jitter, edge noise and decor; the same seed rebuilds the same terrain
+		uint32_t Seed = 1234;
+		// Weight map texels per metre
+		uint32_t SplatResolution = 8;
 
 		// A share of a cell, from a smooth field plus a little per-edge noise.
 		float Jitter = 0.38f;
-		float JitterSmooth = 0.75f; // share of the jitter from the smooth field
-		float JitterScale = 2.0f;   // metres between the smooth field's lattice points
+		// Share of the jitter from the smooth field
+		float JitterSmooth = 0.75f;
+		// Metres between the smooth field's lattice points
+		float JitterScale = 2.0f;
 
 		// Clusters of this many art pixels, plus a share of per-pixel noise.
 		float EdgeClusterSize = 2.5f;
 		float EdgePixelNoise = 0.35f;
 
-		std::vector<TerrainLayer> Layers;         // 1..MaxTerrainLayers
-		std::vector<TerrainWallLayer> WallLayers; // 0..MaxTerrainWallLayers
+		// 1..MaxTerrainLayers
+		std::vector<TerrainLayer> Layers;
+		// 0..MaxTerrainWallLayers
+		std::vector<TerrainWallLayer> WallLayers;
 
 		// Art pixels.
 		float LipWidth = 3.0f;
 		float LipFaceHeight = 2.0f;
-		float WallLean = 1.0f;  // art pixels per metre of wall height
-		float WallNoise = 1.5f; // art pixels, outwards only
+		// Art pixels per metre of wall height
+		float WallLean = 1.0f;
+		// Art pixels, outwards only
+		float WallNoise = 1.5f;
 		// Walls are lit with their normal turned this far (0..1) towards straight up. Drawing only.
 		float WallLight = 0.35f;
 
@@ -136,10 +166,12 @@ namespace Hydro
 		glm::vec2 CapHeight{ 0.06f, 0.08f };
 		float CapSizeJitter = 0.04f;
 		float CapPositionJitter = 0.015f;
-		float CapYawJitter = 3.0f; // degrees
+		// degrees
+		float CapYawJitter = 3.0f;
 		float CapMissing = 0.08f;
 
-		std::vector<TerrainDecorRule> Decor; // 0..MaxTerrainDecorRules
+		// 0..MaxTerrainDecorRules
+		std::vector<TerrainDecorRule> Decor;
 
 		bool operator==(const TerrainSettings& other) const;
 		bool operator!=(const TerrainSettings& other) const { return (*this == other) == false; }
@@ -262,7 +294,9 @@ namespace Hydro
 		TerrainRect m_ChangedWeights;
 		bool m_Modified = false;
 
-		mutable TerrainCollisionMesh m_Collision; // derived data, cached
-		mutable uint64_t m_CollisionBuilt = 0;    // the collision revision it was built from
+		// Derived data, cached
+		mutable TerrainCollisionMesh m_Collision;
+		// The collision revision it was built from
+		mutable uint64_t m_CollisionBuilt = 0;
 	};
 }

@@ -19,24 +19,35 @@ namespace Hydro
 	// In the font's pixels.
 	struct FontGlyph
 	{
-		glm::vec2 SourcePosition{ 0.0f, 0.0f }; // top-left in its page, Y down
-		glm::vec2 SourceSize{ 0.0f, 0.0f };     // 0 for a glyph without ink (space)
-		glm::vec2 Offset{ 0.0f, 0.0f };         // from the pen (at the line's top) to the glyph's top-left, Y down
-		float Advance = 0.0f;                   // how far the pen moves after it
+		// Top-left in its page, Y down
+		glm::vec2 SourcePosition{ 0.0f, 0.0f };
+		// 0 for a glyph without ink (space)
+		glm::vec2 SourceSize{ 0.0f, 0.0f };
+		// From the pen (at the line's top) to the glyph's top-left, Y down
+		glm::vec2 Offset{ 0.0f, 0.0f };
+		// How far the pen moves after it
+		float Advance = 0.0f;
 		uint32_t Page = 0;
 	};
 
 	struct FontData
 	{
 		std::string Face;
-		float Size = 0.0f;       // the size it was made at, in pixels
-		bool Smooth = false;     // anti-aliased glyphs (info smooth=1): a smooth font, filtered Linear; else a pixel font
-		float LineHeight = 0.0f; // from one line's top to the next's
-		float Base = 0.0f;       // from a line's top to its baseline
+		// The size it was made at, in pixels
+		float Size = 0.0f;
+		// Anti-aliased glyphs (info smooth=1): a smooth font, filtered Linear; else a pixel font
+		bool Smooth = false;
+		// From one line's top to the next's
+		float LineHeight = 0.0f;
+		// From a line's top to its baseline
+		float Base = 0.0f;
 		glm::vec2 PageSize{ 1.0f, 1.0f };
-		std::vector<std::string> PageFiles; // relative to the .fnt file
-		std::unordered_map<uint32_t, FontGlyph> Glyphs;   // by Unicode code point
-		std::unordered_map<uint64_t, float> Kerning;      // (first << 32) | second -> extra advance
+		// Relative to the .fnt file
+		std::vector<std::string> PageFiles;
+		// By Unicode code point
+		std::unordered_map<uint32_t, FontGlyph> Glyphs;
+		// (first << 32) | second -> extra advance
+		std::unordered_map<uint64_t, float> Kerning;
 
 		const FontGlyph* FindGlyph(uint32_t codepoint) const
 		{

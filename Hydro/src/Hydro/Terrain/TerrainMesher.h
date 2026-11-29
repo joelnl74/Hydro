@@ -10,17 +10,24 @@
 
 namespace Hydro
 {
-	struct TerrainMeshBuilder;      // TerrainMeshBuilder.h
-	struct TerrainCollisionBuilder; // TerrainMeshBuilder.h
+	// TerrainMeshBuilder.h
+	struct TerrainMeshBuilder;
+	// TerrainMeshBuilder.h
+	struct TerrainCollisionBuilder;
 
 	// By SubMesh::MaterialSlot. Walls, lip faces and fringes have one slot per layer.
 	enum class TerrainPartKind : uint32_t
 	{
-		Wall = 0,  // a wall layer's material
-		LipFace,   // a wall layer's material, 20 % darker
-		Fringe,    // a top layer's Fringe material (cut out)
-		CapStones, // TerrainSettings::CapStoneMaterial
-		Decor      // a decor rule's material (TerrainDecor)
+		// a wall layer's material
+		Wall = 0,
+		// a wall layer's material, 20 % darker
+		LipFace,
+		// a top layer's Fringe material (cut out)
+		Fringe,
+		// TerrainSettings::CapStoneMaterial
+		CapStones,
+		// a decor rule's material (TerrainDecor)
+		Decor
 	};
 
 	// In the terrain's own space (Z up, metres, corner (0, 0) at the origin).

@@ -259,7 +259,8 @@ namespace Hydro
 		const std::string& path, DataReadContext& context)
 	{
 		std::set<std::string> seen;
-		std::set<const DataField*> read; // a field read under one key isn't read again under a former name
+		// a field read under one key isn't read again under a former name
+		std::set<const DataField*> read;
 		for (const auto& entry : node)
 		{
 			if (entry.first.IsScalar() == false)
@@ -304,7 +305,8 @@ namespace Hydro
 
 			if (entry.second.IsNull())
 			{
-				continue; // "Speaker:" with nothing after it: the default
+				// "Speaker:" with nothing after it: the default
+				continue;
 			}
 
 			// What can't be used is kept under the field's current name, where saving writes the field.

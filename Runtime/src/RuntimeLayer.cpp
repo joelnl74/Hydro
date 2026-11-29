@@ -65,7 +65,8 @@ namespace Hydro
 		Ref<Project> project = Project::Load(m_ProjectPath);
 		if (project == nullptr)
 		{
-			return false; // Already logged.
+			// Already logged.
+			return false;
 		}
 
 		Renderer::SetSettings(project->GetConfig().Renderer);

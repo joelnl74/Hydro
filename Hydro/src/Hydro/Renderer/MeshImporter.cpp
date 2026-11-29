@@ -179,7 +179,8 @@ namespace Hydro
 				}
 				if (pbr.base_color_texture.texture != nullptr && pbr.base_color_texture.texture->sampler != nullptr)
 				{
-					material.LinearFilter = pbr.base_color_texture.texture->sampler->mag_filter == 9729; // GL_LINEAR
+					// GL_LINEAR
+					material.LinearFilter = pbr.base_color_texture.texture->sampler->mag_filter == 9729;
 				}
 			}
 			else if (source.has_pbr_specular_glossiness)

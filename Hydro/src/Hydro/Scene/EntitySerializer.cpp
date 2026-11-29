@@ -12,7 +12,8 @@ namespace Hydro
 {
 	void EntitySerializer::Serialize(YAML::Emitter& out, Entity entity, bool includeParent)
 	{
-		out << YAML::BeginMap; // Entity
+		// Entity
+		out << YAML::BeginMap;
 		out << YAML::Key << "Entity" << YAML::Value << (uint64_t)entity.GetUUID();
 
 		if (entity.HasComponent<TagComponent>())
@@ -72,7 +73,8 @@ namespace Hydro
 			out << YAML::EndMap;
 		}
 
-		out << YAML::EndMap; // Entity
+		// Entity
+		out << YAML::EndMap;
 	}
 
 	Entity EntitySerializer::Deserialize(const YAML::Node& entityNode, Scene& scene, bool keepUUID)
@@ -83,7 +85,8 @@ namespace Hydro
 			name = tagNode["Tag"].as<std::string>("");
 		}
 
-		UUID uuid; // fresh random id by default
+		// Fresh random id by default
+		UUID uuid;
 		if (keepUUID && entityNode["Entity"])
 		{
 			uuid = UUID(entityNode["Entity"].as<uint64_t>());

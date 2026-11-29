@@ -25,7 +25,8 @@ namespace Hydro
 		vkEnumeratePhysicalDevices(instance, &deviceCount, devices.data());
 
 		int bestScore = 0;
-		std::string rejections; // every GPU that can't be used and why, for the error message
+		// Every GPU that can't be used and why, for the error message
+		std::string rejections;
 
 		for (VkPhysicalDevice device : devices)
 		{

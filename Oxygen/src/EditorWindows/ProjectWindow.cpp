@@ -16,7 +16,8 @@
 
 namespace Hydro
 {
-	constexpr double RescanInterval = 1.0; // seconds; picks up files saved from other windows / Explorer
+	// Seconds; picks up files saved from other windows / Explorer
+	constexpr double RescanInterval = 1.0;
 
 
 	static std::string ToLower(std::string text)

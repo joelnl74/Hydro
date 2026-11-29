@@ -37,8 +37,10 @@ namespace Hydro
 	{
 		uint64_t Sequence = 0;
 		LogLevel Level = LogLevel::Info;
-		std::string Source;      // logger name: "Hydro" (engine) or "APP" (client)
-		std::string Time;        // local time, HH:MM:SS
+		// Logger name: "Hydro" (engine) or "APP" (client)
+		std::string Source;
+		// Local time, HH:MM:SS
+		std::string Time;
 		std::string Text;
 	};
 

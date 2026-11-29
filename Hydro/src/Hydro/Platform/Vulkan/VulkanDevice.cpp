@@ -56,7 +56,6 @@ namespace Hydro
 		m_IndependentBlendEnabled = supported.independentBlend == VK_TRUE;
 		enabledFeatures.features.independentBlend = m_IndependentBlendEnabled ? VK_TRUE : VK_FALSE;
 		// Descriptor indexing is reported in RendererCapabilities but not enabled: nothing uses it yet.
-
 		const std::vector<const char*>& deviceExtensions = VulkanPhysicalDevice::GetRequiredExtensions();
 
 		VkDeviceCreateInfo deviceCreateInfo{};

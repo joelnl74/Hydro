@@ -75,8 +75,10 @@ namespace Hydro
 		TextureProperties m_Properties;
 		std::filesystem::path m_Path;
 		TextureImportConfig m_ImportConfig;
-		std::vector<SpriteRegion> m_Sprites; // never empty
-		Scope<Texture2DData> m_Data; // the backend image (Platform/Vulkan/VulkanTexture2DData.h)
+		// Never empty
+		std::vector<SpriteRegion> m_Sprites;
+		// The backend image (Platform/Vulkan/VulkanTexture2DData.h)
+		Scope<Texture2DData> m_Data;
 
 		// One whole-image sprite when the config has none.
 		void SetImportConfig(const TextureImportConfig& config);

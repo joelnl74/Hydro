@@ -70,9 +70,11 @@ namespace Hydro
 			const std::string key = text.substr(keyStart, position - keyStart);
 			if (position >= length || text[position] != '=')
 			{
-				continue; // a key without a value: ignored
+				// a key without a value: ignored
+				continue;
 			}
-			position++; // '='
+			// '='
+			position++;
 
 			std::string value;
 			if (position < length && text[position] == '"')
@@ -85,7 +87,8 @@ namespace Hydro
 				value = text.substr(valueStart, position - valueStart);
 				if (position < length)
 				{
-					position++; // closing quote
+					// Closing quote
+					position++;
 				}
 			}
 			else
@@ -117,7 +120,8 @@ namespace Hydro
 			if (line.Tag == "info")
 			{
 				data.Face = line.GetString("face");
-				data.Size = (float)std::abs(line.GetInt("size")); // negative: matched the character height
+				// negative: matched the character height
+				data.Size = (float)std::abs(line.GetInt("size"));
 				data.Smooth = line.GetInt("smooth") != 0;
 			}
 			else if (line.Tag == "common")

@@ -100,9 +100,11 @@ namespace Hydro
 		{
 			WriteVec4(out, ImGui::GetStyleColorName(i), style.Colors[i]);
 		}
-		out << YAML::EndMap; // Colors
+		// Colors
+		out << YAML::EndMap;
 
-		out << YAML::EndMap; // Style
+		// Style
+		out << YAML::EndMap;
 	}
 
 	static EditorStyle ReadStyle(const YAML::Node& styleNode, int version)
@@ -229,10 +231,12 @@ namespace Hydro
 		{
 			out << YAML::Key << name << YAML::Value << open;
 		}
-		out << YAML::EndMap; // OpenWindows
+		// OpenWindows
+		out << YAML::EndMap;
 		out << YAML::EndMap;
 
-		out << YAML::EndMap; // EditorSettings
+		// EditorSettings
+		out << YAML::EndMap;
 		out << YAML::EndMap;
 		return out.c_str();
 	}

@@ -59,7 +59,8 @@ namespace Hydro
 		static VkExtent2D ChooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities, uint32_t width, uint32_t height);
 
 	private:
-		VulkanDevice* m_Device = nullptr; // not owned
+		// Not owned
+		VulkanDevice* m_Device = nullptr;
 		VkSurfaceKHR m_Surface = VK_NULL_HANDLE;
 
 		VkSwapchainKHR m_SwapChain = VK_NULL_HANDLE;

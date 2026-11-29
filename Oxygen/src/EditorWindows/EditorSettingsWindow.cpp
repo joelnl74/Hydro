@@ -301,7 +301,8 @@ namespace Hydro
 
 					if (theme == EditorTheme::Glacier)
 					{
-						ImGui::Separator(); // the Hydro themes above, ImGui's presets below
+						// The Hydro themes above, ImGui's presets below
+						ImGui::Separator();
 					}
 				}
 				ImGui::EndCombo();

@@ -47,7 +47,8 @@ namespace Hydro
 			const int32_t parent = m_Graph.GetLayout().GetParentIndex(i);
 			const Entry inherited = parent >= 0 ? m_Entries[(size_t)parent] : Entry{};
 			Entry& entry = m_Entries[i];
-			entry = inherited; // an entity without a rect passes its parent's on
+			// An entity without a rect passes its parent's on
+			entry = inherited;
 
 			if (m_Scene.m_Registry.has<UICanvasComponent>(handle))
 			{
@@ -215,7 +216,8 @@ namespace Hydro
 		const glm::vec4 clip = m_WorldToView * glm::vec4(glm::vec3(world[3]), 1.0f);
 		if (clip.w <= 1.0e-5f)
 		{
-			return false; // behind the camera
+			// Behind the camera
+			return false;
 		}
 		const glm::vec2 point = glm::vec2(clip) / clip.w;
 		metrics.Offset = glm::round(point - canvas.WorldPivot * metrics.Size * metrics.Scale);
@@ -342,7 +344,8 @@ namespace Hydro
 			const UIRectComponent& childRect = m_Scene.m_Registry.get<UIRectComponent>(handle);
 			if (childRect.Visible == false)
 			{
-				continue; // hidden: no room, the gap closes
+				// hidden: no room, the gap closes
+				continue;
 			}
 			UILayoutItem item;
 			glm::vec2 childMin;

@@ -42,7 +42,6 @@ namespace Hydro
 
 		glfwSetWindowUserPointer(m_Window, &m_Data);
 		// VSync is a swapchain setting (RendererSettings::VSync), not a window one: there is no GL context.
-
 		glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window)
 			{
 				WindowCloseEvent closeEvent;

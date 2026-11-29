@@ -11,9 +11,11 @@ namespace Hydro
 
 	struct AssetItem
 	{
-		std::filesystem::path Path; // absolute
+		// absolute
+		std::filesystem::path Path;
 		std::string DisplayName;
 		AssetItemType Type = AssetItemType::Folder;
-		AssetHandle Handle = 0;     // 0 for folders
+		// 0 for folders
+		AssetHandle Handle = 0;
 	};
 }

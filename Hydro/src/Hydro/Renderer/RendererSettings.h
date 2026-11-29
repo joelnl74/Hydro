@@ -9,8 +9,10 @@ namespace Hydro
 {
 	enum class LightFalloffStyle : uint8_t
 	{
-		Smooth = 0, // a continuous fade
-		Banded      // RendererSettings::LightBands visible steps: the retro, pixel-art look
+		// a continuous fade
+		Smooth = 0,
+		// RendererSettings::LightBands visible steps: the retro, pixel-art look
+		Banded
 	};
 
 	struct RendererSettings
@@ -60,18 +62,25 @@ namespace Hydro
 		bool Synchronization2 = false;
 
 		// Optional, enabled when the GPU has them.
-		bool Wireframe = false;          // fillModeNonSolid
-		bool WideLines = false;          // line widths other than 1
-		bool IndependentBlend = false;   // a blend state per colour attachment (the entity-ID attachment needs it)
+		// fillModeNonSolid
+		bool Wireframe = false;
+		// Line widths other than 1
+		bool WideLines = false;
+		// a blend state per colour attachment (the entity-ID attachment needs it)
+		bool IndependentBlend = false;
 		bool SamplerAnisotropy = false;
 
 		// Supported but not enabled yet (bindless textures, later).
 		bool DescriptorIndexing = false;
 
-		uint32_t MaxPushConstantsSize = 0;        // bytes; Vulkan guarantees 128
-		uint32_t MaxSampledImagesPerStage = 0;    // maxPerStageDescriptorSampledImages
+		// Bytes; Vulkan guarantees 128
+		uint32_t MaxPushConstantsSize = 0;
+		// maxPerStageDescriptorSampledImages
+		uint32_t MaxSampledImagesPerStage = 0;
 		float MaxSamplerAnisotropy = 1.0f;
-		bool DepthFormat32F = false;              // DEPTH32F usable as a depth attachment
-		bool DepthFormat24Stencil8 = false;       // DEPTH24STENCIL8 usable as a depth attachment
+		// DEPTH32F usable as a depth attachment
+		bool DepthFormat32F = false;
+		// DEPTH24STENCIL8 usable as a depth attachment
+		bool DepthFormat24Stencil8 = false;
 	};
 }

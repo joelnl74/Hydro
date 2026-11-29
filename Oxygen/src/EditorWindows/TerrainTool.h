@@ -21,13 +21,20 @@ namespace Hydro
 
 	enum class TerrainBrush : uint8_t
 	{
-		Paint = 0, // raise one layer's weight; Shift lowers it
-		Raise,     // corners under the brush up one level, once per stroke; Shift lowers
-		Lower,     // corners down one level, once per stroke; Shift raises
-		Flatten,   // corners to the level under the first click
-		Wall,      // the wall layer (or Hidden) of the cells under the brush
-		Ramp,      // drag from the low side to the high side: the cells' ramp direction; Shift clears
-		Path       // click points, Enter paints a layer along the curve through them with wandering edges
+		// Raise one layer's weight; Shift lowers it
+		Paint = 0,
+		// Corners under the brush up one level, once per stroke; Shift lowers
+		Raise,
+		// Corners down one level, once per stroke; Shift raises
+		Lower,
+		// Corners to the level under the first click
+		Flatten,
+		// The wall layer (or Hidden) of the cells under the brush
+		Wall,
+		// Drag from the low side to the high side: the cells' ramp direction; Shift clears
+		Ramp,
+		// Click points, Enter paints a layer along the curve through them with wandering edges
+		Path
 	};
 
 	// Each stroke is one undo step. The brush finds the ground by raycasting the terrain's triangles.
@@ -73,12 +80,15 @@ namespace Hydro
 		bool m_SettingsEditing = false;
 		AssetHandle m_SettingsTerrain = 0;
 		TerrainSettings m_SettingsBefore;
-		glm::vec2 m_NewTerrainSize{ 32.0f, 32.0f }; // metres, for Create Terrain
+		// Metres, for Create Terrain
+		glm::vec2 m_NewTerrainSize{ 32.0f, 32.0f };
 
 		bool m_HasHit = false;
 		glm::vec3 m_HitWorld{ 0.0f };
-		glm::vec3 m_Origin{ 0.0f }; // the selected terrain entity's position
-		bool m_Shift = false;       // Shift held: the circle shows it
+		// The selected terrain entity's position
+		glm::vec3 m_Origin{ 0.0f };
+		// Shift held: the circle shows it
+		bool m_Shift = false;
 
 		std::vector<glm::vec3> m_PathPoints;
 		AssetHandle m_PathTerrain = 0;
@@ -87,8 +97,10 @@ namespace Hydro
 		AssetHandle m_StrokeTerrain = 0;
 		TerrainBrush m_StrokeBrush = TerrainBrush::Paint;
 		Scope<TerrainSnapshot> m_StrokeBefore;
-		std::vector<float> m_StrokeWeights;  // Paint: the weights as the stroke builds them (bytes would lose small dabs)
-		std::vector<uint8_t> m_StrokeTouched; // Raise / Lower: corners already moved this stroke
+		// Paint: the weights as the stroke builds them (bytes would lose small dabs)
+		std::vector<float> m_StrokeWeights;
+		// Raise / Lower: corners already moved this stroke
+		std::vector<uint8_t> m_StrokeTouched;
 		int8_t m_FlattenLevel = 0;
 		glm::vec2 m_StrokeStart{ 0.0f };
 	};

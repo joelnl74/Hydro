@@ -1,7 +1,6 @@
 #version 450
 
 // fragTexCoord: -1..1 across the quad. fragColor: colour * intensity. texIndex: bands (0 = smooth, 2+ = visible steps).
-
 #extension GL_GOOGLE_include_directive : require
 
 #include "light_falloff.glsl"

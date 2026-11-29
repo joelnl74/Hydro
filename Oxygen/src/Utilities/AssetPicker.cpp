@@ -19,9 +19,12 @@ namespace Hydro
 	struct PickerRow
 	{
 		AssetHandle Handle = 0;
-		std::string Name;   // file name
-		std::string Folder; // folder inside the asset folder ("" = the root)
-		std::string Lower;  // lower-case path, for the search
+		// File name
+		std::string Name;
+		// Folder inside the asset folder ("" = the root)
+		std::string Folder;
+		// Lower-case path, for the search
+		std::string Lower;
 	};
 
 	// Only one picker list is open at a time, so they share this.

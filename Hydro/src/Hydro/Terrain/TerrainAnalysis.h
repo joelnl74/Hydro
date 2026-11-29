@@ -19,7 +19,8 @@ namespace Hydro
 		struct BoundaryPoint
 		{
 			uint64_t Key = 0;
-			uint8_t Slot = 0; // in the cell's 8-slot cycle, counter-clockwise from the south-west corner (even = corners)
+			// In the cell's 8-slot cycle, counter-clockwise from the south-west corner (even = corners)
+			uint8_t Slot = 0;
 			int32_t Lo = 0;
 			int32_t Hi = 0;
 		};
@@ -32,8 +33,10 @@ namespace Hydro
 			BoundaryPoint B;
 			glm::uvec2 Cell{ 0 };
 			uint8_t Material = 0;
-			bool IsTop = false; // the highest wall at this outline: gets the lip, fringe and caps
-			float U = 0.0f;     // distance along the outline at A (metres)
+			// The highest wall at this outline: gets the lip, fringe and caps
+			bool IsTop = false;
+			// Distance along the outline at A (metres)
+			float U = 0.0f;
 		};
 
 		// Heights (in levels, fractional) of its corners SW, SE, NE, NW.
@@ -50,8 +53,10 @@ namespace Hydro
 		static constexpr int64_t TagSplatCluster = 4;
 		static constexpr int64_t TagSplatPixel = 5;
 
-		static constexpr uint32_t EdgeH = 0; // corner (i, j) to (i + 1, j)
-		static constexpr uint32_t EdgeV = 1; // corner (i, j) to (i, j + 1)
+		// Corner (i, j) to (i + 1, j)
+		static constexpr uint32_t EdgeH = 0;
+		// Corner (i, j) to (i, j + 1)
+		static constexpr uint32_t EdgeV = 1;
 
 		static constexpr uint64_t KeyCorner = 0;
 		static constexpr uint64_t KeyEdgeH = 1;
@@ -126,8 +131,10 @@ namespace Hydro
 		uint32_t m_CellsX = 0;
 		uint32_t m_CellsY = 0;
 		std::vector<RampCell> m_RampCells;
-		std::vector<WallSegment> m_Segments;  // every wall segment, cell by cell (row-major)
-		std::vector<uint32_t> m_FirstSegment; // per cell: its segments are [first[c], first[c + 1])
+		// Every wall segment, cell by cell (row-major)
+		std::vector<WallSegment> m_Segments;
+		// Per cell: its segments are [first[c], first[c + 1])
+		std::vector<uint32_t> m_FirstSegment;
 		std::vector<std::string> m_Problems;
 	};
 

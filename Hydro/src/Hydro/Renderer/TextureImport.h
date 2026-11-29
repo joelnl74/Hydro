@@ -18,9 +18,12 @@ namespace Hydro
 	// Only the editor uses it (to slice again).
 	enum class SpriteSlicingMode : uint8_t
 	{
-		Manual = 0, // rectangles placed by hand
-		Grid,       // cells of CellSize, see SpriteSlicingConfig
-		Auto        // a grid proposed by SpriteSlicer::DetectGrid, then sliced like Grid
+		// Rectangles placed by hand
+		Manual = 0,
+		// Cells of CellSize, see SpriteSlicingConfig
+		Grid,
+		// a grid proposed by SpriteSlicer::DetectGrid, then sliced like Grid
+		Auto
 	};
 
 	// In pixels with (0, 0) at the image's top-left corner.
@@ -37,10 +40,14 @@ namespace Hydro
 	{
 		SpriteSlicingMode Mode = SpriteSlicingMode::Grid;
 		glm::uvec2 CellSize{ 32, 32 };
-		glm::uvec2 Offset{ 0 };     // top-left of the first cell
-		glm::uvec2 Spacing{ 0 };    // gap between cells
-		uint32_t Columns = 0;       // 0 = as many as fit
-		uint32_t Rows = 0;          // 0 = as many as fit
+		// Top-left of the first cell
+		glm::uvec2 Offset{ 0 };
+		// Gap between cells
+		glm::uvec2 Spacing{ 0 };
+		// 0 = as many as fit
+		uint32_t Columns = 0;
+		// 0 = as many as fit
+		uint32_t Rows = 0;
 		// Sprite names are "<RowName>_<column>"; rows without a name use "<texture name>_<index>".
 		std::vector<std::string> RowNames;
 		glm::vec2 DefaultPivot{ 0.5f, 0.5f };
@@ -49,11 +56,14 @@ namespace Hydro
 	// Saved next to the image as "<file>.hymeta". TODO(assets): becomes the texture's entry in the asset registry.
 	struct TextureImportConfig
 	{
-		ImageFormat Format = ImageFormat::SRGB;   // SRGB for colour, RGBA for data
-		TextureProperties Properties;             // filter, wrap
+		// SRGB for colour, RGBA for data
+		ImageFormat Format = ImageFormat::SRGB;
+		// Filter, wrap
+		TextureProperties Properties;
 		// Pixels of exactly this colour become transparent (for sheets exported without alpha).
 		bool UseColorKey = false;
-		glm::uvec3 ColorKey{ 0 };                 // 0..255 per channel
+		// 0..255 per channel
+		glm::uvec3 ColorKey{ 0 };
 
 		SpriteMode Mode = SpriteMode::Single;
 		float PixelsPerUnit = 32.0f;

@@ -37,7 +37,9 @@ namespace Hydro
 		void DropScenes();
 
 		Ref<Scene> m_Active;
-		std::string m_FirstScene; // the scene the run started in (Restart's default)
-		std::vector<Ref<Scene>> m_Suspended; // bottom first
+		// The scene the run started in (Restart's default)
+		std::string m_FirstScene;
+		// Bottom first
+		std::vector<Ref<Scene>> m_Suspended;
 	};
 }

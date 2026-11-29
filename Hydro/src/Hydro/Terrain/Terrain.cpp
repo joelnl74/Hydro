@@ -41,7 +41,8 @@ namespace Hydro
 		m_Weights.assign((size_t)m_WeightsWidth * m_WeightsHeight * 4, 0);
 		for (size_t i = 0; i < m_Weights.size(); i += 4)
 		{
-			m_Weights[i] = 255; // all layer 0
+			// All layer 0
+			m_Weights[i] = 255;
 		}
 
 		const size_t chunks = (size_t)GetChunkCountX() * GetChunkCountY();

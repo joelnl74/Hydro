@@ -1,5 +1,4 @@
 // Only what Hydro/Data uses, over files the test registers.
-
 #include "hypch.h"
 
 #include "Hydro/Asset/AssetManager.h"
@@ -90,6 +89,7 @@ namespace Hydro
 			loaded->m_Handle = handle;
 			entry.Loaded = loaded;
 		}
-		return entry.Loaded; // a broken file keeps the last good object, like the real manager
+		// a broken file keeps the last good object, like the real manager
+		return entry.Loaded;
 	}
 }

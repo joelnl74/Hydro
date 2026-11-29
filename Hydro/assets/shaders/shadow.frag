@@ -1,7 +1,6 @@
 #version 450
 
 // fragTexCoord: -1..1 across the quad. fragColor.a: strength at the centre. Blended with BlendMode::Darken.
-
 layout(location = 0) in vec4 fragColor;
 layout(location = 1) in vec2 fragTexCoord;
 layout(location = 2) flat in float texIndex;

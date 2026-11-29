@@ -5,20 +5,22 @@
 #include "dof_common.glsl"
 
 // Gather blur at half size (Gustafsson 2018, single-pass bokeh): a sample counts where its own CoC reaches the pixel.
-
-layout(set = 0, binding = 0) uniform sampler2D halfColor; // step 2: colour, alpha the signed CoC (full-size pixels)
+// Step 2: colour, alpha the signed CoC (full-size pixels)
+layout(set = 0, binding = 0) uniform sampler2D halfColor;
 
 layout(location = 0) in vec2 fragUV;
 
 layout(location = 0) out vec4 outColor;
 
 const float GoldenAngle = 2.39996323;
-const int MaxSamples = 128; // the CPU picks texel.w so the spiral reaches texel.z within this many
+// The CPU picks texel.w so the spiral reaches texel.z within this many
+const int MaxSamples = 128;
 
 void main()
 {
 	vec4 center = texelFetch(halfColor, ivec2(gl_FragCoord.xy), 0);
-	float centerCoc = center.a * 0.5; // in this pass's (half-size) pixels
+	// In this pass's (half-size) pixels
+	float centerCoc = center.a * 0.5;
 	float centerSize = abs(centerCoc);
 
 	vec3 color = center.rgb;

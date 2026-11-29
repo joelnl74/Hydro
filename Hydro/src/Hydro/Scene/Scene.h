@@ -202,11 +202,16 @@ namespace Hydro
 		std::vector<DeferredCommand> m_Deferred;
 		std::unordered_set<entt::entity> m_PendingDestroy;
 
-		Scope<PhysicsWorld2D> m_Physics2D; // exists while the game runs this scene
-		Scope<PhysicsWorld3D> m_Physics3D; // exists while the game runs this scene
-		Scope<ParticleSimulation2D> m_Particles; // exists while the game runs this scene
-		Scope<UIInteraction> m_UI; // exists while the game runs this scene
-		std::vector<UIEvent> m_UIEvents; // this frame's, reused
+		// Exists while the game runs this scene
+		Scope<PhysicsWorld2D> m_Physics2D;
+		// Exists while the game runs this scene
+		Scope<PhysicsWorld3D> m_Physics3D;
+		// Exists while the game runs this scene
+		Scope<ParticleSimulation2D> m_Particles;
+		// Exists while the game runs this scene
+		Scope<UIInteraction> m_UI;
+		// This frame's, reused
+		std::vector<UIEvent> m_UIEvents;
 		UIPointer m_UIPointer;
 
 		std::string m_Name;

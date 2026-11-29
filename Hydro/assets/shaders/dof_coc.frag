@@ -5,7 +5,6 @@
 #include "dof_common.glsl"
 
 // Signed CoC per pixel from depth, measured along the view direction from the focus point.
-
 layout(set = 0, binding = 0) uniform sampler2D sceneDepth;
 
 layout(location = 0) in vec2 fragUV;

@@ -1,5 +1,4 @@
 // Built and run by scripts/test_data.sh with g++ on Linux.
-
 #include "hypch.h"
 
 #include "DataTestTypes.h"
@@ -211,7 +210,8 @@ namespace Hydro
 
 		const std::string text = RoundTripDefinition(data, "Tuning.hydef");
 		std::printf("%s", text.c_str());
-		CHECK(text.find("Speed: 0.1\n") != std::string::npos); // shortest float, not 0.100000001
+		// Shortest float, not 0.100000001
+		CHECK(text.find("Speed: 0.1\n") != std::string::npos);
 		CHECK(text.find("Offset: [0.5, -1.25]") != std::string::npos);
 		CHECK(text.find("Tint: [1, 0.7, 0.3]") != std::string::npos);
 		CHECK(text.find("- {Table: 5530912287741200231, Row: Potion}") != std::string::npos);
@@ -272,8 +272,10 @@ namespace Hydro
 		CHECK(HasMessage(report, DataMessageSeverity::Error, "2Bad", "", "not a valid row ID"));
 
 		const ItemDefinition* potion = data.Rows.at("Potion").As<ItemDefinition>();
-		CHECK(potion != nullptr && potion->RestoreHP == 1200);           // kept as written, not clamped
-		CHECK(potion != nullptr && potion->Kind == ItemKind::Consumable); // default while unreadable
+		// Kept as written, not clamped
+		CHECK(potion != nullptr && potion->RestoreHP == 1200);
+		// Default while unreadable
+		CHECK(potion != nullptr && potion->Kind == ItemKind::Consumable);
 		CHECK(potion != nullptr && potion->RestoreMP == 0);
 
 		std::string written;
@@ -283,7 +285,8 @@ namespace Hydro
 		CHECK(written.find("Kind: Weapon") != std::string::npos);
 		CHECK(written.find("RestoreMP: lots") != std::string::npos);
 		CHECK(written.find("RestoreHP: 1200") != std::string::npos);
-		CHECK(written.find("#") == std::string::npos); // comments are not kept (v1)
+		// Comments are not kept (v1)
+		CHECK(written.find("#") == std::string::npos);
 
 		// Reading what was written finds the same problems and writes the same bytes.
 		DataTableData again;
@@ -300,7 +303,8 @@ namespace Hydro
 		CHECK(HasMessage(check, DataMessageSeverity::Warning, "Potion", "Price", "unknown field"));
 		CHECK(HasMessage(check, DataMessageSeverity::Error, "Potion", "Kind", "unknown ItemKind 'Weapon'"));
 		CHECK(HasMessage(check, DataMessageSeverity::Error, "Potion", "RestoreMP", "expected a whole number"));
-		CHECK(check.GetErrorCount() == 2 && check.GetWarningCount() == 2); // the same as reading found for this row: nothing twice
+		// The same as reading found for this row: nothing twice
+		CHECK(check.GetErrorCount() == 2 && check.GetWarningCount() == 2);
 		CHECK(HasMessage(check, DataMessageSeverity::Warning, "Potion", "RestoreHP", "outside"));
 
 		// Setting the field in the editor forgets the kept value.
@@ -386,10 +390,12 @@ namespace Hydro
 		CHECK(HasMessage(report, DataMessageSeverity::Error, "Ether", "Name", "appears twice"));
 		CHECK(data.ReadOnly);
 		CHECK(data.Rows.size() == 2);
-		CHECK(data.Rows.at("Potion").As<ItemDefinition>()->Name == "First Potion"); // not replaced by the second
+		// Not replaced by the second
+		CHECK(data.Rows.at("Potion").As<ItemDefinition>()->Name == "First Potion");
 		CHECK(data.Rows.at("Ether").As<ItemDefinition>()->Name == "Ether");
 		std::string written;
-		CHECK(DataSerializer::WriteTable(data, written) == false); // read-only: never written back
+		// Read-only: never written back
+		CHECK(DataSerializer::WriteTable(data, written) == false);
 	}
 
 	static void TestFileLevel()
@@ -436,7 +442,8 @@ namespace Hydro
 			CHECK(report.IsEmpty());
 			std::string written;
 			CHECK(DataSerializer::WriteTable(data, written));
-			CHECK(written.find("Handle") == std::string::npos); // no handle yet: the asset manager gives it one
+			// No handle yet: the asset manager gives it one
+			CHECK(written.find("Handle") == std::string::npos);
 		}
 		{
 			DataTableData data;
@@ -452,12 +459,14 @@ namespace Hydro
 		DataTableData data;
 		DataReport report;
 		CHECK(DataSerializer::ReadTable("DataTable:\n  Version: 1\n  Type: ItemDefinition\n  Rows:\n    Potion:\n      Name: Potion\n      Price: 5\n", data, report));
-		DataRecord copy = data.Rows.at("Potion"); // the editor's Duplicate
+		// The editor's Duplicate
+		DataRecord copy = data.Rows.at("Potion");
 		copy.As<ItemDefinition>()->Name = "Hi-Potion";
 		copy.GetKept().Unknown["Price"] = 50;
 		CHECK(data.Rows.at("Potion").As<ItemDefinition>()->Name == "Potion");
 		CHECK(data.Rows.at("Potion").GetKept().Unknown["Price"].as<int>() == 5);
-		CHECK(copy.As<DialogueDefinition>() == nullptr); // wrong type: nullptr, not a cast
+		// Wrong type: nullptr, not a cast
+		CHECK(copy.As<DialogueDefinition>() == nullptr);
 
 		DataRecord moved = std::move(copy);
 		CHECK(moved.IsValid() && copy.IsValid() == false);
@@ -506,13 +515,20 @@ namespace Hydro
 
 		const DataView<DialogueDefinition> dialogue = Data::Get<DialogueDefinition>(inn);
 		CHECK(dialogue.IsValid() && dialogue->Speaker == "Innkeeper" && dialogue->Lines.size() == 1);
-		CHECK(Data::Get<DialogueDefinition>(AssetHandle(0)).IsValid() == false); // none: no warning
-		CHECK(Data::Get<ShopDefinition>(inn).IsValid() == false);                 // a dialogue, not a shop (warned once)
-		CHECK(Data::Get<ShopDefinition>(inn).IsValid() == false);                 // (not warned again)
-		CHECK(Data::Get<DialogueDefinition>(items).IsValid() == false);           // a table, not a definition
-		CHECK(Data::Get<DialogueDefinition>(AssetHandle(424242)).IsValid() == false); // not in the project
-		CHECK(Data::Get<DialogueDefinition>(gone).IsValid() == false);            // file missing
-		CHECK(Data::Get<DialogueDefinition>(broken).IsValid() == false);          // can't be read
+		// none: no warning
+		CHECK(Data::Get<DialogueDefinition>(AssetHandle(0)).IsValid() == false);
+		// a dialogue, not a shop (warned once)
+		CHECK(Data::Get<ShopDefinition>(inn).IsValid() == false);
+		// (not warned again)
+		CHECK(Data::Get<ShopDefinition>(inn).IsValid() == false);
+		// a table, not a definition
+		CHECK(Data::Get<DialogueDefinition>(items).IsValid() == false);
+		// Not in the project
+		CHECK(Data::Get<DialogueDefinition>(AssetHandle(424242)).IsValid() == false);
+		// File missing
+		CHECK(Data::Get<DialogueDefinition>(gone).IsValid() == false);
+		// Can't be read
+		CHECK(Data::Get<DialogueDefinition>(broken).IsValid() == false);
 		CHECK(Data::GetDataType(inn) != nullptr && Data::GetDataType(inn)->Name == "DialogueDefinition");
 		CHECK(Data::GetDataType(items) != nullptr && Data::GetDataType(items)->Name == "ItemDefinition");
 
@@ -526,25 +542,31 @@ namespace Hydro
 		}
 		CHECK(order == "Ether=Ether;Potion=Potion;");
 		CHECK(table.FindRow("Potion") != nullptr && table.FindRow("Potion")->RestoreHP == 25 && table.FindRow("Nope") == nullptr);
-		CHECK(Data::GetTable<DialogueDefinition>(items).IsValid() == false);    // rows of another type
-		CHECK(Data::GetTable<ItemDefinition>(inn).IsValid() == false);          // a definition, not a table
+		// Rows of another type
+		CHECK(Data::GetTable<DialogueDefinition>(items).IsValid() == false);
+		// a definition, not a table
+		CHECK(Data::GetTable<ItemDefinition>(inn).IsValid() == false);
 		const DataView<ItemDefinition> potion = Data::GetRow<ItemDefinition>(table.MakeRef("Potion"));
 		CHECK(potion.IsValid() && potion->RestoreHP == 25);
-		CHECK(Data::GetRow<ItemDefinition>(DataRowRef{ items, "MegaPotion" }).IsValid() == false); // no such row (warned once)
+		// No such row (warned once)
+		CHECK(Data::GetRow<ItemDefinition>(DataRowRef{ items, "MegaPotion" }).IsValid() == false);
 		CHECK(Data::GetRow<ItemDefinition>(DataRowRef{}).IsValid() == false);
 		CHECK(Data::GetRow<DialogueDefinition>(DataRowRef{ items, "Potion" }).IsValid() == false);
-		CHECK(DataTableView<ItemDefinition>().Rows().begin() == DataTableView<ItemDefinition>().Rows().end()); // an empty view iterates nothing
+		// An empty view iterates nothing
+		CHECK(DataTableView<ItemDefinition>().Rows().begin() == DataTableView<ItemDefinition>().Rows().end());
 
 		// Edited outside the editor: the next Data::Get sees it; a view taken before still reads the old data safely.
 		const int loadsBefore = TestGetLoadCount(inn);
-		CHECK(Data::Get<DialogueDefinition>(inn)->Speaker == "Innkeeper" && TestGetLoadCount(inn) == loadsBefore); // cached
+		// cached
+		CHECK(Data::Get<DialogueDefinition>(inn)->Speaker == "Innkeeper" && TestGetLoadCount(inn) == loadsBefore);
 		WriteFile(folder / "Innkeeper.hydef",
 			"Handle: 1002\nDefinition:\n  Version: 1\n  Type: DialogueDefinition\n  Values:\n    Speaker: Innkeeper Mara\n    Lines:\n      - Text: Welcome back!\n      - Text: Rooms are free tonight.\n");
 		Touch(folder / "Innkeeper.hydef", 2);
 		const DataView<DialogueDefinition> reloaded = Data::Get<DialogueDefinition>(inn);
 		CHECK(TestGetLoadCount(inn) == loadsBefore + 1);
 		CHECK(reloaded.IsValid() && reloaded->Speaker == "Innkeeper Mara" && reloaded->Lines.size() == 2);
-		CHECK(dialogue.IsValid() && dialogue->Speaker == "Innkeeper" && dialogue->Lines[0].Text == "Welcome!"); // the old object lives on
+		// The old object lives on
+		CHECK(dialogue.IsValid() && dialogue->Speaker == "Innkeeper" && dialogue->Lines[0].Text == "Welcome!");
 		// A bad edit keeps the last good data.
 		WriteFile(folder / "Innkeeper.hydef", "Definition: [half a save\n");
 		Touch(folder / "Innkeeper.hydef", 4);
@@ -557,7 +579,8 @@ namespace Hydro
 		CHECK(HasMessage(shopReport, DataMessageSeverity::Error, "", "Stock[1].Item", "Missing: MegaPotion"));
 		CHECK(HasMessage(shopReport, DataMessageSeverity::Error, "", "Stock[2].Item", "not a data table"));
 		CHECK(HasMessage(shopReport, DataMessageSeverity::Error, "", "Stock[3].Item", "without a table"));
-		CHECK(shopReport.GetErrorCount() == 4); // Stock[0] is fine, Stock[4] is empty (none)
+		// Stock[0] is fine, Stock[4] is empty (none)
+		CHECK(shopReport.GetErrorCount() == 4);
 		const DataReport itemsReport = Data::Validate(items);
 		CHECK(itemsReport.IsEmpty());
 		const DataReport brokenReport = Data::Validate(broken);
@@ -591,9 +614,11 @@ namespace Hydro
 		CHECK(DataSerializer::ReadDefinition(text, data, report));
 		DialogueDefinition& elder = *data.Values.As<DialogueDefinition>();
 		DataKeptValues& kept = data.Values.GetKept();
-		DataEditing::SwapListEntries(lines.Type, &elder.Lines, kept, "Lines", 1, 0); // "Second" up
+		// "Second" up
+		DataEditing::SwapListEntries(lines.Type, &elder.Lines, kept, "Lines", 1, 0);
 		CHECK(elder.Lines[0].Text == "Second" && elder.Lines[1].Text == "First");
-		CHECK(kept.Nested.count("Lines[0]") == 1 && kept.Nested.count("Lines[1]") == 0); // its unknown key went with it
+		// Its unknown key went with it
+		CHECK(kept.Nested.count("Lines[0]") == 1 && kept.Nested.count("Lines[1]") == 0);
 
 		const std::filesystem::path file = std::filesystem::temp_directory_path() / "hydro-data-test-Elder.hydef";
 		CHECK(DefinitionAsset::Save(file, data));
@@ -604,7 +629,8 @@ namespace Hydro
 		CHECK(DataSerializer::ReadDefinition(saved, reopened, reopenReport));
 		std::string again;
 		CHECK(DataSerializer::WriteDefinition(reopened, again));
-		CHECK(again == saved); // saving what was opened changes nothing
+		// Saving what was opened changes nothing
+		CHECK(again == saved);
 		std::error_code ec;
 		std::filesystem::remove(file, ec);
 
@@ -613,7 +639,8 @@ namespace Hydro
 		CHECK(elder.Lines.size() == 4 && elder.Lines[0].Text.empty() && kept.Nested.count("Lines[1]") == 1);
 		DataEditing::RemoveListEntry(lines.Type, &elder.Lines, kept, "Lines", 1);
 		CHECK(elder.Lines.size() == 3 && elder.Lines[1].Text == "First" && kept.Nested.count("Lines[1]") == 0 && kept.Nested.count("Lines[0]") == 0);
-		DataEditing::SwapListEntries(lines.Type, &elder.Lines, kept, "Lines", 0, 7); // out of range: nothing
+		// Out of range: nothing
+		DataEditing::SwapListEntries(lines.Type, &elder.Lines, kept, "Lines", 0, 7);
 		CHECK(elder.Lines.size() == 3);
 
 		// A list that couldn't be read is kept from the file until it is changed.
@@ -640,11 +667,13 @@ namespace Hydro
 		std::string problem;
 		CHECK(DataEditing::ChangeRowId(table, copy, "Iron Sword", problem) == false && problem.empty() == false);
 		CHECK(DataEditing::ChangeRowId(table, copy, "Potion", problem) == false && problem.find("Another row") != std::string::npos);
-		CHECK(DataEditing::CheckRowId(table, "Potion", "Potion").empty()); // keeping its own ID is fine
+		// Keeping its own ID is fine
+		CHECK(DataEditing::CheckRowId(table, "Potion", "Potion").empty());
 		CHECK(DataEditing::ChangeRowId(table, copy, "HiPotion", problem) && table.Rows.count("HiPotion") == 1 && table.Rows.count(copy) == 0);
 		table.Rows.at("HiPotion").As<ItemDefinition>()->Name = "Hi-Potion";
 		CHECK(DataEditing::GetRowLabel(table.Rows.at("HiPotion"), "HiPotion") == "Hi-Potion");
-		CHECK(DataEditing::GetRowLabel(table.Rows.at("NewItem"), "NewItem") == "NewItem"); // an empty name: the ID
+		// An empty name: the ID
+		CHECK(DataEditing::GetRowLabel(table.Rows.at("NewItem"), "NewItem") == "NewItem");
 		CHECK(DataEditing::RemoveRow(table, "NewItem2") && DataEditing::RemoveRow(table, "NewItem2") == false);
 		std::string tableText;
 		CHECK(DataSerializer::WriteTable(table, tableText));
@@ -698,7 +727,8 @@ namespace Hydro
 		DefinitionData saved;
 		DataReport savedReport;
 		CHECK(DataSerializer::ReadDefinition(written, saved, savedReport, true));
-		CHECK(savedReport.GetErrorCount() == 0 && savedReport.GetWarningCount() == 1); // Says.Mood: an unknown key
+		// Says.Mood: an unknown key
+		CHECK(savedReport.GetErrorCount() == 0 && savedReport.GetWarningCount() == 1);
 		std::string writtenAgain;
 		CHECK(DataSerializer::WriteDefinition(saved, writtenAgain) && writtenAgain == written);
 
@@ -741,7 +771,8 @@ namespace Hydro
 		CHECK(HasMessage(twoReport, DataMessageSeverity::Warning, "", "Title", "a former name of Name"));
 	}
 
-	int TestScriptSerializer(int& checks); // ScriptSerializerTest.cpp: returns its failures
+	// ScriptSerializerTest.cpp: returns its failures
+	int TestScriptSerializer(int& checks);
 #if defined(HY_GAME_TESTS)
 	// Returns its failures (test_data.sh --game-tests).
 	int TestGameRules(int& checks);

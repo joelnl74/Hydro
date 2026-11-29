@@ -32,10 +32,12 @@ namespace Hydro
 	struct MaterialUniform
 	{
 		glm::vec4 Tint{ 1.0f };
-		glm::vec4 Emission{ 0.0f }; // rgb = colour * intensity
+		// rgb = colour * intensity
+		glm::vec4 Emission{ 0.0f };
 		glm::vec2 Tiling{ 1.0f };
 		float AlphaCutoff = 0.0f;
-		float NormalStrength = 0.0f; // 0 = no normal map (binding 3 is the flat one, unread)
+		// 0 = no normal map (binding 3 is the flat one, unread)
+		float NormalStrength = 0.0f;
 	};
 	static_assert(sizeof(MaterialUniform) == 48, "MaterialUniform: must match the std140 block in mesh.frag");
 	static_assert(offsetof(MaterialUniform, Emission) == 16 && offsetof(MaterialUniform, Tiling) == 32
@@ -45,9 +47,11 @@ namespace Hydro
 	struct MeshMaterial
 	{
 		MaterialData Data;
-		Ref<Texture2D> Albedo;   // what the set points at (the loaded asset, or null = white)
+		// What the set points at (the loaded asset, or null = white)
+		Ref<Texture2D> Albedo;
 		Ref<Texture2D> Emissive;
-		Ref<Texture2D> Normal;   // null = the flat normal
+		// null = the flat normal
+		Ref<Texture2D> Normal;
 		Scope<VulkanBuffer> Uniform;
 		DescriptorAllocation Set;
 		uint64_t LastUsedFrame = 0;
@@ -62,13 +66,20 @@ namespace Hydro
 	struct TerrainSurfaceUniform
 	{
 		glm::vec4 LayerTint[MaxTerrainLayers];
-		glm::vec4 LayerTiling[MaxTerrainLayers]; // xy: repeats per metre, z: normal strength (0 = no normal map)
-		glm::vec4 Roughness{ 0.0f };             // per layer, weight units
-		glm::vec4 Blend{ 0.0f };                 // per layer, weight units
-		glm::vec4 HeightBlend{ 0.0f };           // per layer
-		glm::vec4 WeightMap{ 1.0f };             // xy: 1 / metres the weight map covers, z: layer count
-		glm::vec4 Noise{ 0.0f };                 // x: cluster size (art pixels), y: share of per-pixel noise
-		glm::uvec4 Seed{ 0u };                   // x: the terrain's seed
+		// xy: repeats per metre, z: normal strength (0 = no normal map)
+		glm::vec4 LayerTiling[MaxTerrainLayers];
+		// Per layer, weight units
+		glm::vec4 Roughness{ 0.0f };
+		// Per layer, weight units
+		glm::vec4 Blend{ 0.0f };
+		// Per layer
+		glm::vec4 HeightBlend{ 0.0f };
+		// xy: 1 / metres the weight map covers, z: layer count
+		glm::vec4 WeightMap{ 1.0f };
+		// x: cluster size (art pixels), y: share of per-pixel noise
+		glm::vec4 Noise{ 0.0f };
+		// x: the terrain's seed
+		glm::uvec4 Seed{ 0u };
 	};
 	static_assert(sizeof(TerrainSurfaceUniform) == 224, "TerrainSurfaceUniform: must match the std140 block in terrain.frag");
 
@@ -76,8 +87,10 @@ namespace Hydro
 	struct TerrainSurfaceGPU
 	{
 		TerrainSurfaceMaterial Data;
-		Ref<Texture2D> Albedos[MaxTerrainLayers]; // what the set points at (the loaded assets, or null = white)
-		Ref<Texture2D> Normals[MaxTerrainLayers]; // null = the flat normal
+		// What the set points at (the loaded assets, or null = white)
+		Ref<Texture2D> Albedos[MaxTerrainLayers];
+		// null = the flat normal
+		Ref<Texture2D> Normals[MaxTerrainLayers];
 		Scope<VulkanBuffer> Uniform;
 		DescriptorAllocation Set;
 		uint64_t LastUsedFrame = 0;
@@ -123,10 +136,14 @@ namespace Hydro
 		ImageFormat DepthFormat = ImageFormat::None;
 		bool WriteEntityID = false;
 		bool Wireframe = false;
-		bool ShadowCaster = false; // depth only, into a sun shadow map
-		bool TerrainSurface = false; // terrain.frag with the terrain surface's set 1
-		bool Faded = false; // mesh_fade.frag: draws with an opacity below 1 (MeshComponent::Opacity)
-		uint64_t MaterialShader = 0; // MaterialData::Shader: a game's fragment shader asset (0 = the Standard one)
+		// Depth only, into a sun shadow map
+		bool ShadowCaster = false;
+		// terrain.frag with the terrain surface's set 1
+		bool TerrainSurface = false;
+		// mesh_fade.frag: draws with an opacity below 1 (MeshComponent::Opacity)
+		bool Faded = false;
+		// MaterialData::Shader: a game's fragment shader asset (0 = the Standard one)
+		uint64_t MaterialShader = 0;
 
 		bool operator<(const MeshPipelineKey& other) const
 		{
@@ -141,21 +158,26 @@ namespace Hydro
 		std::vector<Scope<MeshMaterial>> Materials;
 		std::vector<Scope<TerrainSurfaceGPU>> TerrainSurfaces;
 		std::vector<ShapeEntry> Shapes;
-		std::map<MeshPipelineKey, Scope<VulkanPipeline>> Pipelines; // a null entry failed to build (logged once)
+		// a null entry failed to build (logged once)
+		std::map<MeshPipelineKey, Scope<VulkanPipeline>> Pipelines;
 		// Never in the shader library, so hot reload doesn't watch them; a save of the file tries again.
 		std::map<uint64_t, std::filesystem::file_time_type> FailedMaterialShaders;
 
 		Ref<Texture2D> WhiteTexture;
-		Ref<Texture2D> FlatNormalTexture; // (0.5, 0.5, 1): what a material without a normal map binds
+		// (0.5, 0.5, 1): what a material without a normal map binds
+		Ref<Texture2D> FlatNormalTexture;
 		VkSampler NearestSampler = VK_NULL_HANDLE;
 		VkSampler LinearSampler = VK_NULL_HANDLE;
-		VkSampler LinearClampSampler = VK_NULL_HANDLE; // terrain weight maps
+		// Terrain weight maps
+		VkSampler LinearClampSampler = VK_NULL_HANDLE;
 		VkDescriptorSetLayout MaterialLayout = VK_NULL_HANDLE;
 		VkDescriptorSetLayout TerrainSurfaceLayout = VK_NULL_HANDLE;
 
 		RenderViewData* CurrentView = nullptr;
-		Renderer3DStatistics Stats;     // this frame
-		Renderer3DStatistics LastStats; // GetStats
+		// This frame
+		Renderer3DStatistics Stats;
+		// GetStats
+		Renderer3DStatistics LastStats;
 	};
 
 	static Renderer3DData* s_Data3D = nullptr;
@@ -199,7 +221,8 @@ namespace Hydro
 		whiteSpecification.Height = 1;
 		whiteSpecification.Format = ImageFormat::SRGB;
 		s_Data3D->WhiteTexture = CreateRef<Texture2D>(whiteSpecification, &whitePixel);
-		const uint32_t flatNormalPixel = 0xffff8080; // RGBA8 little-endian: (128, 128, 255, 255)
+		// RGBA8 little-endian: (128, 128, 255, 255)
+		const uint32_t flatNormalPixel = 0xffff8080;
 		ImageSpecification flatNormalSpecification = whiteSpecification;
 		flatNormalSpecification.Format = ImageFormat::RGBA;
 		s_Data3D->FlatNormalTexture = CreateRef<Texture2D>(flatNormalSpecification, &flatNormalPixel);

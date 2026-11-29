@@ -134,7 +134,8 @@ namespace Hydro
 			const auto [transform, sprite] = view.get<WorldTransformComponent, SpriteRendererComponent>(entity);
 			if (sprite.Overlay)
 			{
-				continue; // SubmitOverlaySprites
+				// SubmitOverlaySprites
+				continue;
 			}
 
 			SpriteDrawItem item;

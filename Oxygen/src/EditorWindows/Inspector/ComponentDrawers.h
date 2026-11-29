@@ -15,7 +15,8 @@ namespace Hydro
 
 	struct InspectorContext
 	{
-		TerrainTool* Terrain = nullptr;   // may be null
+		// May be null
+		TerrainTool* Terrain = nullptr;
 		MaterialEditor* Materials = nullptr;
 		// While playing, some edits (painting a terrain asset shared with the editor scene) wait for Stop.
 		bool Playing = false;

@@ -170,7 +170,8 @@ namespace Hydro
 		lever->Properties[1].Apply(instance, levers.Scripts[0].Properties.at("Door"));
 		SCRIPT_CHECK((uint64_t)instance.Target.GetId() == 1234567890123ull && (uint64_t)instance.Door.GetEntityRef().GetId() == 42);
 		SCRIPT_CHECK(std::get<EntityRef>(lever->Properties[1].Read(instance)).GetId() == UUID(42));
-		SCRIPT_CHECK(instance.Target.GetScene() == nullptr && instance.Door.GetEntityRef().GetScene() == nullptr); // no entity here: no scene
+		// No entity here: no scene
+		SCRIPT_CHECK(instance.Target.GetScene() == nullptr && instance.Door.GetEntityRef().GetScene() == nullptr);
 
 		// Binding a class the entity already has is refused, by name or by type.
 		NativeScriptComponent once;
@@ -225,7 +226,8 @@ namespace Hydro
 		SCRIPT_CHECK(stock != nullptr && stock->As<std::vector<ShopEntry>>() != nullptr && stock->As<std::vector<ShopEntry>>()->size() == 1
 			&& (*stock->As<std::vector<ShopEntry>>())[0].Item.Row == "Potion" && (*stock->As<std::vector<ShopEntry>>())[0].PriceOverride == 3);
 		SCRIPT_CHECK(line != nullptr && line->As<DialogueLine>() != nullptr && line->As<DialogueLine>()->Speaker == "Elder");
-		SCRIPT_CHECK(waits != nullptr && waits->As<std::vector<float>>() != nullptr && waits->As<std::vector<float>>()->size() == 2); // not saved: the default
+		// Not saved: the default
+		SCRIPT_CHECK(waits != nullptr && waits->As<std::vector<float>>() != nullptr && waits->As<std::vector<float>>()->size() == 2);
 
 		const std::string routeText = WriteBindings(routes);
 		std::printf("%s", routeText.c_str());
@@ -246,7 +248,8 @@ namespace Hydro
 		walker.Stops.push_back(EntityRef(UUID(33)));
 		const ScriptPropertyValue readBack = route->Properties[1].Read(walker);
 		SCRIPT_CHECK(std::get<ScriptDataValue>(readBack).As<std::vector<EntityRef>>()->size() == 3 && stops->As<std::vector<EntityRef>>()->size() == 2);
-		const ScriptPropertyMap copy = routeBinding.Properties; // as Scene::CopyScripts copies a binding
+		// As Scene::CopyScripts copies a binding
+		const ScriptPropertyMap copy = routeBinding.Properties;
 		SCRIPT_CHECK(std::get<ScriptDataValue>(copy.at("Stops")).Get() != stops->Get()
 			&& std::get<ScriptDataValue>(copy.at("Stops")).As<std::vector<EntityRef>>()->size() == 2);
 

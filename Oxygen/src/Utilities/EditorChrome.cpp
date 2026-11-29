@@ -86,7 +86,8 @@ namespace Hydro
 	static void DrawIcon(ImDrawList* drawList, ToolbarIcon icon, const ImVec2& min, const ImVec2& max, ImU32 color)
 	{
 		const ImVec2 centre((min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f);
-		const float s = (max.y - min.y) * 0.22f; // half the icon's size
+		// Half the icon's size
+		const float s = (max.y - min.y) * 0.22f;
 
 		switch (icon)
 		{

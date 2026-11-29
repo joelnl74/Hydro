@@ -10,18 +10,25 @@
 
 namespace Hydro
 {
-	constexpr float RotationSpeed = 0.005f;   // radians per pixel (orbit and fly look)
-	constexpr float DragZoomSpeed = 0.005f;   // per pixel, exponential
-	constexpr float ScrollZoomFactor = 0.85f; // distance multiplier per wheel step
-	constexpr float FlyScrollFactor = 1.25f;  // fly speed multiplier per wheel step while flying
-	constexpr float FlyFastMultiplier = 3.0f; // with Shift
+	// Radians per pixel (orbit and fly look)
+	constexpr float RotationSpeed = 0.005f;
+	// Per pixel, exponential
+	constexpr float DragZoomSpeed = 0.005f;
+	// Distance multiplier per wheel step
+	constexpr float ScrollZoomFactor = 0.85f;
+	// Fly speed multiplier per wheel step while flying
+	constexpr float FlyScrollFactor = 1.25f;
+	// With Shift
+	constexpr float FlyFastMultiplier = 3.0f;
 	constexpr float MinFlySpeedScale = 0.05f;
 	constexpr float MaxFlySpeedScale = 50.0f;
-	constexpr float MaxFlyStep = 0.1f;        // seconds: a hitch doesn't throw the camera away
+	// seconds: a hitch doesn't throw the camera away
+	constexpr float MaxFlyStep = 0.1f;
 	constexpr float MinDistance = 0.01f;
 	constexpr float MaxDistance = 100000.0f;
 	// Up to 175 degrees: looking up from under the ground is allowed, straight up isn't (the view would flip).
-	constexpr float MaxPitch = 3.0543262f;    // 175 degrees
+	// 175 degrees
+	constexpr float MaxPitch = 3.0543262f;
 	constexpr float DioramaPitchDegrees = 50.0f;
 
 	static bool IsAltPressed()

@@ -13,7 +13,8 @@
 
 namespace Hydro
 {
-	static constexpr int64_t TagDecor = 7; // after terrain_mesher's tags 1..6
+	// After terrain_mesher's tags 1..6
+	static constexpr int64_t TagDecor = 7;
 	static constexpr uint32_t MaxDecorPerCell = 16;
 
 	// At 32 pixels per metre (0 when it isn't loaded).
@@ -208,7 +209,8 @@ namespace Hydro
 						{
 							continue;
 						}
-						const glm::vec2 inward(-edge.y / length, edge.x / length); // left of A -> B: the upper shelf
+						// Left of A -> B: the upper shelf
+						const glm::vec2 inward(-edge.y / length, edge.x / length);
 						const int64_t firstSlot = (int64_t)std::ceil(segment.U / spacing - 0.5f);
 						const int64_t lastSlot = (int64_t)std::floor((segment.U + length) / spacing - 0.5f);
 						for (int64_t n = firstSlot; n <= lastSlot; n++)

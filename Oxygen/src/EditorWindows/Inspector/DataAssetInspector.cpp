@@ -143,7 +143,8 @@ namespace Hydro
 		}
 		if (m_SelectedRow.empty() == false && data.Rows.find(m_SelectedRow) == data.Rows.end())
 		{
-			m_SelectedRow = data.Rows.empty() ? std::string() : data.Rows.begin()->first; // removed outside the editor
+			// Removed outside the editor
+			m_SelectedRow = data.Rows.empty() ? std::string() : data.Rows.begin()->first;
 		}
 
 		ImGui::BeginDisabled(readOnly);

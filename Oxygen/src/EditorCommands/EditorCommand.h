@@ -60,8 +60,10 @@ namespace Hydro
 		void TrimOldest();
 
 	private:
-		std::vector<Scope<EditorCommand>> m_Done;   // oldest first
-		std::vector<Scope<EditorCommand>> m_Undone; // most recently undone last
+		// Oldest first
+		std::vector<Scope<EditorCommand>> m_Done;
+		// Most recently undone last
+		std::vector<Scope<EditorCommand>> m_Undone;
 		size_t m_MemorySize = 0;
 		uint64_t m_ChangeCount = 0;
 		// Null: none. The flag: that point can't come back (dropped or untracked).

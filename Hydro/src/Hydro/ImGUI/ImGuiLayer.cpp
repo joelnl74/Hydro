@@ -194,7 +194,6 @@ namespace Hydro
 	void ImGuiLayer::End()
 	{
 		// DisplaySize is set by ImGui_ImplGlfw_NewFrame() from the real window size.
-
 		ImGui::Render();
 	}
 }

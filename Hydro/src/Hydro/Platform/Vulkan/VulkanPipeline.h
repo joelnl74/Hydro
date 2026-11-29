@@ -19,11 +19,16 @@ namespace Hydro
 
 	enum class BlendMode
 	{
-		None = 0,  // opaque: source overwrites the target
-		Alpha,     // src * a + dst * (1 - a): sprites
-		Additive,  // src * a + dst: glows and particles
-		Multiply2x, // dst * src * 2 (0.5 keeps the target): applying a light buffer
-		Darken,     // dst * (1 - a), colour ignored: shadows
+		// opaque: source overwrites the target
+		None = 0,
+		// Src * a + dst * (1 - a): sprites
+		Alpha,
+		// Src * a + dst: glows and particles
+		Additive,
+		// Dst * src * 2 (0.5 keeps the target): applying a light buffer
+		Multiply2x,
+		// Dst * (1 - a), colour ignored: shadows
+		Darken,
 	};
 
 	struct PipelineSpecification
@@ -49,7 +54,8 @@ namespace Hydro
 		float DepthBiasConstant = 0.0f;
 		float DepthBiasSlope = 0.0f;
 		bool Wireframe = false;
-		float LineWidth = 1.0f; // other values need the wideLines feature
+		// Other values need the wideLines feature
+		float LineWidth = 1.0f;
 		BlendMode Blend = BlendMode::None;
 		// False: integer attachments (the entity ID) aren't written, so draws without an ID keep what earlier draws wrote.
 		bool WriteIntegerAttachments = true;

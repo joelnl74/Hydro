@@ -20,14 +20,17 @@ namespace Hydro
 
 	enum class RenderLookSource : uint8_t
 	{
-		Scene = 0, // the scene's own values (Scene::GetEnvironment / GetPostProcess)
-		Profile    // the scene's render profile; its own values while the profile isn't loaded
+		// The scene's own values (Scene::GetEnvironment / GetPostProcess)
+		Scene = 0,
+		// The scene's render profile; its own values while the profile isn't loaded
+		Profile
 	};
 
 	// The default uses none (the scene's own values).
 	struct SceneLook
 	{
-		AssetHandle Profile = 0; // a RenderProfile (.hyrender); 0 = none
+		// a RenderProfile (.hyrender); 0 = none
+		AssetHandle Profile = 0;
 		RenderLookSource Environment = RenderLookSource::Scene;
 		RenderLookSource PostProcess = RenderLookSource::Scene;
 		bool operator==(const SceneLook& other) const { return Profile == other.Profile && Environment == other.Environment && PostProcess == other.PostProcess; }

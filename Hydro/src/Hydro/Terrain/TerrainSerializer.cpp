@@ -318,7 +318,8 @@ namespace Hydro
 			out << YAML::EndMap;
 		}
 		out << YAML::EndSeq;
-		out << YAML::EndMap; // Terrain
+		// Terrain
+		out << YAML::EndMap;
 
 		const std::vector<int8_t>& levels = terrain.GetLevels();
 		const std::vector<uint8_t> levelBytes(levels.begin(), levels.end());
@@ -327,7 +328,8 @@ namespace Hydro
 		out << YAML::Key << "Ramps" << YAML::Value << YAML::Literal << EncodeBase64(EncodeRunLength(terrain.GetRamps()));
 		out << YAML::Key << "WallMaterial" << YAML::Value << YAML::Literal << EncodeBase64(EncodeRunLength(terrain.GetWallMaterials()));
 		out << YAML::Key << "Weights" << YAML::Value << YAML::Literal << EncodeBase64(png);
-		out << YAML::EndMap; // Data
+		// Data
+		out << YAML::EndMap;
 		out << YAML::EndMap;
 
 		std::ofstream file(filepath);

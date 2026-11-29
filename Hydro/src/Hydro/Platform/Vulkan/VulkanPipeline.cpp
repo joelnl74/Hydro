@@ -21,7 +21,8 @@ namespace Hydro
 		case ShaderDataType::Int3:      return VK_FORMAT_R32G32B32_SINT;
 		case ShaderDataType::Int4:      return VK_FORMAT_R32G32B32A32_SINT;
 		case ShaderDataType::Bool:      return VK_FORMAT_R8_UINT;
-		case ShaderDataType::Mat3:      // a matrix needs one attribute location per column: not supported
+		// a matrix needs one attribute location per column: not supported
+		case ShaderDataType::Mat3:
 		case ShaderDataType::Mat4:
 		case ShaderDataType::None:      break;
 		}

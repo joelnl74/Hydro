@@ -36,17 +36,23 @@ namespace Hydro
 		glm::mat4 LocalTransform{ 1.0f };
 		int32_t Parent = -1;
 		std::vector<uint32_t> Children;
-		int32_t MeshIndex = -1; // index into ImportedModel::Meshes; -1 for none
+		// Index into ImportedModel::Meshes; -1 for none
+		int32_t MeshIndex = -1;
 	};
 
 	struct ImportedPrimitive
 	{
 		std::vector<glm::vec3> Positions;
-		std::vector<glm::vec3> Normals; // empty when the file has none
-		std::vector<glm::vec2> UVs;     // empty when the file has none
-		std::vector<glm::vec4> Colors;  // empty when the file has none
-		std::vector<uint32_t> Indices;  // triangles
-		int32_t Material = -1;          // index into ImportedModel::Materials; -1 = the default material
+		// Empty when the file has none
+		std::vector<glm::vec3> Normals;
+		// Empty when the file has none
+		std::vector<glm::vec2> UVs;
+		// Empty when the file has none
+		std::vector<glm::vec4> Colors;
+		// triangles
+		std::vector<uint32_t> Indices;
+		// Index into ImportedModel::Materials; -1 = the default material
+		int32_t Material = -1;
 	};
 
 	struct ImportedMesh
@@ -58,30 +64,41 @@ namespace Hydro
 	struct ImportedImage
 	{
 		std::string Name;
-		std::filesystem::path File;       // absolute; empty for embedded images
+		// Absolute; empty for embedded images
+		std::filesystem::path File;
 		std::vector<uint8_t> EmbeddedData;
-		std::string MimeType;             // "image/png", "image/jpeg", ...; may be empty for files
+		// "image/png", "image/jpeg", ...; may be empty for files
+		std::string MimeType;
 	};
 
 	struct ImportedMaterial
 	{
 		std::string Name;
-		glm::vec4 BaseColor{ 1.0f };   // linear, like glTF
-		int32_t BaseColorImage = -1;   // index into ImportedModel::Images; -1 = none
-		glm::vec2 Tiling{ 1.0f };      // KHR_texture_transform scale of the base colour texture
+		// Linear, like glTF
+		glm::vec4 BaseColor{ 1.0f };
+		// Index into ImportedModel::Images; -1 = none
+		int32_t BaseColorImage = -1;
+		// KHR_texture_transform scale of the base colour texture
+		glm::vec2 Tiling{ 1.0f };
 		glm::vec3 Emissive{ 0.0f };
-		float EmissiveStrength = 1.0f; // KHR_materials_emissive_strength
+		// KHR_materials_emissive_strength
+		float EmissiveStrength = 1.0f;
 		int32_t EmissiveImage = -1;
-		int32_t NormalImage = -1;      // the tangent-space normal map (glTF normalTexture); -1 = none
-		float NormalScale = 1.0f;      // its scale (MaterialData::NormalStrength)
-		float AlphaCutoff = 0.0f;      // 0 = opaque (glTF OPAQUE); MASK uses its cutoff
-		bool LinearFilter = false;     // the base colour sampler's mag filter is LINEAR
+		// The tangent-space normal map (glTF normalTexture); -1 = none
+		int32_t NormalImage = -1;
+		// Its scale (MaterialData::NormalStrength)
+		float NormalScale = 1.0f;
+		// 0 = opaque (glTF OPAQUE); MASK uses its cutoff
+		float AlphaCutoff = 0.0f;
+		// The base colour sampler's mag filter is LINEAR
+		bool LinearFilter = false;
 	};
 
 	struct ImportedModel
 	{
 		std::vector<ImportedNode> Nodes;
-		std::vector<uint32_t> RootNodes; // of the selected scene
+		// Of the selected scene
+		std::vector<uint32_t> RootNodes;
 		std::vector<ImportedMesh> Meshes;
 		std::vector<ImportedMaterial> Materials;
 		std::vector<ImportedImage> Images;

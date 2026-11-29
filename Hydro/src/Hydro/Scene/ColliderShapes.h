@@ -13,11 +13,16 @@ namespace Hydro
 	{
 		Box = 0,
 		Sphere,
-		Capsule,  // along Z
-		Cylinder, // along Z
-		Prism,    // a convex solid from two rings of points (Points)
-		ConvexHull,  // the convex hull of Points (a model's _COL node); Indices are its triangles, for outlines
-		TriangleMesh // Points and Indices as triangles, hollow: walkable ground (a model's _WALK node)
+		// Along Z
+		Capsule,
+		// Along Z
+		Cylinder,
+		// a convex solid from two rings of points (Points)
+		Prism,
+		// The convex hull of Points (a model's _COL node); Indices are its triangles, for outlines
+		ConvexHull,
+		// Points and Indices as triangles, hollow: walkable ground (a model's _WALK node)
+		TriangleMesh
 	};
 
 	// In the entity's own space with its scale applied. Shared by PhysicsWorld3D and the editor's outlines, so they agree.
@@ -25,12 +30,16 @@ namespace Hydro
 	{
 		ColliderShapeType Type = ColliderShapeType::Box;
 		glm::vec3 Centre{ 0.0f };
-		glm::vec3 HalfExtents{ 0.5f }; // Box
-		float Radius = 0.5f;           // Sphere, Capsule, Cylinder
-		float HalfHeight = 0.5f;       // Capsule: half of its straight part; Cylinder: half of its height
+		// Box
+		glm::vec3 HalfExtents{ 0.5f };
+		// Sphere, Capsule, Cylinder
+		float Radius = 0.5f;
+		// Capsule: half of its straight part; Cylinder: half of its height
+		float HalfHeight = 0.5f;
 		// Prism: two rings of the same size, point i joined to point i; the solid is their convex hull.
 		std::vector<glm::vec3> Points;
-		std::vector<uint32_t> Indices; // ConvexHull, TriangleMesh: triangles into Points
+		// ConvexHull, TriangleMesh: triangles into Points
+		std::vector<uint32_t> Indices;
 		PhysicsLayer Layer = PhysicsLayer::World;
 		bool IsTrigger = false;
 	};

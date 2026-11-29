@@ -33,25 +33,31 @@ namespace Hydro
 
 	enum class MeshCollisionKind : uint8_t
 	{
-		Convex = 0, // a "_COL" node: solid, the convex hull of its points (a pillar, a rock, a building's block)
-		Walk        // a "_WALK" node: its triangles as they are, walkable ground (a bridge's arch, a slope, a floor)
+		// a "_COL" node: solid, the convex hull of its points (a pillar, a rock, a building's block)
+		Convex = 0,
+		// a "_WALK" node: its triangles as they are, walkable ground (a bridge's arch, a slope, a floor)
+		Walk
 	};
 
 	// A _COL or _WALK node: not drawn, not in the bounds. In the model's space.
 	struct MeshCollisionProxy
 	{
-		std::string Name; // the glTF node's name
+		// The glTF node's name
+		std::string Name;
 		MeshCollisionKind Kind = MeshCollisionKind::Convex;
 		std::vector<glm::vec3> Positions;
-		std::vector<uint32_t> Indices; // triangles, counter-clockwise seen from outside
+		// Triangles, counter-clockwise seen from outside
+		std::vector<uint32_t> Indices;
 	};
 
 	struct MeshData
 	{
 		std::vector<MeshVertex> Vertices;
-		std::vector<uint32_t> Indices; // triangles, counter-clockwise seen from outside
+		// Triangles, counter-clockwise seen from outside
+		std::vector<uint32_t> Indices;
 		std::vector<SubMesh> SubMeshes;
-		std::vector<MeshCollisionProxy> CollisionProxies; // kept on the CPU by Mesh; never uploaded
+		// Kept on the CPU by Mesh; never uploaded
+		std::vector<MeshCollisionProxy> CollisionProxies;
 	};
 
 	struct MeshMaterialInfo
@@ -60,7 +66,8 @@ namespace Hydro
 		AssetHandle DefaultMaterial = 0;
 	};
 
-	struct MeshBuffers; // Platform/Vulkan/VulkanMeshData.h
+	// Platform/Vulkan/VulkanMeshData.h
+	struct MeshBuffers;
 
 	// Built-in shapes have no handle.
 	class Mesh : public Asset

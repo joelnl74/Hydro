@@ -197,7 +197,8 @@ namespace Hydro
 				}
 				else
 				{
-					DataKeptValues kept; // a component's unreadable values are logged when the scene loads
+					// a component's unreadable values are logged when the scene loads
+					DataKeptValues kept;
 					DataFieldRenderer::SetEntityRefWidget([&entity](EntityRef& reference)
 					{
 						return ScriptFieldUI::EntityRefWidget(entity, s_AnyEntity, reference);

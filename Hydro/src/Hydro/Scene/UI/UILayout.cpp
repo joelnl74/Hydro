@@ -56,7 +56,8 @@ namespace Hydro
 		std::vector<UILayoutItem>& items)
 	{
 		const bool vertical = group.Direction == UILayoutDirection::Vertical;
-		const int main = vertical ? 1 : 0;   // the axis children are stacked along
+		// The axis children are stacked along
+		const int main = vertical ? 1 : 0;
 		const int cross = vertical ? 0 : 1;
 		const float spacing = std::max(group.Spacing, 0.0f);
 		const glm::vec2 paddingMin{ std::max(group.Padding.x, 0.0f), std::max(group.Padding.y, 0.0f) };
@@ -181,11 +182,13 @@ namespace Hydro
 		const float columns[4] = { destinationMin.x, destinationMin.x + destinationLeft, destinationMax.x - destinationRight,
 			destinationMax.x };
 		const float rows[4] = { destinationMin.y, destinationMin.y + destinationBottom, destinationMax.y - destinationTop,
-			destinationMax.y }; // bottom to top
+			// Bottom to top
+			destinationMax.y };
 		const float sourceColumns[4] = { sourcePosition.x, sourcePosition.x + left, sourcePosition.x + sourceSize.x - right,
 			sourcePosition.x + sourceSize.x };
 		const float sourceBands[4] = { sourcePosition.y, sourcePosition.y + top, sourcePosition.y + sourceSize.y - bottom,
-			sourcePosition.y + sourceSize.y }; // top to bottom
+			// Top to bottom
+			sourcePosition.y + sourceSize.y };
 
 		uint32_t count = 0;
 		for (uint32_t row = 0; row < 3; row++)

@@ -60,13 +60,18 @@ namespace Hydro
 		bool m_ShowColliders = false;
 		bool m_ShowScriptGizmos = true;
 		Gizmos m_ScriptGizmos;
-		bool m_FocusKeyDown = false; // F pressed last frame, so holding it focuses once
+		// F pressed last frame, so holding it focuses once
+		bool m_FocusKeyDown = false;
 		// This session only. None hides it.
 		GizmoOperation m_GizmoOperation = GizmoOperation::Translate;
-		bool m_GizmoLocal = false;   // the entity's own axes instead of the world's (scaling always uses its own)
-		bool m_GizmoHovered = false; // the mouse is over a handle or drags one: a click there doesn't select
-		bool m_GizmoUsing = false;   // a handle is being dragged: the camera takes no new drags
-		bool m_TerrainToolOwnsMouse = false; // painting a terrain: no click-to-select, no gizmo
+		// The entity's own axes instead of the world's (scaling always uses its own)
+		bool m_GizmoLocal = false;
+		// The mouse is over a handle or drags one: a click there doesn't select
+		bool m_GizmoHovered = false;
+		// a handle is being dragged: the camera takes no new drags
+		bool m_GizmoUsing = false;
+		// Painting a terrain: no click-to-select, no gizmo
+		bool m_TerrainToolOwnsMouse = false;
 		// A left press in the image, then a release without moving.
 		bool m_ClickPending = false;
 		ImVec2 m_ClickStart{ 0.0f, 0.0f };

@@ -1,7 +1,6 @@
 #version 450
 
 // Fullscreen triangle from the vertex index (no vertex buffer): vkCmdDraw(3).
-
 layout(location = 0) out vec2 fragUV;
 
 void main()

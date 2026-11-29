@@ -22,14 +22,18 @@ namespace Hydro
 	struct ImGuiTextureEntry
 	{
 		VkDescriptorSet Set = VK_NULL_HANDLE;
-		Ref<Texture2D> Texture;     // kept alive while the handle may be drawn
-		uint64_t LastUsedFrame = 0; // Time::GetFrameCount()
+		// Kept alive while the handle may be drawn
+		Ref<Texture2D> Texture;
+		// Time::GetFrameCount()
+		uint64_t LastUsedFrame = 0;
 	};
 
 	struct Renderer2DData
 	{
-		RenderViewData* CurrentView = nullptr; // the view between BeginScene and EndScene
-		glm::vec4 QuadVertexPositions[4];       // the unit quad, counter-clockwise from the bottom-left
+		// The view between BeginScene and EndScene
+		RenderViewData* CurrentView = nullptr;
+		// The unit quad, counter-clockwise from the bottom-left
+		glm::vec4 QuadVertexPositions[4];
 
 		Ref<Texture2D> SoftDotTexture;
 		Ref<Texture2D> BlobShadowTexture;
@@ -54,7 +58,8 @@ namespace Hydro
 				const float dx = ((float)x + 0.5f) / (float)size * 2.0f - 1.0f;
 				const float dy = ((float)y + 0.5f) / (float)size * 2.0f - 1.0f;
 				const uint32_t alpha = (uint32_t)std::lround(falloff(std::sqrt(dx * dx + dy * dy)) * 255.0f);
-				pixels[y * size + x] = (alpha << 24) | 0x00ffffffu; // RGBA bytes in memory: ff ff ff alpha
+				// RGBA bytes in memory: ff ff ff alpha
+				pixels[y * size + x] = (alpha << 24) | 0x00ffffffu;
 			}
 		}
 		ImageSpecification specification;
@@ -297,7 +302,8 @@ namespace Hydro
 		const float length = glm::length(viewDirection);
 		if (length < 1.0e-6f)
 		{
-			return; // no direction to measure along: no depth of field this frame
+			// No direction to measure along: no depth of field this frame
+			return;
 		}
 		s_Data->CurrentView->FocusPoint = focusPoint;
 		s_Data->CurrentView->FocusForward = viewDirection / length;
@@ -597,7 +603,8 @@ namespace Hydro
 		glm::vec3 side = glm::cross(direction / length, viewDirection);
 		if (glm::length(side) <= 1.0e-6f)
 		{
-			return; // looking straight along the line
+			// Looking straight along the line
+			return;
 		}
 		side = glm::normalize(side);
 
