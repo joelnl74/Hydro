@@ -49,6 +49,7 @@ namespace Hydro
 		bool OpenProject();
 		// Another game's project asks first (GameMismatchDialog); unattended runs open it read-only.
 		void OpenProject(const std::filesystem::path& path, bool readOnly = false);
+		bool OpenStartScene(AssetHandle handle);
 		// Copies the live render settings into the project, then writes the .hyproj.
 		void SaveProject();
 		// Saves the session, closes the project and shows the hub.
@@ -80,7 +81,7 @@ namespace Hydro
 		void NewScene();
 		void NewEmptyScene();
 		void OpenScene();
-		void OpenScene(const std::filesystem::path& path);
+		bool OpenScene(const std::filesystem::path& path);
 		void SaveScene();
 		void SaveSceneAs();
 		void SetEditorScene(const Ref<Scene>& scene);
