@@ -513,17 +513,25 @@ namespace Hydro
 			}
 		}
 
-		if ((uint64_t)config.StartScene == 0)
+		// After a project switch, saving must never write to the previous project's scene.
+		if (OpenStartScene(config.StartScene) == false)
 		{
-			return;
+			NewScene();
+		}
+	}
+
+	bool EditorLayer::OpenStartScene(AssetHandle handle)
+	{
+		if ((uint64_t)handle == 0)
+		{
+			return false;
 		}
 
-		const std::filesystem::path startScene = AssetManager::GetAbsolutePath(config.StartScene);
+		const std::filesystem::path startScene = AssetManager::GetAbsolutePath(handle);
 		std::error_code ec;
-		if (AssetManager::IsAssetHandleValid(config.StartScene) && std::filesystem::exists(startScene, ec))
+		if (AssetManager::IsAssetHandleValid(handle) && std::filesystem::exists(startScene, ec))
 		{
-			OpenScene(startScene);
-			return;
+			return OpenScene(startScene);
 		}
 
 		// The start scene was deleted (#160): open the project's first scene instead of keeping the previous project's.
@@ -531,14 +539,14 @@ namespace Hydro
 		const AssetHandle fallback = FindFirstScene();
 		if ((uint64_t)fallback == 0)
 		{
-			HY_WARN("Project start scene (asset handle {}) is missing and the project has no other scene", (uint64_t)config.StartScene);
-			return;
+			HY_WARN("Project start scene (asset handle {}) is missing and the project has no other scene", (uint64_t)handle);
+			return false;
 		}
 
 		const std::filesystem::path fallbackScene = AssetManager::GetAbsolutePath(fallback);
 		HY_WARN("Project start scene (asset handle {}) is missing; opening {} instead (set the start scene in Project Settings)",
-			(uint64_t)config.StartScene, AssetManager::GetMetadata(fallback)->Path.generic_u8string());
-		OpenScene(fallbackScene);
+			(uint64_t)handle, AssetManager::GetMetadata(fallback)->Path.generic_u8string());
+		return OpenScene(fallbackScene);
 	}
 
 	void EditorLayer::SaveProject()
@@ -917,12 +925,12 @@ namespace Hydro
 		OpenScene(filepath);
 	}
 
-	void EditorLayer::OpenScene(const std::filesystem::path& path)
+	bool EditorLayer::OpenScene(const std::filesystem::path& path)
 	{
 		if (path.extension().string() != SceneSerializer::FileExtension)
 		{
 			HY_WARN("Could not load {} - not a scene file", path.filename().string());
-			return;
+			return false;
 		}
 
 		// Load into a fresh scene and only swap it in when loading succeeded.
@@ -930,7 +938,7 @@ namespace Hydro
 		SceneSerializer serializer(newScene);
 		if (serializer.Deserialize(path) == false)
 		{
-			return;
+			return false;
 		}
 
 		// The file name is the scene's name, so a scene renamed on disk shows its new name.
@@ -940,6 +948,7 @@ namespace Hydro
 
 		std::error_code ec;
 		m_Context.Settings.Session.LastScene = std::filesystem::absolute(path, ec);
+		return true;
 	}
 
 	void EditorLayer::SaveScene()
