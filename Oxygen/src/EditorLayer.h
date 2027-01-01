@@ -65,8 +65,10 @@ namespace Hydro
 		void SaveSession();
 		// Revert in the Editor Settings window: reload the file, but keep what is open now.
 		void RevertEditorSettings();
-		// Saves the open scene every Autosave.IntervalMinutes while editing.
+		// Autosave never changes the last manual save.
 		void UpdateAutosave(float deltaTime);
+		void DrawSceneRecovery();
+		void OnSceneSaved();
 
 		// The View menu's windows: the menu, the session and the restore all use this one list.
 		std::vector<EditorMenuBar::ViewWindow> GetViewWindows();
@@ -80,7 +82,8 @@ namespace Hydro
 		void NewScene();
 		void NewEmptyScene();
 		void OpenScene();
-		void OpenScene(const std::filesystem::path& path);
+		void OpenScene(const std::filesystem::path& path, bool openingProject = false);
+		bool LoadScene(const std::filesystem::path& path, bool recover);
 		void SaveScene();
 		void SaveSceneAs();
 		void SetEditorScene(const Ref<Scene>& scene);
@@ -142,7 +145,8 @@ namespace Hydro
 		Hydro::Ref<GameMismatchDialog> m_GameMismatch;
 		RecentProjects m_RecentProjects;
 		entt::entity m_LastSelectedEntity = entt::null;
-		float m_AutosaveTimer = 0.0f; // seconds since the last save
+		float m_AutosaveTimer = 0.0f;
+		std::filesystem::path m_PendingRecovery;
 	};
 }
 

@@ -1,11 +1,11 @@
 #include "EditorSettings.h"
 
 #include <Hydro/Core/Log.h>
+#include <Hydro/Utils/FileSystem.h>
 
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
-#include <fstream>
 
 namespace Hydro
 {
@@ -163,7 +163,7 @@ namespace Hydro
 
 	static bool ReadSettings(const YAML::Node& node, EditorSettings& settings);
 
-	static std::string ToYaml(const EditorSettings& settings)
+	static bool WriteSettings(const EditorSettings& settings, const std::filesystem::path& path)
 	{
 		YAML::Emitter out;
 		out << YAML::BeginMap;
@@ -235,24 +235,12 @@ namespace Hydro
 
 		out << YAML::EndMap; // EditorSettings
 		out << YAML::EndMap;
-		return out.c_str();
-	}
-
-	static bool WriteFile(const std::string& text, const std::filesystem::path& path)
-	{
-		std::ofstream file(path);
-		if (file.is_open() == false)
-		{
-			return false;
-		}
-
-		file << text;
-		return true;
+		return out.good() && FileSystem::WriteTextFileAtomic(path, out.c_str());
 	}
 
 	bool EditorSettingsSerializer::Save(const EditorSettings& settings, const std::filesystem::path& path)
 	{
-		if (WriteFile(ToYaml(settings), path) == false)
+		if (WriteSettings(settings, path) == false)
 		{
 			HY_ERROR("Could not write editor settings to {}", path.string());
 			return false;
@@ -269,7 +257,7 @@ namespace Hydro
 		Load(path, onDisk);
 		onDisk.Session = session;
 
-		if (WriteFile(ToYaml(onDisk), path) == false)
+		if (WriteSettings(onDisk, path) == false)
 		{
 			HY_WARN("Could not write the editor session to {}", path.string());
 			return false;
@@ -286,9 +274,7 @@ namespace Hydro
 		out << YAML::EndMap;
 		out << YAML::EndMap;
 
-		std::error_code ec;
-		std::filesystem::create_directories(path.parent_path(), ec);
-		if (WriteFile(out.c_str(), path) == false)
+		if (out.good() == false || FileSystem::WriteTextFileAtomic(path, out.c_str()) == false)
 		{
 			HY_WARN("Could not write the project's editor state to {}", path.string());
 			return false;

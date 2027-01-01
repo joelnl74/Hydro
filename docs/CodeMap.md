@@ -163,6 +163,7 @@ Rules and reasons: [Architecture](Architecture.md), [Subsystems](Subsystems.md),
 | `Platform/Box2D/Box2DShapes.*` | `Box2DShapes::Create`: an entity's `BoxCollider2D` / `CircleCollider2D` as Box2D shapes at its world scale (never thinner than `MinHalfExtent`) |
 | **Project, Utils** | |
 | `Project/Project.*`, `ProjectSerializer.*` | Active project, `ProjectConfig` (`.hyproj`: name, game (`GameInfo`: stable `Id`, display `Name`; empty = generic), asset folder, start scene, scene template, renderer settings); `Project::SetCompiledGame` / `GetCompiledGame`: the game built into this exe; `SetReadOnly` / `RefusesWrite` (the writers' check) and `OnGameContentSaved` (a generic project becomes the compiled game's); `ProjectSerializer::ReadGame` reads a file's game without opening it |
+| `Utils/FileSystem.h` | Atomic replacement of text files after a checked write and close |
 | `Utils/YAMLConversions.*`, `Utils/PlatformUtils.h` | glm ↔ YAML; `FileDialogs`; `Process` / `ProcessSpecification` (run a program and read its output: the Build window) |
 | `Hydro.h` | What applications include |
 
@@ -172,6 +173,7 @@ Rules and reasons: [Architecture](Architecture.md), [Subsystems](Subsystems.md),
 | --- | --- |
 | `OxygenEditorApplication.cpp` | `CreateApplication`, parses the command line into `EditorLaunchOptions` (a bare `<file.hyproj>`, `--project`, `--scene`, `--play`, `--frames`, `--capture`, `--validate`, `--exit`, `--help`); `OnInit` registers the game (`RegisterGame()`: its data types, scripts and session) and pushes `EditorLayer` |
 | `EditorLayer.*` | Owns the `EditorContext`, the two viewports, the menu bar, the launch runner and all windows; open/save project and scene (New Scene starts from the project's scene template, New Empty Scene doesn't), the scene stack for play mode (`m_GameScenes`, a `SceneStack`; `ProcessSceneTransition` follows its switches, a `Quit` stops playing), what a dropped asset does, re-import of textures / reload of animation sets into the open scenes, the View menu's window list and the session's open windows, autosave |
+| `EditorLayerAutosave.cpp`, `Utilities/SceneRecovery.h` | Recover a newer scene sidecar on open; remove it after a successful save |
 | `EditorMenuBar.*` | The main menu bar: File, Edit (Undo / Redo with Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z, named after the step, the selection following it; Duplicate, Delete), View, Create (each an undo step), the Play / Pause / Step buttons, the scene's name with ` *` while it has unsaved changes, and the waterline; file and play actions are callbacks EditorLayer sets |
 | `RecentProjects.*` | The hub's recent projects (path, name, `GameInfo`, last opened, the Oxygen that opened it; at most 10, per user in `RecentProjects.yaml`) and `ProjectCompatibility` (this game / generic / another game) |
 | `EditorWindows/ProjectHubWindow.*` | The project hub: fills the window when no project is open (File > Project Hub over one); recent projects by compatibility, New Project, Open; actions are callbacks EditorLayer sets, run after the list is drawn |

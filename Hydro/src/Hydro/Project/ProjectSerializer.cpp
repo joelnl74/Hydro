@@ -1,4 +1,5 @@
 #include "hypch.h"
+#include "Hydro/Utils/FileSystem.h"
 #include "ProjectSerializer.h"
 
 #include "Hydro/Utils/YAMLConversions.h"
@@ -60,20 +61,12 @@ namespace Hydro
 
 		out << YAML::EndMap;
 
-		std::error_code ec;
-		if (filepath.has_parent_path())
+		if (out.good() == false || FileSystem::WriteTextFileAtomic(filepath, out.c_str()) == false)
 		{
-			std::filesystem::create_directories(filepath.parent_path(), ec);
-		}
-
-		std::ofstream fout(filepath);
-		if (fout.is_open() == false)
-		{
-			HY_CORE_ERROR("ProjectSerializer: could not open '{}' for writing", filepath.string());
+			HY_CORE_ERROR("ProjectSerializer: could not save '{}'", filepath.string());
 			return false;
 		}
 
-		fout << out.c_str();
 		HY_CORE_INFO("Saved project '{}' to {}", config.Name, filepath.string());
 		return true;
 	}

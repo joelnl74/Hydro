@@ -1,4 +1,5 @@
 #include "hypch.h"
+#include "Hydro/Utils/FileSystem.h"
 #include "SceneSerializer.h"
 #include "EntitySerializer.h"
 
@@ -45,20 +46,12 @@ namespace Hydro
 		out << YAML::EndSeq;
 		out << YAML::EndMap;
 
-		std::error_code ec;
-		if (filepath.has_parent_path())
+		if (out.good() == false || FileSystem::WriteTextFileAtomic(filepath, out.c_str()) == false)
 		{
-			std::filesystem::create_directories(filepath.parent_path(), ec);
-		}
-
-		std::ofstream fout(filepath);
-		if (fout.is_open() == false)
-		{
-			HY_CORE_ERROR("SceneSerializer: could not open '{}' for writing", filepath.string());
+			HY_CORE_ERROR("SceneSerializer: could not save '{}'", filepath.string());
 			return false;
 		}
 
-		fout << out.c_str();
 		HY_CORE_INFO("Saved scene '{}' ({} entities) to {}", m_Scene->GetName(), entities.size(), filepath.string());
 		return true;
 	}
@@ -76,7 +69,8 @@ namespace Hydro
 			return false;
 		}
 
-		if (data["Scene"].IsDefined() == false)
+		if (data.IsMap() == false || data["Scene"].IsScalar() == false ||
+			(filepath.extension() == ".autosave" && data["Entities"].IsSequence() == false))
 		{
 			HY_CORE_ERROR("SceneSerializer: '{}' is not a Hydro scene file", filepath.string());
 			return false;
