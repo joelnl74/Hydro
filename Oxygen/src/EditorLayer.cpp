@@ -13,6 +13,8 @@
 #include "EditorPaths.h"
 #include "Utilities/EditorChrome.h"
 #include "Utilities/PathFollower.h"
+#include "Utilities/SceneRecovery.h"
+#include <yaml-cpp/yaml.h>
 
 #include <algorithm>
 #include <fstream>
@@ -206,10 +208,14 @@ namespace Hydro
 		ImGuizmo::BeginFrame();
 		m_GameViewport.UpdateKeys();
 		CaptureControls::UpdateKeys(m_Context.Captures);
-		m_MenuBar.UpdateKeys();
+		if (m_PendingRecovery.empty())
+		{
+			m_MenuBar.UpdateKeys();
+		}
 		m_Launch.Update();
 
 		m_GameMismatch->OnImguiRender(m_RecentProjects);
+		DrawSceneRecovery();
 
 		// No project (or File > Project Hub): the hub fills the window instead of the dockspace.
 		const bool projectOpen = Project::GetActive() != nullptr;
@@ -489,6 +495,7 @@ namespace Hydro
 		{
 			return; // Already logged; the current project stays open.
 		}
+		m_PendingRecovery.clear();
 		project->SetReadOnly(readOnly);
 
 		std::error_code pathError;
@@ -522,7 +529,7 @@ namespace Hydro
 		std::error_code ec;
 		if (AssetManager::IsAssetHandleValid(config.StartScene) && std::filesystem::exists(startScene, ec))
 		{
-			OpenScene(startScene);
+			OpenScene(startScene, true);
 			return;
 		}
 
@@ -538,7 +545,7 @@ namespace Hydro
 		const std::filesystem::path fallbackScene = AssetManager::GetAbsolutePath(fallback);
 		HY_WARN("Project start scene (asset handle {}) is missing; opening {} instead (set the start scene in Project Settings)",
 			(uint64_t)config.StartScene, AssetManager::GetMetadata(fallback)->Path.generic_u8string());
-		OpenScene(fallbackScene);
+		OpenScene(fallbackScene, true);
 	}
 
 	void EditorLayer::SaveProject()
@@ -718,28 +725,6 @@ namespace Hydro
 		m_Context.Settings.Session = session;
 	}
 
-	void EditorLayer::UpdateAutosave(float deltaTime)
-	{
-		const AutosaveSettings& autosave = m_Context.Settings.Autosave;
-		const Ref<Project> project = Project::GetActive();
-		const bool readOnly = project != nullptr && project->IsReadOnly();
-		if (autosave.Enabled == false || IsPlaying() || m_Context.EditorScenePath.empty() || readOnly)
-		{
-			m_AutosaveTimer = 0.0f;
-			return;
-		}
-
-		m_AutosaveTimer += deltaTime;
-		if (m_AutosaveTimer < autosave.IntervalMinutes * 60.0f)
-		{
-			return;
-		}
-
-		m_AutosaveTimer = 0.0f;
-		SaveScene();
-		HY_INFO("Autosaved {}", m_Context.EditorScenePath.filename().string());
-	}
-
 	void EditorLayer::OpenStartupProject()
 	{
 		// The command line's project replaces the last one; EditorLaunch::Apply opens it next.
@@ -853,6 +838,8 @@ namespace Hydro
 		// Undo steps belong to the scene they were made in.
 		m_Context.Terrain.EndStroke(m_Context.Commands);
 		m_Context.Commands.Clear();
+		m_PendingRecovery.clear();
+		m_AutosaveTimer = 0.0f;
 
 		m_Context.EditorScene = scene;
 		m_Context.EditorScene->Init();
@@ -917,7 +904,7 @@ namespace Hydro
 		OpenScene(filepath);
 	}
 
-	void EditorLayer::OpenScene(const std::filesystem::path& path)
+	void EditorLayer::OpenScene(const std::filesystem::path& path, bool openingProject)
 	{
 		if (path.extension().string() != SceneSerializer::FileExtension)
 		{
@@ -925,12 +912,37 @@ namespace Hydro
 			return;
 		}
 
+		m_PendingRecovery.clear();
+		const Ref<Project> project = Project::GetActive();
+		if (m_Launch.IsAutomated() == false && (project == nullptr || project->IsReadOnly() == false) && SceneRecovery::IsNewer(path))
+		{
+			// If the prompt is cancelled, never leave the previous project's scene active in this project.
+			if (openingProject)
+			{
+				NewEmptyScene();
+			}
+			m_PendingRecovery = path;
+			return;
+		}
+		LoadScene(path, false);
+	}
+
+	bool EditorLayer::LoadScene(const std::filesystem::path& path, bool recover)
+	{
 		// Load into a fresh scene and only swap it in when loading succeeded.
 		Ref<Scene> newScene = CreateRef<Scene>("Untitled", true);
 		SceneSerializer serializer(newScene);
-		if (serializer.Deserialize(path) == false)
+		try
 		{
-			return;
+			if (serializer.Deserialize(recover ? SceneRecovery::PathFor(path) : path) == false)
+			{
+				return false;
+			}
+		}
+		catch (const YAML::Exception& e)
+		{
+			HY_ERROR("Could not load {}: {}", path.string(), e.what());
+			return false;
 		}
 
 		// The file name is the scene's name, so a scene renamed on disk shows its new name.
@@ -940,6 +952,11 @@ namespace Hydro
 
 		std::error_code ec;
 		m_Context.Settings.Session.LastScene = std::filesystem::absolute(path, ec);
+		if (recover)
+		{
+			m_Context.Commands.MarkModified();
+		}
+		return true;
 	}
 
 	void EditorLayer::SaveScene()
@@ -970,9 +987,7 @@ namespace Hydro
 		SceneSerializer serializer(m_Context.EditorScene);
 		if (serializer.Serialize(m_Context.EditorScenePath))
 		{
-			std::error_code ec;
-			m_Context.Settings.Session.LastScene = std::filesystem::absolute(m_Context.EditorScenePath, ec);
-			m_Context.Commands.MarkSaved();
+			OnSceneSaved();
 		}
 	}
 
@@ -1001,9 +1016,7 @@ namespace Hydro
 		{
 			m_Context.EditorScenePath = path;
 
-			std::error_code ec;
-			m_Context.Settings.Session.LastScene = std::filesystem::absolute(path, ec);
-			m_Context.Commands.MarkSaved();
+			OnSceneSaved();
 		}
 	}
 
@@ -1015,6 +1028,11 @@ namespace Hydro
 		{
 			m_Context.EditorScene->SetName(m_Context.EditorScenePath.stem().string());
 		}
+		if (from.extension() == SceneSerializer::FileExtension && SceneRecovery::FollowRename(from, to) == false)
+		{
+			HY_WARN("Could not move the autosave for {}", from.string());
+		}
+		PathFollower::Follow(m_PendingRecovery, from, to);
 		PathFollower::Follow(m_Context.Settings.Session.LastScene, from, to);
 		PathFollower::Follow(m_Context.InspectedAsset, from, to);
 		m_SpriteEditorWindow->OnAssetMoved(from, to);
@@ -1023,6 +1041,10 @@ namespace Hydro
 
 	void EditorLayer::OnPathDeleted(const std::filesystem::path& path)
 	{
+		if (PathFollower::Follow(m_PendingRecovery, path, path))
+		{
+			m_PendingRecovery.clear();
+		}
 		// What was open for editing is gone; saving it would bring the file back.
 		if (PathFollower::Follow(m_Context.InspectedAsset, path, path))
 		{

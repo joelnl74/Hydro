@@ -615,14 +615,14 @@ namespace Hydro
 		SectionHeading("Autosave");
 		if (BeginSettingsTable("##autosave"))
 		{
-			changed |= CheckboxRow("Save scene automatically", settings.Autosave.Enabled);
+			changed |= CheckboxRow("Autosave a recovery copy", settings.Autosave.Enabled);
 			ImGui::BeginDisabled(settings.Autosave.Enabled == false);
 			changed |= FloatRow("Every (minutes)", settings.Autosave.IntervalMinutes, 0.5f, 120.0f);
 			ImGui::EndDisabled();
 			ImGui::EndTable();
 		}
 		ImGui::TextDisabled("Only while editing, and only a scene that has been saved once.");
-		HelpMarker("Autosave writes the editor scene to its file, like File > Save Scene. Nothing is saved while playing.");
+		HelpMarker("While editing a saved scene, write changes to a .autosave file. Reopen the scene to recover them.");
 
 		return changed;
 	}
